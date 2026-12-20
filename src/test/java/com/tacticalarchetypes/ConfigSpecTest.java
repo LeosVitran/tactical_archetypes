@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.List;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -37,8 +37,8 @@ class ConfigSpecTest {
 
     private static Object value(String path) {
         Object raw = TaConfig.SPEC.getValues().get(path);
-        assertTrue(raw instanceof ModConfigSpec.ConfigValue<?>, "not a config value: " + path);
-        return ((ModConfigSpec.ConfigValue<?>) raw).getDefault();
+        assertTrue(raw instanceof ForgeConfigSpec.ConfigValue<?>, "not a config value: " + path);
+        return ((ForgeConfigSpec.ConfigValue<?>) raw).getDefault();
     }
 
     private static double number(String path) {

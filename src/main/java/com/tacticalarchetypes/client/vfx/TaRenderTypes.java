@@ -51,7 +51,7 @@ public final class TaRenderTypes extends RenderType {
     }
 
     private static ResourceLocation tex(String name) {
-        return ResourceLocation.fromNamespaceAndPath(TacticalArchetypes.MODID, "textures/vfx/" + name + ".png");
+        return new ResourceLocation(TacticalArchetypes.MODID, "textures/vfx/" + name + ".png");
     }
 
     public static RenderType additiveGlow(ResourceLocation texture) {

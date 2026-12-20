@@ -1,9 +1,7 @@
 package com.tacticalarchetypes;
 
 import java.util.Optional;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.enchantment.Enchantment;
 
 /**
  * The nine enchantments of the mod. The enum name and the internal {@link #id()} never change; the
@@ -23,17 +21,15 @@ public enum Archetype {
 
     private final String id;
     private final int tooltipLines;
-    private final ResourceKey<Enchantment> key;
+    private final ResourceLocation location;
 
     Archetype(String id, int tooltipLines) {
         this.id = id;
         this.tooltipLines = tooltipLines;
-        // Enchantments are data-pack driven (dynamic registry): keep the key, never a DeferredHolder.
-        this.key = ResourceKey.create(net.minecraft.core.registries.Registries.ENCHANTMENT,
-                ResourceLocation.fromNamespaceAndPath(TacticalArchetypes.MODID, id));
+        this.location = new ResourceLocation(TacticalArchetypes.MODID, id);
     }
 
-    /** Internal id, also the path of the enchantment, damage type suffix and config section. */
+    /** Internal id, also the path of the enchantment, damage source suffix and config section. */
     public String id() {
         return id;
     }
@@ -48,9 +44,9 @@ public enum Archetype {
         return "enchantment." + TacticalArchetypes.MODID + "." + id;
     }
 
-    /** Dynamic registry key; resolve per event with {@code TaEnchantments.holder(registryAccess, key)}. */
-    public ResourceKey<Enchantment> key() {
-        return key;
+    /** Registry location of this enchantment ({@code tactical_archetypes:<id>}). */
+    public ResourceLocation location() {
+        return location;
     }
 
     public static Optional<Archetype> byId(String id) {
@@ -62,10 +58,10 @@ public enum Archetype {
         return Optional.empty();
     }
 
-    public static Optional<Archetype> byKey(ResourceKey<Enchantment> key) {
-        if (key == null || !TacticalArchetypes.MODID.equals(key.location().getNamespace())) {
+    public static Optional<Archetype> byLocation(ResourceLocation location) {
+        if (location == null || !TacticalArchetypes.MODID.equals(location.getNamespace())) {
             return Optional.empty();
         }
-        return byId(key.location().getPath());
+        return byId(location.getPath());
     }
 }

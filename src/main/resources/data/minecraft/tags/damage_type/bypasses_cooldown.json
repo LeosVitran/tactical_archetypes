@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "tactical_archetypes:secondary_slash",
-    "tactical_archetypes:phalanx_burst",
-    "tactical_archetypes:reaper_splash",
-    "tactical_archetypes:chain_bounce"
-  ]
-}

@@ -84,7 +84,7 @@ public final class MeleeHitDispatcher {
         if (TaDamageTypes.isSecondary(source)) {
             return;
         }
-        if (!(victim.level() instanceof ServerLevel level)) {
+        if (!(victim.level instanceof ServerLevel level)) {
             return;
         }
         ServerPlayer attacker = CombatFilters.directMeleePlayer(source);

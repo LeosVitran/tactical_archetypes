@@ -1,33 +1,18 @@
 package com.tacticalarchetypes.state;
 
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.tacticalarchetypes.math.LiberatorClock;
+import net.minecraft.nbt.CompoundTag;
 
 /**
- * Per-player persistent state (NeoForge attachment {@code tactical_archetypes:player_state}).
+ * Per-player persistent state (Forge 1.19.2 capability {@code tactical_archetypes:player_state}).
  *
- * <p>All nine fields of PLAN §6.2 are persisted with defaults so older saves still decode. Cooldowns and
- * the food-regeneration window count down only while the player is online (they tick in
- * {@code PlayerStateTicker}). The attachment is NOT copied on death; {@code PlayerEvent.Clone} additionally
- * installs a fresh instance when the player died, and keeps the copied instance when the player merely
- * returned from the End.</p>
+ * <p>All nine fields are persisted to NBT with safe defaults. Cooldowns and the food-regeneration window
+ * count down only while the player is online ({@code PlayerStateTicker}). Death resets every field;
+ * non-death End-exit clone copies the state cleanly.</p>
  */
 public final class PlayerArchetypeState {
 
-    public static final Codec<PlayerArchetypeState> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            Codec.INT.optionalFieldOf("liberatorStacks", 0).forGetter(s -> s.liberator.stacks()),
-            Codec.INT.optionalFieldOf("liberatorChargeTicks", 0).forGetter(s -> s.liberator.chargeTicks()),
-            Codec.INT.optionalFieldOf("liberatorRemainingTicks", 0).forGetter(s -> s.liberator.remainingTicks()),
-            Codec.DOUBLE.optionalFieldOf("liberatorBonus", 0.0).forGetter(s -> s.liberator.bonus()),
-            Codec.INT.optionalFieldOf("phalanxCooldownTicks", 0).forGetter(PlayerArchetypeState::getPhalanxCooldownTicks),
-            Codec.INT.optionalFieldOf("chainCooldownTicks", 0).forGetter(PlayerArchetypeState::getChainCooldownTicks),
-            Codec.INT.optionalFieldOf("incantationCooldownTicks", 0).forGetter(PlayerArchetypeState::getIncantationCooldownTicks),
-            Codec.INT.optionalFieldOf("guardianCooldownTicks", 0).forGetter(PlayerArchetypeState::getGuardianCooldownTicks),
-            Codec.INT.optionalFieldOf("foodRegenTicksRemaining", 0).forGetter(PlayerArchetypeState::getFoodRegenTicksRemaining)
-    ).apply(instance, PlayerArchetypeState::new));
-
-    private final LiberatorClock liberator;
+    private LiberatorClock liberator;
     private int phalanxCooldownTicks;
     private int chainCooldownTicks;
     private int incantationCooldownTicks;
@@ -36,18 +21,6 @@ public final class PlayerArchetypeState {
 
     public PlayerArchetypeState() {
         this.liberator = new LiberatorClock();
-    }
-
-    private PlayerArchetypeState(int liberatorStacks, int liberatorChargeTicks, int liberatorRemainingTicks,
-                                  double liberatorBonus, int phalanxCooldownTicks, int chainCooldownTicks,
-                                  int incantationCooldownTicks, int guardianCooldownTicks,
-                                  int foodRegenTicksRemaining) {
-        this.liberator = new LiberatorClock(liberatorStacks, liberatorChargeTicks, liberatorRemainingTicks, liberatorBonus);
-        this.phalanxCooldownTicks = Math.max(0, phalanxCooldownTicks);
-        this.chainCooldownTicks = Math.max(0, chainCooldownTicks);
-        this.incantationCooldownTicks = Math.max(0, incantationCooldownTicks);
-        this.guardianCooldownTicks = Math.max(0, guardianCooldownTicks);
-        this.foodRegenTicksRemaining = Math.max(0, foodRegenTicksRemaining);
     }
 
     public LiberatorClock getLiberator() {
@@ -128,5 +101,52 @@ public final class PlayerArchetypeState {
         incantationCooldownTicks = 0;
         guardianCooldownTicks = 0;
         foodRegenTicksRemaining = 0;
+    }
+
+    public void copyFrom(PlayerArchetypeState other) {
+        if (other == null) {
+            return;
+        }
+        this.liberator = new LiberatorClock(
+                other.liberator.stacks(),
+                other.liberator.chargeTicks(),
+                other.liberator.remainingTicks(),
+                other.liberator.bonus());
+        this.phalanxCooldownTicks = other.phalanxCooldownTicks;
+        this.chainCooldownTicks = other.chainCooldownTicks;
+        this.incantationCooldownTicks = other.incantationCooldownTicks;
+        this.guardianCooldownTicks = other.guardianCooldownTicks;
+        this.foodRegenTicksRemaining = other.foodRegenTicksRemaining;
+    }
+
+    public CompoundTag saveNBT() {
+        CompoundTag tag = new CompoundTag();
+        tag.putInt("liberatorStacks", liberator.stacks());
+        tag.putInt("liberatorChargeTicks", liberator.chargeTicks());
+        tag.putInt("liberatorRemainingTicks", liberator.remainingTicks());
+        tag.putDouble("liberatorBonus", liberator.bonus());
+        tag.putInt("phalanxCooldownTicks", phalanxCooldownTicks);
+        tag.putInt("chainCooldownTicks", chainCooldownTicks);
+        tag.putInt("incantationCooldownTicks", incantationCooldownTicks);
+        tag.putInt("guardianCooldownTicks", guardianCooldownTicks);
+        tag.putInt("foodRegenTicksRemaining", foodRegenTicksRemaining);
+        return tag;
+    }
+
+    public void loadNBT(CompoundTag tag) {
+        if (tag == null) {
+            resetAll();
+            return;
+        }
+        this.liberator = new LiberatorClock(
+                tag.getInt("liberatorStacks"),
+                tag.getInt("liberatorChargeTicks"),
+                tag.getInt("liberatorRemainingTicks"),
+                tag.getDouble("liberatorBonus"));
+        this.phalanxCooldownTicks = Math.max(0, tag.getInt("phalanxCooldownTicks"));
+        this.chainCooldownTicks = Math.max(0, tag.getInt("chainCooldownTicks"));
+        this.incantationCooldownTicks = Math.max(0, tag.getInt("incantationCooldownTicks"));
+        this.guardianCooldownTicks = Math.max(0, tag.getInt("guardianCooldownTicks"));
+        this.foodRegenTicksRemaining = Math.max(0, tag.getInt("foodRegenTicksRemaining"));
     }
 }

@@ -18,28 +18,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.minecraftforge.event.entity.living.LivingDamageEvent;
 
 /**
  * Liberator (internal id {@code liberator}), chest armor.
- *
- * <ul>
- *   <li>Tick: while qualified, one stack per {@code ticksPerStack} online ticks up to {@code maxStacks}; while
- *       liberated only the remaining ticks count down. Losing qualification (armor removed, switch off,
- *       death, spectator) clears every field immediately.</li>
- *   <li>Action bar: displays the live damage bonus and stack count while charging (yielding to Mystic Caster
- *       when the player is drawing a Mystic bow), and shows the active bonus plus remaining seconds while
- *       liberated.</li>
- *   <li>Visual effects: particle and sound bursts only trigger when reaching or unleashing full stacks
- *       ({@code stacks >= maxStacks}), keeping continuous low-stack combat clean and uncluttered.</li>
- *   <li>{@code LivingDamageEvent.Pre} (LOW): when a qualified wearer lands a direct melee hit with positive
- *       damage and has stored stacks while not yet liberated, all stacks are consumed immediately, the bonus
- *       {@code stacks * bonusPerStack} is locked in and liberation starts for {@code round(liberationSeconds * 20)}
- *       ticks (default 3.0 s = 60 ticks). Outgoing direct melee damage of a liberated wearer is then multiplied
- *       by {@code 1 + bonus}, so the triggering first hit is boosted immediately as well.</li>
- *   <li>Melee hit (Post dispatch): if not yet liberated and stacks == 0, restarts the charge accumulator.
- *       Hits while liberated do nothing.</li>
- * </ul>
  */
 public final class LiberatorHandler {
 
@@ -63,7 +45,7 @@ public final class LiberatorHandler {
 
     /** Called every tick for each ServerPlayer from {@code PlayerStateTicker}. */
     public static void tick(ServerPlayer player) {
-        PlayerArchetypeState state = player.getData(TaAttachments.PLAYER_STATE.get());
+        PlayerArchetypeState state = TaAttachments.get(player);
         LiberatorClock clock = state.getLiberator();
         if (!isQualified(player)) {
             clock.clear();
@@ -87,15 +69,14 @@ public final class LiberatorHandler {
         }
 
         int stacks = clock.stacks();
-        // Only emit milestone & ready VFX when reaching/holding full stacks.
         if (stacks >= maxStacks && previousStacks < maxStacks) {
-            ServerLevel level = player.serverLevel();
+            ServerLevel level = player.getLevel();
             Fx.aura(level, VfxType.LIBERATOR_READY, player, 0.7f, Fx.GOLD, Fx.ICE_WHITE, 18, 1);
             Fx.sound(level, null, player.getX(), player.getY() + player.getBbHeight() * 0.6, player.getZ(),
                     SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.75f, 1.4f);
         }
         if (stacks >= maxStacks && player.tickCount % 8 == 0) {
-            Fx.aura(player.serverLevel(), VfxType.LIBERATOR_READY, player, 0.7f, Fx.GOLD, Fx.ICE_WHITE, 16, 1);
+            Fx.aura(player.getLevel(), VfxType.LIBERATOR_READY, player, 0.7f, Fx.GOLD, Fx.ICE_WHITE, 16, 1);
         }
 
         if (!MysticHandler.isChanneling(player)) {
@@ -133,19 +114,19 @@ public final class LiberatorHandler {
 
     private static void liberationRing(ServerPlayer player) {
         float radius = (float) Math.max(0.9, player.getBbWidth() * 0.5 + 0.55);
-        Fx.aura(player.serverLevel(), VfxType.LIBERATOR_AURA, player, radius, Fx.GOLD, Fx.EMBER_RED, 14, 1);
+        Fx.aura(player.getLevel(), VfxType.LIBERATOR_AURA, player, radius, Fx.GOLD, Fx.EMBER_RED, 14, 1);
     }
 
-    /** Listener for {@code LivingDamageEvent.Pre} registered at LOW priority. */
-    public static void onDamagePre(LivingDamageEvent.Pre event) {
+    /** Listener for {@code LivingDamageEvent} registered at LOW priority. */
+    public static void onDamagePre(LivingDamageEvent event) {
         ServerPlayer attacker = CombatFilters.directMeleePlayer(event.getSource());
         if (attacker == null || !isQualified(attacker) || event.getEntity() == attacker) {
             return;
         }
-        if (!(event.getNewDamage() > 0.0f)) {
+        if (!(event.getAmount() > 0.0f)) {
             return;
         }
-        LiberatorClock clock = attacker.getData(TaAttachments.PLAYER_STATE.get()).getLiberator();
+        LiberatorClock clock = TaAttachments.get(attacker).getLiberator();
         int maxStacks = TaConfig.LIBERATOR_MAX_STACKS.get();
         double bonusPerStack = TaConfig.LIBERATOR_BONUS_PER_STACK.get();
         if (!clock.isLiberated() && clock.stacks() > 0) {
@@ -153,7 +134,7 @@ public final class LiberatorHandler {
             int liberationTicks = ArchetypeMath.liberationTicks(TaConfig.LIBERATOR_LIBERATION_SECONDS.get());
             LiberatorClock.HitOutcome outcome = clock.onHit(maxStacks, bonusPerStack, liberationTicks);
             if (outcome == LiberatorClock.HitOutcome.TRIGGERED) {
-                if (fullTrigger && event.getEntity().level() instanceof ServerLevel level) {
+                if (fullTrigger && event.getEntity().level instanceof ServerLevel level) {
                     burst(level, attacker);
                 }
                 if (!MysticHandler.isChanneling(attacker)) {
@@ -165,9 +146,9 @@ public final class LiberatorHandler {
             return;
         }
         double multiplier = 1.0 + clock.bonus();
-        event.setNewDamage((float) (event.getNewDamage() * multiplier));
+        event.setAmount((float) (event.getAmount() * multiplier));
         if (isFullLiberation(clock, maxStacks, bonusPerStack)
-                && event.getEntity().level() instanceof ServerLevel level) {
+                && event.getEntity().level instanceof ServerLevel level) {
             double hx = event.getEntity().getX();
             double hy = event.getEntity().getY() + event.getEntity().getBbHeight() * 0.55;
             double hz = event.getEntity().getZ();
@@ -175,7 +156,7 @@ public final class LiberatorHandler {
         }
     }
 
-    /** Melee-hit hook (dispatched after the hit's damage was applied). */
+    /** Melee-hit hook. */
     public static void onMeleeHit(ServerLevel level, ServerPlayer attacker, LivingEntity victim, float actualDamage) {
         if (!(actualDamage > 0.0f) || attacker == null || !attacker.isAlive()) {
             return;
@@ -183,7 +164,7 @@ public final class LiberatorHandler {
         if (!isQualified(attacker)) {
             return;
         }
-        LiberatorClock clock = attacker.getData(TaAttachments.PLAYER_STATE.get()).getLiberator();
+        LiberatorClock clock = TaAttachments.get(attacker).getLiberator();
         int maxStacks = TaConfig.LIBERATOR_MAX_STACKS.get();
         double bonusPerStack = TaConfig.LIBERATOR_BONUS_PER_STACK.get();
         boolean fullTrigger = !clock.isLiberated() && clock.stacks() >= maxStacks;

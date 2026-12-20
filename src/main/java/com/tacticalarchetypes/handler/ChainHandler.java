@@ -24,38 +24,70 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 
 /**
- * Chain Caster (internal id {@code chain}), bows and crossbows.
+ * Chain Caster (internal id {@code chain}), bows and crossbows (Forge 1.19.2).
  *
- * <ul>
- *   <li>Ranged hook, order 100 ({@code MeleeHitDispatcher.registerRanged}). Only vanilla arrow hits with
- *       {@code actualDamage > 0} reach it; melee hits never do. The arrow's {@link AbstractArrow#getWeaponItem()}
- *       must be a non-empty stack carrying Chain Caster and both switches must be on. Mystic Caster's extra arrows carry
- *       no weapon stack ({@code getWeaponItem() == null}) and therefore never trigger a bounce.</li>
- *   <li>The per-player cooldown {@code chainCooldownTicks} is set to {@code round(cooldownSeconds * 20)}
- *       (default 0.5 s = 10 ticks) as soon as the trigger qualifies, even when there is no enemy to bounce to
- *       or the arrow killed its target. The main arrow is left completely untouched.</li>
- *   <li>Bounces: at most {@code chain.maxBounces} (default 2) extra targets. Starting from {@code from = victim},
- *       the nearest living enemy ({@link TargetFilters#isEnemy}) within {@code chain.searchRadius} (default 4)
- *       that is not yet part of this chain is chosen (distance tie: smaller entity id). It takes
- *       {@code previousActual * chain.hopRatio} (default 0.85) as {@code tactical_archetypes:chain_bounce}
- *       from the shooter. Only the health actually removed ({@code before - after}) becomes the base of the
- *       next hop. When {@code hurt} is rejected or no health was removed, the whole chain stops (no skipping
- *       to another candidate). Every successful hop applies Slow I for {@code chain.slowTicks} (default 10).</li>
- *   <li>Feedback: a chain-lightning line of violet/cyan dust with electric sparks from the previous link to the
- *       new target, plus a quiet impact/thunder sound at the landing point.</li>
- * </ul>
+ * <p>Since Minecraft 1.19.2 arrows do not store their firing weapon stack, {@link #onEntityJoinLevel}
+ * stamps {@link #CHAIN_ARROW_TAG} onto arrows fired from an active Chain Caster bow or crossbow
+ * (explicitly skipping Mystic Caster extra arrows).</p>
  */
 public final class ChainHandler {
 
-    private static final int LINE_DUST_POINTS = 14;
-    private static final int LINE_SPARK_POINTS = 5;
+    public static final String CHAIN_ARROW_TAG = "ta_chain_arrow";
 
     private ChainHandler() {
+    }
+
+    /** Tags arrows fired by a player holding/using an active Chain Caster bow or crossbow. */
+    public static void onEntityJoinLevel(EntityJoinLevelEvent event) {
+        if (!(event.getLevel() instanceof ServerLevel)) {
+            return;
+        }
+        if (!(event.getEntity() instanceof AbstractArrow arrow)) {
+            return;
+        }
+        if (arrow.getPersistentData().getBoolean(MysticHandler.EXTRA_ARROW_TAG)) {
+            return; // Mystic Caster extra arrows never bounce
+        }
+        if (!(arrow.getOwner() instanceof ServerPlayer shooter)) {
+            return;
+        }
+        if (!TaConfig.isEffectivelyEnabled(Archetype.CHAIN)) {
+            return;
+        }
+        if (hasChainRangedWeapon(shooter)) {
+            arrow.getPersistentData().putBoolean(CHAIN_ARROW_TAG, true);
+        }
+    }
+
+    private static boolean hasChainRangedWeapon(ServerPlayer shooter) {
+        ItemStack use = shooter.getUseItem();
+        if (isChainRangedStack(use)) {
+            return true;
+        }
+        ItemStack main = shooter.getMainHandItem();
+        if (isChainRangedStack(main)) {
+            return true;
+        }
+        ItemStack off = shooter.getOffhandItem();
+        return isChainRangedStack(off);
+    }
+
+    private static boolean isChainRangedStack(ItemStack stack) {
+        if (stack == null || stack.isEmpty()) {
+            return false;
+        }
+        boolean ranged = stack.getItem() instanceof BowItem
+                || stack.getItem() instanceof CrossbowItem
+                || stack.is(TaEnchantments.CHAIN_ENCHANTABLE_TAG);
+        return ranged && TaEnchantments.hasActive(stack, Archetype.CHAIN);
     }
 
     /** Ranged-hit hook, order 100. */
@@ -72,18 +104,16 @@ public final class ChainHandler {
         if (!TaConfig.isEffectivelyEnabled(Archetype.CHAIN)) {
             return;
         }
-        ItemStack weapon = arrow.getWeaponItem();
-        if (weapon == null || weapon.isEmpty()) {
-            return; // Mystic Caster extra arrows and other weaponless projectiles never bounce
-        }
-        if (!TaEnchantments.hasActive(weapon, Archetype.CHAIN, level.registryAccess())) {
+        if (arrow.getPersistentData().getBoolean(MysticHandler.EXTRA_ARROW_TAG)) {
             return;
         }
-        PlayerArchetypeState state = shooter.getData(TaAttachments.PLAYER_STATE.get());
+        if (!arrow.getPersistentData().getBoolean(CHAIN_ARROW_TAG)) {
+            return;
+        }
+        PlayerArchetypeState state = TaAttachments.get(shooter);
         if (state.getChainCooldownTicks() > 0) {
             return;
         }
-        // Occupied immediately: no target nearby (or zero configured bounces) still consumes the cooldown.
         state.setChainCooldownTicks(ArchetypeMath.secondsToTicks(TaConfig.CHAIN_COOLDOWN_SECONDS.get()));
 
         int maxBounces = Math.max(0, TaConfig.CHAIN_MAX_BOUNCES.get());
@@ -109,10 +139,9 @@ public final class ChainHandler {
                 break;
             }
             float before = target.getHealth();
-            boolean accepted = target.hurt(TaDamageTypes.source(level, TaDamageTypes.CHAIN_BOUNCE, shooter), hopDamage);
+            boolean accepted = TaDamageTypes.dealSecondary(target, TaDamageTypes.CHAIN_BOUNCE, shooter, hopDamage);
             float dealt = before - target.getHealth();
             if (!accepted || !(dealt > 0.0f)) {
-                // Rejected or fully absorbed/immune: the chain ends here instead of trying another target.
                 break;
             }
             hitIds.add(target.getId());
@@ -125,10 +154,6 @@ public final class ChainHandler {
         }
     }
 
-    /**
-     * Nearest unhit enemy around {@code from}: candidates come from the inflated bounding box and must pass
-     * {@link TargetFilters#isEnemy}; the final choice (radius, exclusion, distance tie) is {@link ChainRules}.
-     */
     private static LivingEntity findNext(ServerLevel level, ServerPlayer shooter, LivingEntity from, double radius, Set<Integer> hitIds) {
         AABB searchBox = from.getBoundingBox().inflate(radius);
         Set<LivingEntity> found = new LinkedHashSet<>(level.getEntitiesOfClass(LivingEntity.class, searchBox,
@@ -160,6 +185,6 @@ public final class ChainHandler {
         Vec3 end = target.getBoundingBox().getCenter();
         Fx.beam(level, VfxType.CHAIN_ARC, start, end, 0.36f, Fx.VIOLET, Fx.CYAN, 14);
         Fx.sound(level, null, end.x, end.y, end.z, SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.45f, 1.45f);
-        Fx.sound(level, null, end.x, end.y, end.z, SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 0.35f, 1.6f);
+        Fx.sound(level, null, end.x, end.y, end.z, SoundEvents.TRIDENT_THUNDER, SoundSource.PLAYERS, 0.35f, 1.6f);
     }
 }

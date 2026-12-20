@@ -1,0 +1,59 @@
+{
+  "itemGroup.tactical_archetypes": "Arketipe Taktis",
+  "enchantment.tactical_archetypes.musha": "Bilah Penyendiri",
+  "enchantment.tactical_archetypes.liberator": "Pembebas",
+  "enchantment.tactical_archetypes.mystic": "Mistik",
+  "enchantment.tactical_archetypes.phalanx": "Falang",
+  "enchantment.tactical_archetypes.swordmaster": "Ahli Pedang",
+  "enchantment.tactical_archetypes.reaper": "Penuai",
+  "enchantment.tactical_archetypes.chain": "Penyihir Rantai",
+  "enchantment.tactical_archetypes.incantation": "Tabib Mantra",
+  "enchantment.tactical_archetypes.guardian": "Penjaga",
+
+  "tooltip.tactical_archetypes.musha.1": "Saat terluka, dapatkan hingga +%s%% kerusakan jarak dekat, +%s%% kecepatan gerak, dan +%s%% ketahanan hempasan (maksimum saat setengah darah).",
+  "tooltip.tactical_archetypes.musha.2": "Serangan jarak dekat memulihkan %s%% dari kerusakan nyata yang diberikan sebagai kesehatan, hingga %s HP per serangan.",
+  "tooltip.tactical_archetypes.musha.3": "Tidak dapat menerima penyembuhan eksternal (termasuk makanan dan regenerasi alami); hanya menyerang yang memulihkan kesehatan.",
+  "tooltip.tactical_archetypes.musha.4": "Hanya zirah dada; tidak kompatibel dengan pesona arketype zirah dada lainnya.",
+
+  "tooltip.tactical_archetypes.liberator.1": "Saat tidak dalam kondisi pembebasan, dapatkan 1 tumpukan setiap %s detik, hingga %s tumpukan.",
+  "tooltip.tactical_archetypes.liberator.2": "Serangan jarak dekat berikutnya menghabiskan semua tumpukan dan memasuki kondisi pembebasan selama %s detik: kerusakan jarak dekat meningkat %s%% per tumpukan yang dihabiskan.",
+  "tooltip.tactical_archetypes.liberator.3": "Serangan pemicu tidak diperkuat dan tumpukan tidak bertambah selama kondisi berlangsung. Hanya zirah dada; tidak kompatibel dengan pesona arketype zirah dada lainnya.",
+
+  "tooltip.tactical_archetypes.mystic.1": "Saat menarik busur, dapatkan 1 tumpukan setiap %s detik, hingga %s tumpukan.",
+  "tooltip.tactical_archetypes.mystic.2": "Melepaskan busur menembakkan satu panah tambahan per tumpukan; masing-masing memberikan %s%% dari kerusakan dasar panah utama dengan sebaran ±%s°.",
+  "tooltip.tactical_archetypes.mystic.3": "Hanya busur; panah tambahan tidak memakai amunisi dan tidak mewarisi Keabadian, Api, Dorongan, atau pesona serupa. Tidak kompatibel dengan Penyihir Rantai.",
+
+  "tooltip.tactical_archetypes.phalanx.1": "Saat berjongkok, kerusakan yang kamu terima berkurang %s%%.",
+  "tooltip.tactical_archetypes.phalanx.2": "Serangan jarak dekat saat berjongkok memicu ledakan yang memberikan %s kerusakan kepada musuh dalam %s blok.",
+  "tooltip.tactical_archetypes.phalanx.3": "Jeda ledakan: %s detik. Hanya zirah dada; tidak kompatibel dengan pesona arketype zirah dada lainnya.",
+
+  "tooltip.tactical_archetypes.swordmaster.1": "Serangan jarak dekat dengan pedang di tangan utama yang membuat target tetap hidup memicu tebasan kedua sebesar %s%% dari kerusakan nyata yang diberikan.",
+  "tooltip.tactical_archetypes.swordmaster.2": "Tebasan kedua mengabaikan zirah, tidak memakai daya tahan tambahan, dan tidak memicu efek serangan lain. Hanya pedang.",
+
+  "tooltip.tactical_archetypes.reaper.1": "Serangan jarak dekat memberikan kerusakan area sebesar %s%% dari kerusakan nyata kepada musuh lain dalam %s blok.",
+  "tooltip.tactical_archetypes.reaper.2": "Memulihkan %s HP untuk setiap musuh yang terluka, dihitung maksimal %s musuh per ayunan.",
+  "tooltip.tactical_archetypes.reaper.3": "Tidak dapat menerima penyembuhan eksternal (termasuk makanan dan regenerasi alami); hanya menyerang yang memulihkan kesehatan.",
+  "tooltip.tactical_archetypes.reaper.4": "Hanya zirah dada; tidak kompatibel dengan pesona arketype zirah dada lainnya.",
+
+  "tooltip.tactical_archetypes.chain.1": "Panah yang mengenai sasaran memantul ke hingga %s musuh terdekat, mencari dalam %s blok dari sasaran sebelumnya.",
+  "tooltip.tactical_archetypes.chain.2": "Setiap pantulan memberikan %s%% dari kerusakan nyata pantulan sebelumnya dan memperlambat sasaran sebentar.",
+  "tooltip.tactical_archetypes.chain.3": "Jeda pemicu: %s detik. Berfungsi dengan busur dan busur silang; pada busur tidak kompatibel dengan Mistik.",
+
+  "tooltip.tactical_archetypes.incantation.1": "Serangan jarak dekat menyembuhkan sekutu paling terluka dalam %s blok sebesar %s%% dari kerusakan nyata, hingga %s HP.",
+  "tooltip.tactical_archetypes.incantation.2": "Tidak pernah menyembuhkan diri sendiri. Jeda: %s detik; tidak ada jeda jika tidak ada sekutu yang perlu disembuhkan.",
+  "tooltip.tactical_archetypes.incantation.3": "Hanya zirah dada; tidak kompatibel dengan pesona arketype zirah dada lainnya.",
+
+  "tooltip.tactical_archetypes.guardian.1": "Menangkis serangan dengan perisai memberi kamu dan sekutu dalam %s blok %s HP penyerapan selama %s detik.",
+  "tooltip.tactical_archetypes.guardian.2": "Hanya penyerapan — ini tidak menyembuhkan. Jeda: %s detik; kamu juga menerima perlindungan.",
+  "tooltip.tactical_archetypes.guardian.3": "Hanya perisai; penyerapan yang ada lebih kuat tidak ditimpa.",
+
+  "tooltip.tactical_archetypes.disabled": "(dinonaktifkan oleh konfigurasi)",
+  "actionbar.tactical_archetypes.mystic.charge": "%s  %s",
+  "actionbar.tactical_archetypes.liberator.charge": "%s  +%s%% (%s/%s)",
+  "actionbar.tactical_archetypes.liberator.ready": "%s  +%s%% (%s/%s) ★",
+  "actionbar.tactical_archetypes.liberator.active": "%s  +%s%% (%ss)",
+  "death.attack.tactical_archetypes.secondary_slash": "%1$s ditebas oleh %2$s",
+  "death.attack.tactical_archetypes.phalanx_burst": "%1$s dihancurkan oleh ledakan Falang dari %2$s",
+  "death.attack.tactical_archetypes.reaper_splash": "%1$s dicabik oleh tebasan Penuai dari %2$s",
+  "death.attack.tactical_archetypes.chain_bounce": "%1$s dihantam oleh busur Penyihir Rantai dari %2$s"
+}

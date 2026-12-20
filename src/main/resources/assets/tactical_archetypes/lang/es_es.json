@@ -1,0 +1,59 @@
+{
+  "itemGroup.tactical_archetypes": "Arquetipos Tácticos",
+  "enchantment.tactical_archetypes.musha": "Hoja solitaria",
+  "enchantment.tactical_archetypes.liberator": "Libertador",
+  "enchantment.tactical_archetypes.mystic": "Místico",
+  "enchantment.tactical_archetypes.phalanx": "Falange",
+  "enchantment.tactical_archetypes.swordmaster": "Maestro de la espada",
+  "enchantment.tactical_archetypes.reaper": "Segador",
+  "enchantment.tactical_archetypes.chain": "Encadenador",
+  "enchantment.tactical_archetypes.incantation": "Médico de conjuros",
+  "enchantment.tactical_archetypes.guardian": "Guardián",
+
+  "tooltip.tactical_archetypes.musha.1": "Mientras estás herido, obtienes hasta +%s%% de daño cuerpo a cuerpo, +%s%% de velocidad de movimiento y +%s%% de resistencia al empuje (máximo a mitad de vida).",
+  "tooltip.tactical_archetypes.musha.2": "Los golpes cuerpo a cuerpo restauran %s%% del daño real infligido como vida, hasta %s HP por golpe.",
+  "tooltip.tactical_archetypes.musha.3": "No puede recibir curación externa (incluida la comida y la regeneración natural); solo atacar restaura vida.",
+  "tooltip.tactical_archetypes.musha.4": "Solo peto; incompatible con otros encantamientos de arquetipo de peto.",
+
+  "tooltip.tactical_archetypes.liberator.1": "Mientras no estés en estado de liberación, ganas 1 carga cada %s segundos, hasta %s cargas.",
+  "tooltip.tactical_archetypes.liberator.2": "Tu siguiente golpe cuerpo a cuerpo consume todas las cargas y entra en estado de liberación durante %s segundos: el daño cuerpo a cuerpo aumenta un %s%% por cada carga consumida.",
+  "tooltip.tactical_archetypes.liberator.3": "El golpe que lo activa no se potencia y no se acumulan cargas durante el estado. Solo peto; incompatible con otros encantamientos de arquetipo de peto.",
+
+  "tooltip.tactical_archetypes.mystic.1": "Mientras tensas un arco, ganas 1 carga cada %s segundos, hasta %s cargas.",
+  "tooltip.tactical_archetypes.mystic.2": "Al soltar el arco se dispara una flecha extra por carga; cada una inflige %s%% del daño base de la flecha principal con una dispersión de ±%s°.",
+  "tooltip.tactical_archetypes.mystic.3": "Solo arcos; las flechas extra no consumen munición y no heredan Infinito, Llama, Empuje ni encantamientos similares. Incompatible con Encadenador.",
+
+  "tooltip.tactical_archetypes.phalanx.1": "Mientras te agachas, el daño que recibes se reduce en %s%%.",
+  "tooltip.tactical_archetypes.phalanx.2": "Los golpes cuerpo a cuerpo agachado activan una explosión que inflige %s de daño a los enemigos en un radio de %s bloques.",
+  "tooltip.tactical_archetypes.phalanx.3": "Recarga de la explosión: %s segundos. Solo peto; incompatible con otros encantamientos de arquetipo de peto.",
+
+  "tooltip.tactical_archetypes.swordmaster.1": "Los golpes cuerpo a cuerpo con espada en la mano principal que dejan viva a la víctima activan un segundo tajo que inflige %s%% del daño real infligido.",
+  "tooltip.tactical_archetypes.swordmaster.2": "El segundo tajo ignora la armadura, no gasta durabilidad extra y no activa otros efectos de golpe. Solo espadas.",
+
+  "tooltip.tactical_archetypes.reaper.1": "Los golpes cuerpo a cuerpo salpican a otros enemigos en un radio de %s bloques con un %s%% del daño real infligido.",
+  "tooltip.tactical_archetypes.reaper.2": "Restaura %s HP por cada enemigo dañado, contando como máximo %s enemigos por golpe.",
+  "tooltip.tactical_archetypes.reaper.3": "No puede recibir curación externa (incluida la comida y la regeneración natural); solo atacar restaura vida.",
+  "tooltip.tactical_archetypes.reaper.4": "Solo peto; incompatible con otros encantamientos de arquetipo de peto.",
+
+  "tooltip.tactical_archetypes.chain.1": "Los impactos de flecha saltan a hasta %s enemigos cercanos, buscando en un radio de %s bloques alrededor del objetivo anterior.",
+  "tooltip.tactical_archetypes.chain.2": "Cada salto inflige un %s%% del daño real del impacto anterior y ralentiza brevemente al objetivo.",
+  "tooltip.tactical_archetypes.chain.3": "Recarga de activación: %s segundos. Funciona con arcos y ballestas; incompatible con Místico en un arco.",
+
+  "tooltip.tactical_archetypes.incantation.1": "Los golpes cuerpo a cuerpo curan al aliado más herido en un radio de %s bloques un %s%% del daño real infligido, hasta %s HP.",
+  "tooltip.tactical_archetypes.incantation.2": "Nunca te cura a ti mismo. Recarga: %s segundos; no se inicia recarga si ningún aliado necesita curación.",
+  "tooltip.tactical_archetypes.incantation.3": "Solo peto; incompatible con otros encantamientos de arquetipo de peto.",
+
+  "tooltip.tactical_archetypes.guardian.1": "Bloquear un ataque con un escudo otorga %s HP de absorción durante %s segundos a ti y a los aliados en un radio de %s bloques.",
+  "tooltip.tactical_archetypes.guardian.2": "Solo absorción; no cura. Recarga: %s segundos; tú también recibes la protección.",
+  "tooltip.tactical_archetypes.guardian.3": "Solo escudos; no sobrescribe una absorción existente más fuerte.",
+
+  "tooltip.tactical_archetypes.disabled": "(desactivado por la configuración)",
+  "actionbar.tactical_archetypes.mystic.charge": "%s  %s",
+  "actionbar.tactical_archetypes.liberator.charge": "%s  +%s%% (%s/%s)",
+  "actionbar.tactical_archetypes.liberator.ready": "%s  +%s%% (%s/%s) ★",
+  "actionbar.tactical_archetypes.liberator.active": "%s  +%s%% (%ss)",
+  "death.attack.tactical_archetypes.secondary_slash": "%1$s fue abatido por %2$s",
+  "death.attack.tactical_archetypes.phalanx_burst": "%1$s fue aplastado por una explosión de Falange de %2$s",
+  "death.attack.tactical_archetypes.reaper_splash": "%1$s fue destrozado por un tajo de Segador de %2$s",
+  "death.attack.tactical_archetypes.chain_bounce": "%1$s fue alcanzado por un arco de Encadenador de %2$s"
+}

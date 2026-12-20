@@ -1,0 +1,4 @@
+﻿[1912月2026 20:40:40.534] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: ========= 13 GAME TESTS COMPLETE IN 2.123 s ======================
+[1912月2026 20:40:40.535] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: All 13 required tests passed :)
+--- test batch ---
+[1912月2026 20:40:39.671] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'defaultBatch:0' (13 tests)...

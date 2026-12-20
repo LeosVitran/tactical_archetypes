@@ -1,0 +1,59 @@
+{
+  "itemGroup.tactical_archetypes": "Hệ Phái Chiến Thuật",
+  "enchantment.tactical_archetypes.musha": "Vũ giả",
+  "enchantment.tactical_archetypes.liberator": "Giải phóng giả",
+  "enchantment.tactical_archetypes.mystic": "Bí thuật sư",
+  "enchantment.tactical_archetypes.phalanx": "Trận pháp thuật sư",
+  "enchantment.tactical_archetypes.swordmaster": "Kiếm hào",
+  "enchantment.tactical_archetypes.reaper": "Thu hoạch giả",
+  "enchantment.tactical_archetypes.chain": "Liên thuật sư",
+  "enchantment.tactical_archetypes.incantation": "Chú dụ sư",
+  "enchantment.tactical_archetypes.guardian": "Thủ hộ giả",
+
+  "tooltip.tactical_archetypes.musha.1": "Khi bị thương, nhận tối đa +%s%% sát thương cận chiến, +%s%% tốc độ di chuyển và +%s%% kháng đẩy lùi (tối đa khi còn nửa máu).",
+  "tooltip.tactical_archetypes.musha.2": "Đòn cận chiến hồi %s%% sát thương thực tế gây ra dưới dạng máu, tối đa %s HP mỗi đòn.",
+  "tooltip.tactical_archetypes.musha.3": "Không thể nhận hồi máu từ bên ngoài (bao gồm thức ăn và hồi phục tự nhiên); chỉ đánh trúng mới hồi máu.",
+  "tooltip.tactical_archetypes.musha.4": "Chỉ dành cho giáp ngực; không tương thích với các phù phép nguyên mẫu giáp ngực khác.",
+
+  "tooltip.tactical_archetypes.liberator.1": "Khi không ở trạng thái giải phóng, nhận 1 tầng mỗi %s giây, tối đa %s tầng.",
+  "tooltip.tactical_archetypes.liberator.2": "Đòn cận chiến tiếp theo tiêu tốn toàn bộ tầng và vào trạng thái giải phóng trong %s giây: sát thương cận chiến tăng %s%% cho mỗi tầng đã tiêu tốn.",
+  "tooltip.tactical_archetypes.liberator.3": "Đòn kích hoạt không được tăng cường và không tích tầng trong trạng thái. Chỉ dành cho giáp ngực; không tương thích với các phù phép nguyên mẫu giáp ngực khác.",
+
+  "tooltip.tactical_archetypes.mystic.1": "Trong khi giương cung, nhận 1 tầng mỗi %s giây, tối đa %s tầng.",
+  "tooltip.tactical_archetypes.mystic.2": "Khi thả dây cung, bắn thêm một mũi tên cho mỗi tầng; mỗi mũi gây %s%% sát thương cơ bản của mũi tên chính với độ tản ±%s°.",
+  "tooltip.tactical_archetypes.mystic.3": "Chỉ dành cho cung; mũi tên thêm không tốn mũi tên và không kế thừa Vô hạn, Lửa, Đẩy lùi hoặc các phù phép tương tự. Không tương thích với Liên thuật sư.",
+
+  "tooltip.tactical_archetypes.phalanx.1": "Khi ngồi xuống, sát thương bạn nhận giảm %s%%.",
+  "tooltip.tactical_archetypes.phalanx.2": "Đòn cận chiến khi ngồi xuống kích hoạt vụ nổ gây %s sát thương lên kẻ địch trong %s khối.",
+  "tooltip.tactical_archetypes.phalanx.3": "Hồi chiêu vụ nổ: %s giây. Chỉ dành cho giáp ngực; không tương thích với các phù phép nguyên mẫu giáp ngực khác.",
+
+  "tooltip.tactical_archetypes.swordmaster.1": "Đòn cận chiến bằng kiếm ở tay chính mà mục tiêu vẫn còn sống sẽ kích hoạt thêm một nhát chém gây %s%% sát thương thực tế.",
+  "tooltip.tactical_archetypes.swordmaster.2": "Nhát chém thêm bỏ qua giáp, không tốn thêm độ bền và không kích hoạt hiệu ứng trúng đòn khác. Chỉ dành cho kiếm.",
+
+  "tooltip.tactical_archetypes.reaper.1": "Đòn cận chiến gây sát thương lan cho kẻ địch khác trong %s khối bằng %s%% sát thương thực tế.",
+  "tooltip.tactical_archetypes.reaper.2": "Hồi %s HP cho mỗi kẻ địch bị gây thương, tính tối đa %s kẻ địch mỗi lần vung.",
+  "tooltip.tactical_archetypes.reaper.3": "Không thể nhận hồi máu từ bên ngoài (bao gồm thức ăn và hồi phục tự nhiên); chỉ đánh trúng mới hồi máu.",
+  "tooltip.tactical_archetypes.reaper.4": "Chỉ dành cho giáp ngực; không tương thích với các phù phép nguyên mẫu giáp ngực khác.",
+
+  "tooltip.tactical_archetypes.chain.1": "Mũi tên trúng đích sẽ nảy sang tối đa %s kẻ địch gần đó, tìm trong %s khối quanh mục tiêu trước.",
+  "tooltip.tactical_archetypes.chain.2": "Mỗi lần nảy gây %s%% sát thương thực tế của lần trúng trước và làm chậm mục tiêu trong thời gian ngắn.",
+  "tooltip.tactical_archetypes.chain.3": "Hồi chiêu kích hoạt: %s giây. Hoạt động với cung và nỏ; trên cung không tương thích với Bí thuật sư.",
+
+  "tooltip.tactical_archetypes.incantation.1": "Đòn cận chiến hồi máu cho đồng minh bị thương nặng nhất trong %s khối bằng %s%% sát thương thực tế, tối đa %s HP.",
+  "tooltip.tactical_archetypes.incantation.2": "Không bao giờ tự hồi máu. Hồi chiêu: %s giây; không bắt đầu hồi chiêu nếu không có đồng minh cần hồi máu.",
+  "tooltip.tactical_archetypes.incantation.3": "Chỉ dành cho giáp ngực; không tương thích với các phù phép nguyên mẫu giáp ngực khác.",
+
+  "tooltip.tactical_archetypes.guardian.1": "Đỡ đòn thành công bằng khiên cấp %s HP hấp thụ trong %s giây cho bạn và đồng minh trong %s khối.",
+  "tooltip.tactical_archetypes.guardian.2": "Chỉ hấp thụ — không hồi máu. Hồi chiêu: %s giây; bạn cũng nhận được bảo hộ.",
+  "tooltip.tactical_archetypes.guardian.3": "Chỉ dành cho khiên; không ghi đè lượng hấp thụ hiện có mạnh hơn.",
+
+  "tooltip.tactical_archetypes.disabled": "(bị vô hiệu hóa bởi cấu hình)",
+  "actionbar.tactical_archetypes.mystic.charge": "%s  %s",
+  "actionbar.tactical_archetypes.liberator.charge": "%s  +%s%% (%s/%s)",
+  "actionbar.tactical_archetypes.liberator.ready": "%s  +%s%% (%s/%s) ★",
+  "actionbar.tactical_archetypes.liberator.active": "%s  +%s%% (%ss)",
+  "death.attack.tactical_archetypes.secondary_slash": "%1$s đã bị %2$s hạ gục",
+  "death.attack.tactical_archetypes.phalanx_burst": "%1$s đã bị nghiền nát bởi vụ nổ Trận pháp thuật sư của %2$s",
+  "death.attack.tactical_archetypes.reaper_splash": "%1$s đã bị xé nát bởi nhát chém Thu hoạch giả của %2$s",
+  "death.attack.tactical_archetypes.chain_bounce": "%1$s đã bị trúng đòn bởi mũi tên Liên thuật sư của %2$s"
+}

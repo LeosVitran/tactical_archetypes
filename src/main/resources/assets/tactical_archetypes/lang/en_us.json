@@ -1,0 +1,59 @@
+{
+  "itemGroup.tactical_archetypes": "Tactical Archetypes",
+  "enchantment.tactical_archetypes.musha": "Soloblade",
+  "enchantment.tactical_archetypes.liberator": "Liberator",
+  "enchantment.tactical_archetypes.mystic": "Mystic Caster",
+  "enchantment.tactical_archetypes.phalanx": "Phalanx Caster",
+  "enchantment.tactical_archetypes.swordmaster": "Swordmaster",
+  "enchantment.tactical_archetypes.reaper": "Reaper",
+  "enchantment.tactical_archetypes.chain": "Chain Caster",
+  "enchantment.tactical_archetypes.incantation": "Incantation Medic",
+  "enchantment.tactical_archetypes.guardian": "Guardian",
+
+  "tooltip.tactical_archetypes.musha.1": "While injured, gain up to +%s%% melee damage, +%s%% movement speed, and +%s%% knockback resistance (reaches max at half health).",
+  "tooltip.tactical_archetypes.musha.2": "Melee hits restore %s%% of the actual damage dealt as health, up to %s HP per hit.",
+  "tooltip.tactical_archetypes.musha.3": "Cannot receive external healing (including food and natural regeneration); only attacking restores health.",
+  "tooltip.tactical_archetypes.musha.4": "Chest armor only; exclusive with other chest archetype enchantments.",
+
+  "tooltip.tactical_archetypes.liberator.1": "Gain 1 stack every %s seconds while not in a liberation state, up to %s stacks.",
+  "tooltip.tactical_archetypes.liberator.2": "Your next melee hit consumes all stacks and enters a liberation state for %s seconds: melee damage is increased by %s%% per stack consumed.",
+  "tooltip.tactical_archetypes.liberator.3": "The triggering hit is boosted immediately and stacks do not build during the state. Chest armor only; exclusive with other chest archetype enchantments.",
+
+  "tooltip.tactical_archetypes.mystic.1": "While drawing a bow, gain 1 stack every %s seconds, up to %s stacks.",
+  "tooltip.tactical_archetypes.mystic.2": "Releasing the bow fires one extra arrow per stack, each dealing %s%% of the main arrow's base damage with a ±%s° spread.",
+  "tooltip.tactical_archetypes.mystic.3": "Bows only; extra arrows consume no ammunition and do not inherit Infinity, Flame, Punch or similar enchantments. Cannot be combined with Chain Caster.",
+
+  "tooltip.tactical_archetypes.phalanx.1": "While sneaking, damage you take is reduced by %s%%.",
+  "tooltip.tactical_archetypes.phalanx.2": "Sneaking melee hits trigger a burst that deals %s damage to enemies within %s blocks.",
+  "tooltip.tactical_archetypes.phalanx.3": "Burst cooldown: %s seconds. Chest armor only; exclusive with other chest archetype enchantments.",
+
+  "tooltip.tactical_archetypes.swordmaster.1": "Sword melee hits that leave the target alive trigger a second strike dealing %s%% of the actual damage dealt.",
+  "tooltip.tactical_archetypes.swordmaster.2": "The second strike ignores armor, costs no extra durability and triggers no other on-hit effects. Swords only.",
+
+  "tooltip.tactical_archetypes.reaper.1": "Melee hits splash other enemies within %s blocks for %s%% of the actual damage dealt.",
+  "tooltip.tactical_archetypes.reaper.2": "Restore %s HP for each enemy damaged, counting at most %s enemies per swing.",
+  "tooltip.tactical_archetypes.reaper.3": "Cannot receive external healing (including food and natural regeneration); only attacking restores health.",
+  "tooltip.tactical_archetypes.reaper.4": "Chest armor only; exclusive with other chest archetype enchantments.",
+
+  "tooltip.tactical_archetypes.chain.1": "Arrow hits leap to up to %s nearby enemies, searching within %s blocks of the previous target.",
+  "tooltip.tactical_archetypes.chain.2": "Each leap deals %s%% of the previous hit's actual damage and briefly slows the target.",
+  "tooltip.tactical_archetypes.chain.3": "Trigger cooldown: %s seconds. Works with bows and crossbows; exclusive with Mystic Caster on a bow.",
+
+  "tooltip.tactical_archetypes.incantation.1": "Melee hits heal the most wounded ally within %s blocks for %s%% of the actual damage dealt, up to %s HP.",
+  "tooltip.tactical_archetypes.incantation.2": "Never heals yourself. Cooldown: %s seconds; no cooldown is started when no ally needs healing.",
+  "tooltip.tactical_archetypes.incantation.3": "Chest armor only; exclusive with other chest archetype enchantments.",
+
+  "tooltip.tactical_archetypes.guardian.1": "Blocking an attack with a shield grants %s absorption HP for %s seconds to you and allies within %s blocks.",
+  "tooltip.tactical_archetypes.guardian.2": "Absorption only — this does not heal. Cooldown: %s seconds; you also receive the ward yourself.",
+  "tooltip.tactical_archetypes.guardian.3": "Shields only; stronger existing absorption is not overwritten.",
+
+  "tooltip.tactical_archetypes.disabled": "(disabled by configuration)",
+  "actionbar.tactical_archetypes.mystic.charge": "%s  %s",
+  "actionbar.tactical_archetypes.liberator.charge": "%s  +%s%% (%s/%s)",
+  "actionbar.tactical_archetypes.liberator.ready": "%s  +%s%% (%s/%s) ★",
+  "actionbar.tactical_archetypes.liberator.active": "%s  +%s%% (%ss)",
+  "death.attack.tactical_archetypes.secondary_slash": "%1$s was cut down by %2$s",
+  "death.attack.tactical_archetypes.phalanx_burst": "%1$s was crushed by a Phalanx Caster burst from %2$s",
+  "death.attack.tactical_archetypes.reaper_splash": "%1$s was torn apart by a Reaper slash from %2$s",
+  "death.attack.tactical_archetypes.chain_bounce": "%1$s was struck by a Chain Caster arc from %2$s"
+}

@@ -1,0 +1,59 @@
+{
+  "itemGroup.tactical_archetypes": "Archetypy Taktyczne",
+  "enchantment.tactical_archetypes.musha": "Samotna klinga",
+  "enchantment.tactical_archetypes.liberator": "Wyzwoliciel",
+  "enchantment.tactical_archetypes.mystic": "Mistyk",
+  "enchantment.tactical_archetypes.phalanx": "Falanga",
+  "enchantment.tactical_archetypes.swordmaster": "Mistrz miecza",
+  "enchantment.tactical_archetypes.reaper": "Żniwiarz",
+  "enchantment.tactical_archetypes.chain": "Łańcuchowy czarownik",
+  "enchantment.tactical_archetypes.incantation": "Czarodziej-uzdrowiciel",
+  "enchantment.tactical_archetypes.guardian": "Strażnik",
+
+  "tooltip.tactical_archetypes.musha.1": "Gdy jesteś ranny, zyskujesz do +%s%% obrażeń wręcz, +%s%% prędkości ruchu i +%s%% odporności na odrzut (maksimum przy połowie zdrowia).",
+  "tooltip.tactical_archetypes.musha.2": "Ciosy wręcz przywracają %s%% rzeczywistych zadanych obrażeń jako zdrowie, maksymalnie %s HP na cios.",
+  "tooltip.tactical_archetypes.musha.3": "Nie może otrzymywać zewnętrznego leczenia (w tym jedzenia i naturalnej regeneracji); zdrowie przywracają wyłącznie ataki.",
+  "tooltip.tactical_archetypes.musha.4": "Tylko napierśnik; niezgodne z innymi zaklęciami archetypu napierśnika.",
+
+  "tooltip.tactical_archetypes.liberator.1": "Poza stanem wyzwolenia otrzymujesz 1 ładunek co %s sekund, maksymalnie %s ładunków.",
+  "tooltip.tactical_archetypes.liberator.2": "Następny cios wręcz zużywa wszystkie ładunki i wprowadza stan wyzwolenia na %s sekund: obrażenia wręcz rosną o %s%% za każdy zużyty ładunek.",
+  "tooltip.tactical_archetypes.liberator.3": "Cios wyzwalający nie jest wzmocniony, a podczas stanu nie gromadzą się ładunki. Tylko napierśnik; niezgodne z innymi zaklęciami archetypu napierśnika.",
+
+  "tooltip.tactical_archetypes.mystic.1": "Podczas napinania łuku otrzymujesz 1 ładunek co %s sekund, maksymalnie %s ładunków.",
+  "tooltip.tactical_archetypes.mystic.2": "Po zwolnieniu cięciwy wystrzeliwana jest jedna dodatkowa strzała za każdy ładunek; każda zadaje %s%% bazowych obrażeń głównej strzały z rozrzutem ±%s°.",
+  "tooltip.tactical_archetypes.mystic.3": "Tylko łuki; dodatkowe strzały nie zużywają amunicji i nie dziedziczą Nieskończoności, Ognia, Odrzutu ani podobnych zaklęć. Niezgodne z Łańcuchowym czarownikiem.",
+
+  "tooltip.tactical_archetypes.phalanx.1": "W kucki otrzymywane obrażenia są zmniejszone o %s%%.",
+  "tooltip.tactical_archetypes.phalanx.2": "Cios wręcz w kucki wywołuje wybuch zadający %s obrażeń wrogom w promieniu %s bloków.",
+  "tooltip.tactical_archetypes.phalanx.3": "Czas odnowienia wybuchu: %s sekund. Tylko napierśnik; niezgodne z innymi zaklęciami archetypu napierśnika.",
+
+  "tooltip.tactical_archetypes.swordmaster.1": "Cios mieczem w głównej ręce, po którym cel pozostaje żywy, wywołuje drugie cięcie zadające %s%% rzeczywistych obrażeń.",
+  "tooltip.tactical_archetypes.swordmaster.2": "Drugie cięcie ignoruje pancerz, nie zużywa dodatkowej trwałości i nie wyzwala innych efektów trafienia. Tylko miecze.",
+
+  "tooltip.tactical_archetypes.reaper.1": "Ciosy wręcz zadają innym wrogom w promieniu %s bloków %s%% rzeczywistych obrażeń.",
+  "tooltip.tactical_archetypes.reaper.2": "Przywraca %s HP za każdego rannego wroga, licząc maksymalnie %s wrogów na cios.",
+  "tooltip.tactical_archetypes.reaper.3": "Nie może otrzymywać zewnętrznego leczenia (w tym jedzenia i naturalnej regeneracji); zdrowie przywracają wyłącznie ataki.",
+  "tooltip.tactical_archetypes.reaper.4": "Tylko napierśnik; niezgodne z innymi zaklęciami archetypu napierśnika.",
+
+  "tooltip.tactical_archetypes.chain.1": "Trafienia strzał odbijają się do maksymalnie %s pobliskich wrogów, szukając w promieniu %s bloków od poprzedniego celu.",
+  "tooltip.tactical_archetypes.chain.2": "Każde odbicie zadaje %s%% rzeczywistych obrażeń poprzedniego trafienia i na krótko spowalnia cel.",
+  "tooltip.tactical_archetypes.chain.3": "Czas odnowienia: %s sekund. Działa z łukami i kuszami; na łuku niezgodne z Mistykiem.",
+
+  "tooltip.tactical_archetypes.incantation.1": "Ciosy wręcz leczą najbardziej rannego sojusznika w promieniu %s bloków o %s%% rzeczywistych obrażeń, maksymalnie o %s HP.",
+  "tooltip.tactical_archetypes.incantation.2": "Nigdy nie leczy samego siebie. Czas odnowienia: %s sekund; jeśli żaden sojusznik nie potrzebuje leczenia, odnowienie nie zaczyna się.",
+  "tooltip.tactical_archetypes.incantation.3": "Tylko napierśnik; niezgodne z innymi zaklęciami archetypu napierśnika.",
+
+  "tooltip.tactical_archetypes.guardian.1": "Skuteczne zablokowanie ataku tarczą daje tobie i sojusznikom w promieniu %s bloków %s HP absorpcji na %s sekund.",
+  "tooltip.tactical_archetypes.guardian.2": "Tylko absorpcja — nie leczy. Czas odnowienia: %s sekund; ty również otrzymujesz ochronę.",
+  "tooltip.tactical_archetypes.guardian.3": "Tylko tarcze; silniejsza istniejąca absorpcja nie jest nadpisywana.",
+
+  "tooltip.tactical_archetypes.disabled": "(wyłączone w konfiguracji)",
+  "actionbar.tactical_archetypes.mystic.charge": "%s  %s",
+  "actionbar.tactical_archetypes.liberator.charge": "%s  +%s%% (%s/%s)",
+  "actionbar.tactical_archetypes.liberator.ready": "%s  +%s%% (%s/%s) ★",
+  "actionbar.tactical_archetypes.liberator.active": "%s  +%s%% (%ss)",
+  "death.attack.tactical_archetypes.secondary_slash": "%1$s został powalony przez %2$s",
+  "death.attack.tactical_archetypes.phalanx_burst": "%1$s został zmiażdżony przez wybuch Falangi od %2$s",
+  "death.attack.tactical_archetypes.reaper_splash": "%1$s został rozszarpany przez cięcie Żniwiarza od %2$s",
+  "death.attack.tactical_archetypes.chain_bounce": "%1$s został trafiony łukiem Łańcuchowego czarownika od %2$s"
+}

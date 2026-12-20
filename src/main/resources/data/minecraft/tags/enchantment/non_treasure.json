@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "tactical_archetypes:musha",
+    "tactical_archetypes:liberator",
+    "tactical_archetypes:mystic",
+    "tactical_archetypes:phalanx",
+    "tactical_archetypes:swordmaster",
+    "tactical_archetypes:reaper",
+    "tactical_archetypes:chain",
+    "tactical_archetypes:incantation",
+    "tactical_archetypes:guardian"
+  ]
+}

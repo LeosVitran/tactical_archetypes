@@ -1,0 +1,59 @@
+{
+  "itemGroup.tactical_archetypes": "Тактичні архетипи",
+  "enchantment.tactical_archetypes.musha": "Самотній клинок",
+  "enchantment.tactical_archetypes.liberator": "Визволитель",
+  "enchantment.tactical_archetypes.mystic": "Містик",
+  "enchantment.tactical_archetypes.phalanx": "Фаланга",
+  "enchantment.tactical_archetypes.swordmaster": "Майстер меча",
+  "enchantment.tactical_archetypes.reaper": "Жнець",
+  "enchantment.tactical_archetypes.chain": "Ланцюговий заклинач",
+  "enchantment.tactical_archetypes.incantation": "Заклинач-цілитель",
+  "enchantment.tactical_archetypes.guardian": "Охоронець",
+
+  "tooltip.tactical_archetypes.musha.1": "У пораненому стані ви отримуєте до +%s%% шкоди в ближньому бою, +%s%% швидкості руху та +%s%% опору відкиданню (максимум за половини здоров'я).",
+  "tooltip.tactical_archetypes.musha.2": "Удари в ближньому бою відновлюють %s%% фактично завданої шкоди як здоров'я, до %s HP за удар.",
+  "tooltip.tactical_archetypes.musha.3": "Не може отримувати зовнішнє лікування (включно з їжею та природною регенерацією); здоров'я відновлюється лише атаками.",
+  "tooltip.tactical_archetypes.musha.4": "Лише нагрудник; несумісно з іншими зачаруваннями архетипу нагрудника.",
+
+  "tooltip.tactical_archetypes.liberator.1": "Поза станом визволення ви отримуєте 1 заряд кожні %s секунд, максимум %s зарядів.",
+  "tooltip.tactical_archetypes.liberator.2": "Наступний удар у ближньому бою витрачає всі заряди та входить у стан визволення на %s секунд: шкода в ближньому бою зростає на %s%% за кожен витрачений заряд.",
+  "tooltip.tactical_archetypes.liberator.3": "Удар, що активував стан, не підсилюється, а під час стану заряди не накопичуються. Лише нагрудник; несумісно з іншими зачаруваннями архетипу нагрудника.",
+
+  "tooltip.tactical_archetypes.mystic.1": "Натягуючи лук, ви отримуєте 1 заряд кожні %s секунд, максимум %s зарядів.",
+  "tooltip.tactical_archetypes.mystic.2": "Під час відпускання тятиви випускається одна додаткова стріла за кожен заряд; кожна завдає %s%% базової шкоди основної стріли з розкидом ±%s°.",
+  "tooltip.tactical_archetypes.mystic.3": "Лише луки; додаткові стріли не витрачають боєприпаси та не успадковують Нескінченність, Полум'я, Відштовхування чи подібні зачарування. Несумісно з Ланцюговим заклиначем.",
+
+  "tooltip.tactical_archetypes.phalanx.1": "У присіді отримувана шкода зменшується на %s%%.",
+  "tooltip.tactical_archetypes.phalanx.2": "Удар у ближньому бою в присіді викликає вибух, що завдає %s шкоди ворогам у радіусі %s блоків.",
+  "tooltip.tactical_archetypes.phalanx.3": "Перезарядка вибуху: %s секунд. Лише нагрудник; несумісно з іншими зачаруваннями архетипу нагрудника.",
+
+  "tooltip.tactical_archetypes.swordmaster.1": "Удар мечем в основній руці в ближньому бою, після якого ціль лишається живою, викликає другий удар на %s%% фактично завданої шкоди.",
+  "tooltip.tactical_archetypes.swordmaster.2": "Другий удар ігнорує броню, не витрачає додаткової міцності та не запускає інші ефекти влучання. Лише мечі.",
+
+  "tooltip.tactical_archetypes.reaper.1": "Удари в ближньому бою завдають іншим ворогам у радіусі %s блоків %s%% фактично завданої шкоди.",
+  "tooltip.tactical_archetypes.reaper.2": "Відновлює %s HP за кожного пораненого ворога, враховуючи не більше %s ворогів за удар.",
+  "tooltip.tactical_archetypes.reaper.3": "Не може отримувати зовнішнє лікування (включно з їжею та природною регенерацією); здоров'я відновлюється лише атаками.",
+  "tooltip.tactical_archetypes.reaper.4": "Лише нагрудник; несумісно з іншими зачаруваннями архетипу нагрудника.",
+
+  "tooltip.tactical_archetypes.chain.1": "Влучання стріл переходять до найближчих ворогів, максимум %s цілей, у радіусі %s блоків від попередньої цілі.",
+  "tooltip.tactical_archetypes.chain.2": "Кожен стрибок завдає %s%% фактичної шкоди попереднього влучання та ненадовго сповільнює ціль.",
+  "tooltip.tactical_archetypes.chain.3": "Перезарядка спрацювання: %s секунд. Працює з луками та арбалетами; на луці несумісно з Містиком.",
+
+  "tooltip.tactical_archetypes.incantation.1": "Удари в ближньому бою лікують найбільш пораненого союзника в радіусі %s блоків на %s%% фактично завданої шкоди, максимум на %s HP.",
+  "tooltip.tactical_archetypes.incantation.2": "Ніколи не лікує самого себе. Перезарядка: %s секунд; якщо союзникам не потрібне лікування, перезарядка не починається.",
+  "tooltip.tactical_archetypes.incantation.3": "Лише нагрудник; несумісно з іншими зачаруваннями архетипу нагрудника.",
+
+  "tooltip.tactical_archetypes.guardian.1": "Успішний блок атаки щитом дає вам і союзникам у радіусі %s блоків %s HP поглинання на %s секунд.",
+  "tooltip.tactical_archetypes.guardian.2": "Лише поглинання — не лікування. Перезарядка: %s секунд; ви також отримуєте захист.",
+  "tooltip.tactical_archetypes.guardian.3": "Лише щити; сильніше наявне поглинання не перезаписується.",
+
+  "tooltip.tactical_archetypes.disabled": "(вимкнено конфігурацією)",
+  "actionbar.tactical_archetypes.mystic.charge": "%s  %s",
+  "actionbar.tactical_archetypes.liberator.charge": "%s  +%s%% (%s/%s)",
+  "actionbar.tactical_archetypes.liberator.ready": "%s  +%s%% (%s/%s) ★",
+  "actionbar.tactical_archetypes.liberator.active": "%s  +%s%% (%ss)",
+  "death.attack.tactical_archetypes.secondary_slash": "%1$s був зражений %2$s",
+  "death.attack.tactical_archetypes.phalanx_burst": "%1$s був розчавлений вибухом Фаланги від %2$s",
+  "death.attack.tactical_archetypes.reaper_splash": "%1$s був розшматований ударом Женця від %2$s",
+  "death.attack.tactical_archetypes.chain_bounce": "%1$s був уражений дугою Ланцюгового заклинача від %2$s"
+}

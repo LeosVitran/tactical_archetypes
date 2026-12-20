@@ -1,0 +1,59 @@
+{
+  "itemGroup.tactical_archetypes": "Archetipi Tattici",
+  "enchantment.tactical_archetypes.musha": "Lama solitaria",
+  "enchantment.tactical_archetypes.liberator": "Liberatore",
+  "enchantment.tactical_archetypes.mystic": "Mistico",
+  "enchantment.tactical_archetypes.phalanx": "Falange",
+  "enchantment.tactical_archetypes.swordmaster": "Maestro di spada",
+  "enchantment.tactical_archetypes.reaper": "Mietitore",
+  "enchantment.tactical_archetypes.chain": "Incatenatore",
+  "enchantment.tactical_archetypes.incantation": "Guaritore incantatore",
+  "enchantment.tactical_archetypes.guardian": "Guardiano",
+
+  "tooltip.tactical_archetypes.musha.1": "Mentre sei ferito, ottieni fino a +%s%% di danni corpo a corpo, +%s%% di velocità di movimento e +%s%% di resistenza al contraccolpo (massimo a metà vita).",
+  "tooltip.tactical_archetypes.musha.2": "I colpi corpo a corpo ripristinano il %s%% dei danni reali inflitti come vita, fino a %s HP per colpo.",
+  "tooltip.tactical_archetypes.musha.3": "Non può ricevere cure esterne (inclusi cibo e rigenerazione naturale); solo attaccare ripristina vita.",
+  "tooltip.tactical_archetypes.musha.4": "Solo corazza; incompatibile con altri incantesimi di archetipo per corazza.",
+
+  "tooltip.tactical_archetypes.liberator.1": "Fuori dallo stato di liberazione, ottieni 1 carica ogni %s secondi, fino a %s cariche.",
+  "tooltip.tactical_archetypes.liberator.2": "Il prossimo colpo corpo a corpo consuma tutte le cariche ed entra nello stato di liberazione per %s secondi: i danni corpo a corpo aumentano del %s%% per ogni carica consumata.",
+  "tooltip.tactical_archetypes.liberator.3": "Il colpo che lo attiva non viene potenziato e durante lo stato non si accumulano cariche. Solo corazza; incompatibile con altri incantesimi di archetipo per corazza.",
+
+  "tooltip.tactical_archetypes.mystic.1": "Mentre tendi un arco, ottieni 1 carica ogni %s secondi, fino a %s cariche.",
+  "tooltip.tactical_archetypes.mystic.2": "Rilasciando l'arco si scaglia una freccia extra per carica; ciascuna infligge il %s%% del danno base della freccia principale con una dispersione di ±%s°.",
+  "tooltip.tactical_archetypes.mystic.3": "Solo archi; le frecce extra non consumano munizioni e non ereditano Infinito, Fiamma, Spinta o incantesimi simili. Incompatibile con Incatenatore.",
+
+  "tooltip.tactical_archetypes.phalanx.1": "Mentre sei accovacciato, i danni subiti sono ridotti del %s%%.",
+  "tooltip.tactical_archetypes.phalanx.2": "I colpi corpo a corpo da accovacciato attivano un'esplosione che infligge %s danni ai nemici entro %s blocchi.",
+  "tooltip.tactical_archetypes.phalanx.3": "Tempo di ricarica dell'esplosione: %s secondi. Solo corazza; incompatibile con altri incantesimi di archetipo per corazza.",
+
+  "tooltip.tactical_archetypes.swordmaster.1": "I colpi corpo a corpo con la spada nella mano principale che lasciano vivo il bersaglio attivano un secondo fendente che infligge il %s%% dei danni reali inflitti.",
+  "tooltip.tactical_archetypes.swordmaster.2": "Il secondo fendente ignora l'armatura, non consuma durabilità extra e non attiva altri effetti di colpo. Solo spade.",
+
+  "tooltip.tactical_archetypes.reaper.1": "I colpi corpo a corpo colpiscono altri nemici entro %s blocchi con il %s%% dei danni reali inflitti.",
+  "tooltip.tactical_archetypes.reaper.2": "Ripristina %s HP per ogni nemico danneggiato, contando al massimo %s nemici per colpo.",
+  "tooltip.tactical_archetypes.reaper.3": "Non può ricevere cure esterne (inclusi cibo e rigenerazione naturale); solo attaccare ripristina vita.",
+  "tooltip.tactical_archetypes.reaper.4": "Solo corazza; incompatibile con altri incantesimi di archetipo per corazza.",
+
+  "tooltip.tactical_archetypes.chain.1": "I colpi di freccia rimbalzano fino a %s nemici vicini, cercando entro %s blocchi dal bersaglio precedente.",
+  "tooltip.tactical_archetypes.chain.2": "Ogni rimbalzo infligge il %s%% dei danni reali del colpo precedente e rallenta brevemente il bersaglio.",
+  "tooltip.tactical_archetypes.chain.3": "Tempo di ricarica: %s secondi. Funziona con archi e balestre; incompatibile con Mistico su un arco.",
+
+  "tooltip.tactical_archetypes.incantation.1": "I colpi corpo a corpo curano l'alleato più ferito entro %s blocchi del %s%% dei danni reali inflitti, fino a %s HP.",
+  "tooltip.tactical_archetypes.incantation.2": "Non cura mai te stesso. Tempo di ricarica: %s secondi; non parte alcuna ricarica se nessun alleato ha bisogno di cure.",
+  "tooltip.tactical_archetypes.incantation.3": "Solo corazza; incompatibile con altri incantesimi di archetipo per corazza.",
+
+  "tooltip.tactical_archetypes.guardian.1": "Bloccare un attacco con uno scudo concede a te e agli alleati entro %s blocchi %s HP di assorbimento per %s secondi.",
+  "tooltip.tactical_archetypes.guardian.2": "Solo assorbimento: non cura. Tempo di ricarica: %s secondi; ricevi anche tu la protezione.",
+  "tooltip.tactical_archetypes.guardian.3": "Solo scudi; un assorbimento esistente più forte non viene sovrascritto.",
+
+  "tooltip.tactical_archetypes.disabled": "(disattivato dalla configurazione)",
+  "actionbar.tactical_archetypes.mystic.charge": "%s  %s",
+  "actionbar.tactical_archetypes.liberator.charge": "%s  +%s%% (%s/%s)",
+  "actionbar.tactical_archetypes.liberator.ready": "%s  +%s%% (%s/%s) ★",
+  "actionbar.tactical_archetypes.liberator.active": "%s  +%s%% (%ss)",
+  "death.attack.tactical_archetypes.secondary_slash": "%1$s è stato abbattuto da %2$s",
+  "death.attack.tactical_archetypes.phalanx_burst": "%1$s è stato schiacciato da un'esplosione di Falange di %2$s",
+  "death.attack.tactical_archetypes.reaper_splash": "%1$s è stato squarciato da un fendente di Mietitore di %2$s",
+  "death.attack.tactical_archetypes.chain_bounce": "%1$s è stato colpito da un arco di Incatenatore di %2$s"
+}

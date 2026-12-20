@@ -1,0 +1,59 @@
+{
+  "itemGroup.tactical_archetypes": "戦術職分",
+  "enchantment.tactical_archetypes.musha": "武者",
+  "enchantment.tactical_archetypes.liberator": "解放者",
+  "enchantment.tactical_archetypes.mystic": "秘術師",
+  "enchantment.tactical_archetypes.phalanx": "陣法術師",
+  "enchantment.tactical_archetypes.swordmaster": "剣豪",
+  "enchantment.tactical_archetypes.reaper": "収穫者",
+  "enchantment.tactical_archetypes.chain": "連鎖術師",
+  "enchantment.tactical_archetypes.incantation": "呪癒師",
+  "enchantment.tactical_archetypes.guardian": "守護者",
+
+  "tooltip.tactical_archetypes.musha.1": "負傷時、近接ダメージ最大 +%s%%・移動速度最大 +%s%%・ノックバック耐性最大 +%s%% を得る（体力半分で最大）。",
+  "tooltip.tactical_archetypes.musha.2": "近接攻撃が命中すると、実際に与えたダメージの %s%% を体力として回復する（1回につき最大 %s）。",
+  "tooltip.tactical_archetypes.musha.3": "外部からの治療（食料や自然回復を含む）は一切受けられず、攻撃による回復のみ有効。",
+  "tooltip.tactical_archetypes.musha.4": "チェストアーマー専用。他のチェスト職階エンチャントとは併用不可。",
+
+  "tooltip.tactical_archetypes.liberator.1": "解放状態でないとき、%s 秒ごとにチャージを1得る（最大 %s）。",
+  "tooltip.tactical_archetypes.liberator.2": "次の近接攻撃命中時に全チャージを消費し、%s 秒間の解放状態に入る。消費した1チャージにつき近接ダメージが %s%% 上昇する。",
+  "tooltip.tactical_archetypes.liberator.3": "引き金となった攻撃には強化は乗らず、解放中はチャージされない。チェストアーマー専用。他のチェスト職階エンチャントとは併用不可。",
+
+  "tooltip.tactical_archetypes.mystic.1": "弓を引いている間、%s 秒ごとにチャージを1得る（最大 %s）。",
+  "tooltip.tactical_archetypes.mystic.2": "弓を放つと、チャージ1につき追加の矢を1本放つ。各矢は主矢の基礎ダメージの %s%% を与え、±%s° の拡散がある。",
+  "tooltip.tactical_archetypes.mystic.3": "弓専用。追加の矢は矢弾を消費せず、無限、火矢、パンチなど追加エンチャントを継承しない。連鎖術師とは併用不可。",
+
+  "tooltip.tactical_archetypes.phalanx.1": "スニーク中、受けるダメージが %s%% 軽減される。",
+  "tooltip.tactical_archetypes.phalanx.2": "スニーク中の近接攻撃命中で爆発が発生し、%s ブロック以内の敵に %s ダメージを与える。",
+  "tooltip.tactical_archetypes.phalanx.3": "爆発のクールダウンは %s 秒。チェストアーマー専用。他のチェスト職階エンチャントとは併用不可。",
+
+  "tooltip.tactical_archetypes.swordmaster.1": "メインハンドの剣で近接攻撃し、対象が生存している場合、実際に与えたダメージの %s%% の追撃を行う。",
+  "tooltip.tactical_archetypes.swordmaster.2": "追撃は防御力を無視し、追加の耐久値を消費せず、他の命中効果も発動しない。剣専用。",
+
+  "tooltip.tactical_archetypes.reaper.1": "近接攻撃命中時、%s ブロック以内の他の敵に実際に与えたダメージの %s%% の範囲ダメージを与える。",
+  "tooltip.tactical_archetypes.reaper.2": "ダメージを与えた敵1体につき %s 体力を回復する（1回の攻撃で最大 %s 体までカウント）。",
+  "tooltip.tactical_archetypes.reaper.3": "外部からの治療（食料や自然回復を含む）は一切受けられず、攻撃による回復のみ有効。",
+  "tooltip.tactical_archetypes.reaper.4": "チェストアーマー専用。他のチェスト職階エンチャントとは併用不可。",
+
+  "tooltip.tactical_archetypes.chain.1": "矢が命中すると、周囲最大 %s 体の敵へ跳ね返る。各跳躍は直前の対象から %s ブロック以内を探索する。",
+  "tooltip.tactical_archetypes.chain.2": "各跳躍は直前のヒットの実際ダメージの %s%% を与え、対象を短時間スロウにする。",
+  "tooltip.tactical_archetypes.chain.3": "発動クールダウン %s 秒。弓とクロスボウの両方で発動可能。弓では秘術師と併用不可。",
+
+  "tooltip.tactical_archetypes.incantation.1": "近接攻撃命中時、%s ブロック以内で最も負傷した味方を、実際に与えたダメージの %s%%（最大 %s 体力）だけ回復する。",
+  "tooltip.tactical_archetypes.incantation.2": "自分自身は決して回復しない。クールダウン %s 秒。回復が必要な味方がいない場合はクールダウンしない。",
+  "tooltip.tactical_archetypes.incantation.3": "チェストアーマー専用。他のチェスト職階エンチャントとは併用不可。",
+
+  "tooltip.tactical_archetypes.guardian.1": "盾で攻撃を防いだとき、自分と %s ブロック以内の味方に %s の吸収体力を %s 秒間付与する。",
+  "tooltip.tactical_archetypes.guardian.2": "吸収体力のみを付与し、回復はしない。クールダウン %s 秒。自分もこの加護を受ける。",
+  "tooltip.tactical_archetypes.guardian.3": "盾専用。既にあるより強い吸収体力は上書きしない。",
+
+  "tooltip.tactical_archetypes.disabled": "（設定により無効）",
+  "actionbar.tactical_archetypes.mystic.charge": "%s  %s",
+  "actionbar.tactical_archetypes.liberator.charge": "%s  +%s%% (%s/%s)",
+  "actionbar.tactical_archetypes.liberator.ready": "%s  +%s%% (%s/%s) ★",
+  "actionbar.tactical_archetypes.liberator.active": "%s  +%s%% (%ss)",
+  "death.attack.tactical_archetypes.secondary_slash": "%1$s は %2$s に斬り伏せられた",
+  "death.attack.tactical_archetypes.phalanx_burst": "%1$s は %2$s の陣法術師の爆発に倒された",
+  "death.attack.tactical_archetypes.reaper_splash": "%1$s は %2$s の収穫者の範囲攻撃に倒された",
+  "death.attack.tactical_archetypes.chain_bounce": "%1$s は %2$s の連鎖術師の跳躍に撃たれた"
+}

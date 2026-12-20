@@ -1,0 +1,59 @@
+{
+  "itemGroup.tactical_archetypes": "สายอาชีพยุทธวิธี",
+  "enchantment.tactical_archetypes.musha": "ดาบเดี่ยว",
+  "enchantment.tactical_archetypes.liberator": "ผู้ปลดปล่อย",
+  "enchantment.tactical_archetypes.mystic": "นักเวทมนตร์ลี้ลับ",
+  "enchantment.tactical_archetypes.phalanx": "นักเวทขบวนทัพ",
+  "enchantment.tactical_archetypes.swordmaster": "จอมดาบ",
+  "enchantment.tactical_archetypes.reaper": "นักเก็บเกี่ยว",
+  "enchantment.tactical_archetypes.chain": "นักเวทโซ่",
+  "enchantment.tactical_archetypes.incantation": "นักบวชรักษา",
+  "enchantment.tactical_archetypes.guardian": "ผู้พิทักษ์",
+
+  "tooltip.tactical_archetypes.musha.1": "เมื่อบาดเจ็บ จะได้รับพลังโจมตีระยะประชิดสูงสุด +%s%% ความเร็วเคลื่อนที่ +%s%% และต้านทานการกระเด็น +%s%% (สูงสุดเมื่อเลือดเหลือครึ่ง)",
+  "tooltip.tactical_archetypes.musha.2": "การโจมตีระยะประชิดฟื้นฟูเลือดเป็น %s%% ของความเสียหายจริงที่ทำได้ สูงสุด %s HP ต่อครั้ง",
+  "tooltip.tactical_archetypes.musha.3": "ไม่สามารถรับการรักษาจากภายนอกได้ (รวมถึงอาหารและการฟื้นฟูตามธรรมชาติ) รักษาเลือดได้จากการโจมตีเท่านั้น",
+  "tooltip.tactical_archetypes.musha.4": "ใช้ได้กับเกราะอกเท่านั้น ไม่สามารถใช้ร่วมกับคำรบสายอาชีพเกราะอกอื่นได้",
+
+  "tooltip.tactical_archetypes.liberator.1": "เมื่อไม่อยู่ในสถานะปลดปล่อย จะได้รับ 1 ชาร์จทุก %s วินาที สูงสุด %s ชาร์จ",
+  "tooltip.tactical_archetypes.liberator.2": "การโจมตีระยะประชิดครั้งถัดไปจะใช้ชาร์จทั้งหมดและเข้าสู่สถานะปลดปล่อยเป็นเวลา %s วินาที: ความเสียหายระยะประชิดเพิ่มขึ้น %s%% ต่อชาร์จที่ใช้",
+  "tooltip.tactical_archetypes.liberator.3": "การโจมตีที่กระตุ้นจะไม่ได้รับการเสริมพลัง และจะไม่สะสมชาร์จระหว่างสถานะ ใช้ได้กับเกราะอกเท่านั้น ไม่สามารถใช้ร่วมกับคำรบสายอาชีพเกราะอกอื่นได้",
+
+  "tooltip.tactical_archetypes.mystic.1": "ขณะดึงธนู จะได้รับ 1 ชาร์จทุก %s วินาที สูงสุด %s ชาร์จ",
+  "tooltip.tactical_archetypes.mystic.2": "เมื่อปล่อยสายธนู จะยิงลูกศรเพิ่มหนึ่งลูกต่อชาร์จ แต่ละลูกสร้างความเสียหาย %s%% ของความเสียหายพื้นฐานของลูกศรหลัก โดยมีการกระจาย ±%s°",
+  "tooltip.tactical_archetypes.mystic.3": "ใช้ได้กับธนูเท่านั้น ลูกศรเพิ่มเติมไม่ใช้กระสุนและไม่สืบทอดคำรบวิญญาณอสูร เปลวไฟ ผลักออก หรือคำรบอื่นที่คล้ายกัน ไม่สามารถใช้ร่วมกับนักเวทโซ่ได้",
+
+  "tooltip.tactical_archetypes.phalanx.1": "ขณะย่อตัว ความเสียหายที่ได้รับลดลง %s%%",
+  "tooltip.tactical_archetypes.phalanx.2": "การโจมตีระยะประชิดขณะย่อตัวจะกระตุ้นการระเบิด สร้างความเสียหาย %s แก่ศัตรูภายใน %s บล็อก",
+  "tooltip.tactical_archetypes.phalanx.3": "คูลดาวน์การระเบิด %s วินาที ใช้ได้กับเกราะอกเท่านั้น ไม่สามารถใช้ร่วมกับคำรบสายอาชีพเกราะอกอื่นได้",
+
+  "tooltip.tactical_archetypes.swordmaster.1": "การโจมตีระยะประชิดด้วยดาบในมือหลักที่ยังทำให้เป้าหมายมีชีวิตอยู่ จะกระตุ้นการฟันครั้งที่สองสร้างความเสียหาย %s%% ของความเสียหายจริง",
+  "tooltip.tactical_archetypes.swordmaster.2": "การฟันครั้งที่สองมองข้ามเกราะ ไม่ใช้ความทนทานเพิ่มเติม และไม่กระตุ้นเอฟเฟกต์การโจมตีอื่น ใช้ได้กับดาบเท่านั้น",
+
+  "tooltip.tactical_archetypes.reaper.1": "การโจมตีระยะประชิดสร้างความเสียหายวงกว้างแก่ศัตรูอื่นภายใน %s บล็อก เป็น %s%% ของความเสียหายจริง",
+  "tooltip.tactical_archetypes.reaper.2": "ฟื้นฟู %s HP ต่อศัตรูหนึ่งตัวที่ได้รับความเสียหาย นับสูงสุด %s ตัวต่อการโจมตีหนึ่งครั้ง",
+  "tooltip.tactical_archetypes.reaper.3": "ไม่สามารถรับการรักษาจากภายนอกได้ (รวมถึงอาหารและการฟื้นฟูตามธรรมชาติ) รักษาเลือดได้จากการโจมตีเท่านั้น",
+  "tooltip.tactical_archetypes.reaper.4": "ใช้ได้กับเกราะอกเท่านั้น ไม่สามารถใช้ร่วมกับคำรบสายอาชีพเกราะอกอื่นได้",
+
+  "tooltip.tactical_archetypes.chain.1": "ลูกศรที่โดนเป้าหมายจะกระเด็นไปยังศัตรูใกล้เคียงสูงสุด %s ตัว โดยค้นหาภายใน %s บล็อกจากเป้าหมายก่อนหน้า",
+  "tooltip.tactical_archetypes.chain.2": "การกระเด็นแต่ละครั้งสร้างความเสียหาย %s%% ของความเสียหายจริงจากการโจมตีก่อนหน้า และทำให้เป้าหมายเคลื่อนที่ช้าลงชั่วคราว",
+  "tooltip.tactical_archetypes.chain.3": "คูลดาวน์การทำงาน %s วินาที ใช้ได้กับทั้งธนูและหน้าไม้ บนธนูไม่สามารถใช้ร่วมกับนักเวทมนตร์ลี้ลับได้",
+
+  "tooltip.tactical_archetypes.incantation.1": "การโจมตีระยะประชิดรักษาพันธมิตรที่บาดเจ็บมากที่สุดภายใน %s บล็อก เป็น %s%% ของความเสียหายจริง สูงสุด %s HP",
+  "tooltip.tactical_archetypes.incantation.2": "ไม่รักษาตัวเองเด็ดขาด คูลดาวน์ %s วินาที หากไม่มีพันธมิตรที่ต้องการรักษาจะไม่เริ่มคูลดาวน์",
+  "tooltip.tactical_archetypes.incantation.3": "ใช้ได้กับเกราะอกเท่านั้น ไม่สามารถใช้ร่วมกับคำรบสายอาชีพเกราะอกอื่นได้",
+
+  "tooltip.tactical_archetypes.guardian.1": "เมื่อป้องกันการโจมตีด้วยโล่สำเร็จ จะมอบการดูดซับความเสียหาย %s HP เป็นเวลา %s วินาทีแก่คุณและพันธมิตรภายใน %s บล็อก",
+  "tooltip.tactical_archetypes.guardian.2": "ให้เฉพาะการดูดซับความเสียหาย ไม่รักษา คูลดาวน์ %s วินาที คุณเองก็ได้รับการคุ้มครองนี้ด้วย",
+  "tooltip.tactical_archetypes.guardian.3": "ใช้ได้กับโล่เท่านั้น จะไม่เขียนทับการดูดซับที่มีอยู่แล้วแรงกว่า",
+
+  "tooltip.tactical_archetypes.disabled": "(ปิดใช้งานโดยการตั้งค่า)",
+  "actionbar.tactical_archetypes.mystic.charge": "%s  %s",
+  "actionbar.tactical_archetypes.liberator.charge": "%s  +%s%% (%s/%s)",
+  "actionbar.tactical_archetypes.liberator.ready": "%s  +%s%% (%s/%s) ★",
+  "actionbar.tactical_archetypes.liberator.active": "%s  +%s%% (%ss)",
+  "death.attack.tactical_archetypes.secondary_slash": "%1$s ถูกฟันล้มโดย %2$s",
+  "death.attack.tactical_archetypes.phalanx_burst": "%1$s ถูกบดขยี้โดยการระเบิดของนักเวทขบวนทัพจาก %2$s",
+  "death.attack.tactical_archetypes.reaper_splash": "%1$s ถูกฉีกเป็นชิ้นโดยการโจมตีของนักเก็บเกี่ยวจาก %2$s",
+  "death.attack.tactical_archetypes.chain_bounce": "%1$s ถูกยิงโดยธนูของนักเวทโซ่จาก %2$s"
+}

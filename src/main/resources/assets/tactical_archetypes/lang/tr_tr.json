@@ -1,0 +1,59 @@
+{
+  "itemGroup.tactical_archetypes": "Taktik Arketipler",
+  "enchantment.tactical_archetypes.musha": "Yalnız kılıç",
+  "enchantment.tactical_archetypes.liberator": "Kurtarıcı",
+  "enchantment.tactical_archetypes.mystic": "Mistik",
+  "enchantment.tactical_archetypes.phalanx": "Falanx",
+  "enchantment.tactical_archetypes.swordmaster": "Kılıç ustası",
+  "enchantment.tactical_archetypes.reaper": "Biçici",
+  "enchantment.tactical_archetypes.chain": "Zincir büyücüsü",
+  "enchantment.tactical_archetypes.incantation": "Büyü şifacısı",
+  "enchantment.tactical_archetypes.guardian": "Muhafız",
+
+  "tooltip.tactical_archetypes.musha.1": "Yaralıyken en fazla +%s%% yakın dövüş hasarı, +%s%% hareket hızı ve +%s%% savrulma direnci kazanırsın (yarı sağlıkta maksimum).",
+  "tooltip.tactical_archetypes.musha.2": "Yakın dövüş vuruşları gerçekte verilen hasarın %s%% kadarını sağlık olarak yeniler, vuruş başına en fazla %s HP.",
+  "tooltip.tactical_archetypes.musha.3": "Dışarıdan iyileştirme alamaz (yiyecek ve doğal yenilenme dahil); sağlığı yalnızca saldırmak yeniler.",
+  "tooltip.tactical_archetypes.musha.4": "Yalnızca göğüs zırhı; diğer göğüs zırhı arketip büyüleriyle uyumlu değildir.",
+
+  "tooltip.tactical_archetypes.liberator.1": "Kurtuluş durumunda değilken her %s saniyede 1 yük kazanırsın, en fazla %s yük.",
+  "tooltip.tactical_archetypes.liberator.2": "Sonraki yakın dövüş vuruşun tüm yükleri tüketir ve %s saniye boyunca kurtuluş durumuna girer: tüketilen her yük için yakın dövüş hasarı %s%% artar.",
+  "tooltip.tactical_archetypes.liberator.3": "Tetikleyen vuruş güçlenmez ve durum sırasında yük birikmez. Yalnızca göğüs zırhı; diğer göğüs zırhı arketip büyüleriyle uyumlu değildir.",
+
+  "tooltip.tactical_archetypes.mystic.1": "Yay gererken her %s saniyede 1 yük kazanırsın, en fazla %s yük.",
+  "tooltip.tactical_archetypes.mystic.2": "Yayı bıraktığında her yük için bir ek ok fırlatılır; her biri ana okun temel hasarının %s%% kadarını verir ve ±%s° yayılım uygular.",
+  "tooltip.tactical_archetypes.mystic.3": "Yalnızca yaylar; ek oklar mühimmat harcamaz ve Sonsuzluk, Alev, İtme gibi büyüleri devralmaz. Zincir büyücüsüyle uyumlu değildir.",
+
+  "tooltip.tactical_archetypes.phalanx.1": "Eğilirken aldığın hasar %s%% azalır.",
+  "tooltip.tactical_archetypes.phalanx.2": "Eğilerek yapılan yakın dövüş vuruşları %s blok içindeki düşmanlara %s hasar veren bir patlama tetikler.",
+  "tooltip.tactical_archetypes.phalanx.3": "Patlama bekleme süresi: %s saniye. Yalnızca göğüs zırhı; diğer göğüs zırhı arketip büyüleriyle uyumlu değildir.",
+
+  "tooltip.tactical_archetypes.swordmaster.1": "Ana elde kılıçla yapılan ve hedefi hayatta bırakan yakın dövüş vuruşları, gerçekte verilen hasarın %s%% kadarını veren ikinci bir kesik tetikler.",
+  "tooltip.tactical_archetypes.swordmaster.2": "İkinci kesik zırhı yok sayar, ek dayanıklılık harcamaz ve başka vuruş etkileri tetiklemez. Yalnızca kılıçlar.",
+
+  "tooltip.tactical_archetypes.reaper.1": "Yakın dövüş vuruşları %s blok içindeki diğer düşmanlara gerçekte verilen hasarın %s%% kadarını alan hasarı verir.",
+  "tooltip.tactical_archetypes.reaper.2": "Hasar verilen her düşman için %s HP yeniler, vuruş başına en fazla %s düşman sayılır.",
+  "tooltip.tactical_archetypes.reaper.3": "Dışarıdan iyileştirme alamaz (yiyecek ve doğal yenilenme dahil); sağlığı yalnızca saldırmak yeniler.",
+  "tooltip.tactical_archetypes.reaper.4": "Yalnızca göğüs zırhı; diğer göğüs zırhı arketip büyüleriyle uyumlu değildir.",
+
+  "tooltip.tactical_archetypes.chain.1": "Ok isabetleri önceki hedefin %s blok çevresindeki en fazla %s düşmana sıçrar.",
+  "tooltip.tactical_archetypes.chain.2": "Her sıçrama önceki vuruşun gerçek hasarının %s%% kadarını verir ve hedefi kısa süre yavaşlatır.",
+  "tooltip.tactical_archetypes.chain.3": "Tetiklenme bekleme süresi: %s saniye. Yay ve arbaletlerle çalışır; yayda Mistik ile uyumlu değildir.",
+
+  "tooltip.tactical_archetypes.incantation.1": "Yakın dövüş vuruşları %s blok içindeki en ağır yaralı dostu gerçekte verilen hasarın %s%% kadarını (en fazla %s HP) iyileştirir.",
+  "tooltip.tactical_archetypes.incantation.2": "Asla kendini iyileştirmez. Bekleme süresi: %s saniye; iyileşmeye ihtiyaç duyan dost yoksa bekleme başlamaz.",
+  "tooltip.tactical_archetypes.incantation.3": "Yalnızca göğüs zırhı; diğer göğüs zırhı arketip büyüleriyle uyumlu değildir.",
+
+  "tooltip.tactical_archetypes.guardian.1": "Bir saldırıyı kalkanla engellemek, sana ve %s blok içindeki dostlara %s saniye boyunca %s HP emilim kazandırır.",
+  "tooltip.tactical_archetypes.guardian.2": "Yalnızca emilim — iyileştirmez. Bekleme süresi: %s saniye; korumayı sen de alırsın.",
+  "tooltip.tactical_archetypes.guardian.3": "Yalnızca kalkanlar; mevcut daha güçlü emilim üzerine yazılmaz.",
+
+  "tooltip.tactical_archetypes.disabled": "(yapılandırma ile devre dışı)",
+  "actionbar.tactical_archetypes.mystic.charge": "%s  %s",
+  "actionbar.tactical_archetypes.liberator.charge": "%s  +%s%% (%s/%s)",
+  "actionbar.tactical_archetypes.liberator.ready": "%s  +%s%% (%s/%s) ★",
+  "actionbar.tactical_archetypes.liberator.active": "%s  +%s%% (%ss)",
+  "death.attack.tactical_archetypes.secondary_slash": "%1$s, %2$s tarafından biçildi",
+  "death.attack.tactical_archetypes.phalanx_burst": "%1$s, %2$s kaynaklı bir Falanx patlamasıyla ezildi",
+  "death.attack.tactical_archetypes.reaper_splash": "%1$s, %2$s kaynaklı bir Biçici kesiğiyle parçalandı",
+  "death.attack.tactical_archetypes.chain_bounce": "%1$s, %2$s kaynaklı bir Zincir büyücüsü yayıyla vuruldu"
+}

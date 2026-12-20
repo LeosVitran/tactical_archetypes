@@ -1,0 +1,59 @@
+{
+  "itemGroup.tactical_archetypes": "النماذج التكتيكية",
+  "enchantment.tactical_archetypes.musha": "النصل المنفرد",
+  "enchantment.tactical_archetypes.liberator": "المحرر",
+  "enchantment.tactical_archetypes.mystic": "الساحر الغامض",
+  "enchantment.tactical_archetypes.phalanx": "ساحر الكتيبة",
+  "enchantment.tactical_archetypes.swordmaster": "سيد السيف",
+  "enchantment.tactical_archetypes.reaper": "الحاصد",
+  "enchantment.tactical_archetypes.chain": "ساحر السلاسل",
+  "enchantment.tactical_archetypes.incantation": "طبيب التعاويذ",
+  "enchantment.tactical_archetypes.guardian": "الحارس",
+
+  "tooltip.tactical_archetypes.musha.1": "عند الإصابة، تحصل على ما يصل إلى +%s%% ضرر قتال قريب و+%s%% سرعة حركة و+%s%% مقاومة للارتداد (الحد الأقصى عند نصف الصحة).",
+  "tooltip.tactical_archetypes.musha.2": "تعيد ضربات القتال القريب %s%% من الضرر الفعلي كصحة، بحد أقصى %s نقطة صحة لكل ضربة.",
+  "tooltip.tactical_archetypes.musha.3": "لا يمكنه تلقي العلاج الخارجي (بما في ذلك الطعام والتجدد الطبيعي)؛ الهجوم وحده يعيد الصحة.",
+  "tooltip.tactical_archetypes.musha.4": "للدرع الصدري فقط؛ لا يتوافق مع تعاويذ النمط الأخرى للدرع الصدري.",
+
+  "tooltip.tactical_archetypes.liberator.1": "خارج حالة التحرير، تحصل على شحنة واحدة كل %s ثانية، بحد أقصى %s شحنات.",
+  "tooltip.tactical_archetypes.liberator.2": "تستهلك ضربتك القريبة التالية كل الشحنات وتدخل حالة التحرير لمدة %s ثوانٍ: يزداد ضرر القتال القريب بنسبة %s%% لكل شحنة مستهلكة.",
+  "tooltip.tactical_archetypes.liberator.3": "الضربة التي تفعّل الحالة لا تحصل على التعزيز ولا تتراكم الشحنات أثناءها. للدرع الصدري فقط؛ لا يتوافق مع تعاويذ النمط الأخرى للدرع الصدري.",
+
+  "tooltip.tactical_archetypes.mystic.1": "أثناء سحب القوس، تحصل على شحنة واحدة كل %s ثانية، بحد أقصى %s شحنات.",
+  "tooltip.tactical_archetypes.mystic.2": "عند إفلات الوتر يُطلق سهم إضافي لكل شحنة، ويلحق كل سهم %s%% من الضرر الأساسي للسهم الرئيسي مع تشتت ±%s°.",
+  "tooltip.tactical_archetypes.mystic.3": "للأقواس فقط؛ الأسهم الإضافية لا تستهلك ذخيرة ولا ترث اللانهاية أو اللهب أو الدفع أو ما شابه. لا يتوافق مع ساحر السلاسل.",
+
+  "tooltip.tactical_archetypes.phalanx.1": "أثناء الانخفاض، ينخفض الضرر الذي تتلقاه بنسبة %s%%.",
+  "tooltip.tactical_archetypes.phalanx.2": "ضربات القتال القريب أثناء الانخفاض تفعّل انفجارًا يلحق %s ضررًا بالأعداء ضمن %s مكعبات.",
+  "tooltip.tactical_archetypes.phalanx.3": "مدة انتظار الانفجار: %s ثانية. للدرع الصدري فقط؛ لا يتوافق مع تعاويذ النمط الأخرى للدرع الصدري.",
+
+  "tooltip.tactical_archetypes.swordmaster.1": "ضربات السيف القريبة باليد الرئيسية التي تبقي الهدف حيًا تفعّل ضربة ثانية تلحق %s%% من الضرر الفعلي.",
+  "tooltip.tactical_archetypes.swordmaster.2": "الضربة الثانية تتجاهل الدروع ولا تستهلك متانة إضافية ولا تفعّل تأثيرات إصابة أخرى. للسيوف فقط.",
+
+  "tooltip.tactical_archetypes.reaper.1": "تلحق ضربات القتال القريب %s%% من الضرر الفعلي كضرر منطقة للأعداء الآخرين ضمن %s مكعبات.",
+  "tooltip.tactical_archetypes.reaper.2": "تعيد %s نقطة صحة لكل عدو يتضرر، مع احتساب %s أعداء كحد أقصى لكل ضربة.",
+  "tooltip.tactical_archetypes.reaper.3": "لا يمكنه تلقي العلاج الخارجي (بما في ذلك الطعام والتجدد الطبيعي)؛ الهجوم وحده يعيد الصحة.",
+  "tooltip.tactical_archetypes.reaper.4": "للدرع الصدري فقط؛ لا يتوافق مع تعاويذ النمط الأخرى للدرع الصدري.",
+
+  "tooltip.tactical_archetypes.chain.1": "ترتد ضربات السهم إلى %s أعداء قريبين كحد أقصى، بالبحث ضمن %s مكعبات من الهدف السابق.",
+  "tooltip.tactical_archetypes.chain.2": "يلحق كل ارتداد %s%% من الضرر الفعلي للضربة السابقة ويبطئ الهدف مؤقتًا.",
+  "tooltip.tactical_archetypes.chain.3": "مدة انتظار التفعيل: %s ثانية. يعمل مع الأقواس والقسيّات؛ على القوس لا يتوافق مع الساحر الغامض.",
+
+  "tooltip.tactical_archetypes.incantation.1": "تعالج ضربات القتال القريب الحليف الأكثر إصابة ضمن %s مكعبات بمقدار %s%% من الضرر الفعلي، بحد أقصى %s نقطة صحة.",
+  "tooltip.tactical_archetypes.incantation.2": "لا يعالجك أبدًا. مدة الانتظار: %s ثانية؛ لا تبدأ المدة إذا لم يحتج أي حليف إلى العلاج.",
+  "tooltip.tactical_archetypes.incantation.3": "للدرع الصدري فقط؛ لا يتوافق مع تعاويذ النمط الأخرى للدرع الصدري.",
+
+  "tooltip.tactical_archetypes.guardian.1": "صد هجوم بدرع يمنحك أنت والحلفاء ضمن %s مكعبات %s نقطة صحة امتصاص لمدة %s ثوانٍ.",
+  "tooltip.tactical_archetypes.guardian.2": "امتصاص فقط — لا يعالج. مدة الانتظار: %s ثانية؛ وتحصل أنت أيضًا على الحماية.",
+  "tooltip.tactical_archetypes.guardian.3": "للدرع فقط؛ لا يُستبدل الامتصاص الأقوى الموجود.",
+
+  "tooltip.tactical_archetypes.disabled": "(معطّل حسب الإعدادات)",
+  "actionbar.tactical_archetypes.mystic.charge": "%s  %s",
+  "actionbar.tactical_archetypes.liberator.charge": "%s  +%s%% (%s/%s)",
+  "actionbar.tactical_archetypes.liberator.ready": "%s  +%s%% (%s/%s) ★",
+  "actionbar.tactical_archetypes.liberator.active": "%s  +%s%% (%ss)",
+  "death.attack.tactical_archetypes.secondary_slash": "قُتل %1$s على يد %2$s",
+  "death.attack.tactical_archetypes.phalanx_burst": "سُحق %1$s بانفجار ساحر الكتيبة من %2$s",
+  "death.attack.tactical_archetypes.reaper_splash": "مُزّق %1$s بضربة الحاصد من %2$s",
+  "death.attack.tactical_archetypes.chain_bounce": "أُصيب %1$s بقوس ساحر السلاسل من %2$s"
+}

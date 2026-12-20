@@ -1,0 +1,59 @@
+{
+  "itemGroup.tactical_archetypes": "전술 직군",
+  "enchantment.tactical_archetypes.musha": "무사",
+  "enchantment.tactical_archetypes.liberator": "해방자",
+  "enchantment.tactical_archetypes.mystic": "비술사",
+  "enchantment.tactical_archetypes.phalanx": "진법술사",
+  "enchantment.tactical_archetypes.swordmaster": "검호",
+  "enchantment.tactical_archetypes.reaper": "수확자",
+  "enchantment.tactical_archetypes.chain": "연쇄술사",
+  "enchantment.tactical_archetypes.incantation": "치유주술사",
+  "enchantment.tactical_archetypes.guardian": "수호자",
+
+  "tooltip.tactical_archetypes.musha.1": "부상 상태일 때 최대 근접 피해 +%s%%, 이동 속도 +%s%%, 밀치기 저항 +%s%%를 얻습니다(체력 절반에서 최대).",
+  "tooltip.tactical_archetypes.musha.2": "근접 공격 적중 시 실제로 가한 피해의 %s%%를 체력으로 회복합니다(적중당 최대 %s).",
+  "tooltip.tactical_archetypes.musha.3": "음식과 자연 회복을 포함한 모든 외부 치유를 받을 수 없으며, 공격으로만 체력을 회복할 수 있습니다.",
+  "tooltip.tactical_archetypes.musha.4": "흉갑 전용. 다른 흉갑 직업 인챈트와 함께 사용할 수 없습니다.",
+
+  "tooltip.tactical_archetypes.liberator.1": "해방 상태가 아닐 때 %s초마다 충전을 1 얻습니다(최대 %s).",
+  "tooltip.tactical_archetypes.liberator.2": "다음 근접 공격 적중 시 모든 충전을 소모하고 %s초 동안 해방 상태에 들어갑니다. 소모한 충전 1당 근접 피해가 %s%% 증가합니다.",
+  "tooltip.tactical_archetypes.liberator.3": "해방을 발동한 공격에는 강화가 적용되지 않으며, 해방 중에는 충전되지 않습니다. 흉갑 전용. 다른 흉갑 직업 인챈트와 함께 사용할 수 없습니다.",
+
+  "tooltip.tactical_archetypes.mystic.1": "활을 당기는 동안 %s초마다 충전을 1 얻습니다(최대 %s).",
+  "tooltip.tactical_archetypes.mystic.2": "활시위를 놓으면 충전 1당 화살을 1발 추가로 발사합니다. 추가 화살은 주 화살 기본 피해의 %s%%를 가하며 ±%s°의 확산이 있습니다.",
+  "tooltip.tactical_archetypes.mystic.3": "활 전용. 추가 화살은 화살을 소모하지 않으며 무한, 화염, 밀치기 등 추가 인챈트를 계승하지 않습니다. 연쇄술사와 함께 사용할 수 없습니다.",
+
+  "tooltip.tactical_archetypes.phalanx.1": "웅크리는 동안 받는 피해가 %s%% 감소합니다.",
+  "tooltip.tactical_archetypes.phalanx.2": "웅크린 상태로 근접 공격이 적중하면 폭발이 일어나 %s블록 내의 적에게 %s 피해를 줍니다.",
+  "tooltip.tactical_archetypes.phalanx.3": "폭발 재사용 대기시간은 %s초입니다. 흉갑 전용. 다른 흉갑 직업 인챈트와 함께 사용할 수 없습니다.",
+
+  "tooltip.tactical_archetypes.swordmaster.1": "주손에 검을 들고 근접 공격이 적중했을 때 대상이 살아 있으면 실제로 가한 피해의 %s%%만큼 추가 베기를 가합니다.",
+  "tooltip.tactical_archetypes.swordmaster.2": "추가 베기는 방어력을 무시하며 추가 내구도를 소모하지 않고 다른 적중 효과를 발동하지 않습니다. 검 전용.",
+
+  "tooltip.tactical_archetypes.reaper.1": "근접 공격 적중 시 %s블록 내의 다른 적에게 실제로 가한 피해의 %s%%만큼 광역 피해를 줍니다.",
+  "tooltip.tactical_archetypes.reaper.2": "피해를 준 적 1명당 %s 체력을 회복합니다(한 번의 공격으로 최대 %s명까지 인정).",
+  "tooltip.tactical_archetypes.reaper.3": "음식과 자연 회복을 포함한 모든 외부 치유를 받을 수 없으며, 공격으로만 체력을 회복할 수 있습니다.",
+  "tooltip.tactical_archetypes.reaper.4": "흉갑 전용. 다른 흉갑 직업 인챈트와 함께 사용할 수 없습니다.",
+
+  "tooltip.tactical_archetypes.chain.1": "화살이 적중하면 주변의 적 최대 %s명에게 튕깁니다. 각 도약은 직전 대상의 %s블록 이내에서 탐색합니다.",
+  "tooltip.tactical_archetypes.chain.2": "각 도약은 직전 적중의 실제 피해의 %s%%를 가하고 대상을 잠시 느리게 만듭니다.",
+  "tooltip.tactical_archetypes.chain.3": "발동 재사용 대기시간 %s초. 활과 쇠뇌 모두 발동합니다. 활에서는 비술사와 함께 사용할 수 없습니다.",
+
+  "tooltip.tactical_archetypes.incantation.1": "근접 공격 적중 시 %s블록 내에서 가장 많이 다친 아군을 실제로 가한 피해의 %s%%(최대 %s)만큼 치유합니다.",
+  "tooltip.tactical_archetypes.incantation.2": "자신은 절대 치유하지 않습니다. 재사용 대기시간 %s초. 치유가 필요한 아군이 없으면 대기시간이 시작되지 않습니다.",
+  "tooltip.tactical_archetypes.incantation.3": "흉갑 전용. 다른 흉갑 직업 인챈트와 함께 사용할 수 없습니다.",
+
+  "tooltip.tactical_archetypes.guardian.1": "방패로 공격을 막아내면 자신과 %s블록 내의 아군에게 %s의 흡수 체력을 %s초 동안 부여합니다.",
+  "tooltip.tactical_archetypes.guardian.2": "흡수 체력만 부여하며 치유하지 않습니다. 재사용 대기시간 %s초. 자신도 이 보호를 받습니다.",
+  "tooltip.tactical_archetypes.guardian.3": "방패 전용. 이미 더 강한 흡수 체력이 있으면 덮어쓰지 않습니다.",
+
+  "tooltip.tactical_archetypes.disabled": "(설정에서 비활성화됨)",
+  "actionbar.tactical_archetypes.mystic.charge": "%s  %s",
+  "actionbar.tactical_archetypes.liberator.charge": "%s  +%s%% (%s/%s)",
+  "actionbar.tactical_archetypes.liberator.ready": "%s  +%s%% (%s/%s) ★",
+  "actionbar.tactical_archetypes.liberator.active": "%s  +%s%% (%ss)",
+  "death.attack.tactical_archetypes.secondary_slash": "%1$s(이)가 %2$s에게 베여 쓰러졌습니다",
+  "death.attack.tactical_archetypes.phalanx_burst": "%1$s(이)가 %2$s의 진법술사 폭발에 쓰러졌습니다",
+  "death.attack.tactical_archetypes.reaper_splash": "%1$s(이)가 %2$s의 수확자 광역 공격에 찢겼습니다",
+  "death.attack.tactical_archetypes.chain_bounce": "%1$s(이)가 %2$s의 연쇄술사 도약에 맞았습니다"
+}

@@ -1,0 +1,59 @@
+{
+  "itemGroup.tactical_archetypes": "戰術職階",
+  "enchantment.tactical_archetypes.musha": "武者",
+  "enchantment.tactical_archetypes.liberator": "解放者",
+  "enchantment.tactical_archetypes.mystic": "秘術師",
+  "enchantment.tactical_archetypes.phalanx": "陣法術師",
+  "enchantment.tactical_archetypes.swordmaster": "劍豪",
+  "enchantment.tactical_archetypes.reaper": "收割者",
+  "enchantment.tactical_archetypes.chain": "鏈術師",
+  "enchantment.tactical_archetypes.incantation": "咒癒師",
+  "enchantment.tactical_archetypes.guardian": "守護者",
+
+  "tooltip.tactical_archetypes.musha.1": "受傷時獲得最多 +%s%% 近戰傷害、+%s%% 移動速度與 %s%% 擊退抗性（半血時達到最大）。",
+  "tooltip.tactical_archetypes.musha.2": "近戰命中時回復實際傷害 %s%% 的生命，每次最多回復 %s 點。",
+  "tooltip.tactical_archetypes.musha.3": "無法接受外部治療（含食物與自然恢復），只能靠攻擊回復。",
+  "tooltip.tactical_archetypes.musha.4": "僅限胸甲；不能與其他胸甲職階附魔共存。",
+
+  "tooltip.tactical_archetypes.liberator.1": "處於非爆發狀態時，每 %s 秒獲得 1 層蓄力，最多 %s 層。",
+  "tooltip.tactical_archetypes.liberator.2": "下一次近戰命中會消耗全部層數並進入爆發狀態，持續 %s 秒：每消耗 1 層，近戰傷害提高 %s%%。",
+  "tooltip.tactical_archetypes.liberator.3": "觸發的那一擊即享受加成，爆發期間不再蓄層。僅限胸甲；不能與其他胸甲職階附魔共存。",
+
+  "tooltip.tactical_archetypes.mystic.1": "拉弓時每 %s 秒獲得 1 層，最多 %s 層。",
+  "tooltip.tactical_archetypes.mystic.2": "鬆開弓弦時每層額外射出 1 支箭，每支造成主箭基礎傷害的 %s%%，散布為 ±%s°。",
+  "tooltip.tactical_archetypes.mystic.3": "僅限弓；額外箭矢不消耗物品欄中的箭，也不會繼承無限、火矢、衝擊等額外附魔。不能與「鏈術師」共存。",
+
+  "tooltip.tactical_archetypes.phalanx.1": "潛行時你受到的傷害降低 %s%%。",
+  "tooltip.tactical_archetypes.phalanx.2": "潛行時近戰命中會觸發爆發，對範圍內的敵人造成 %s 點傷害，範圍為 %s 格。",
+  "tooltip.tactical_archetypes.phalanx.3": "爆發冷卻 %s 秒。僅限胸甲；不能與其他胸甲職階附魔共存。",
+
+  "tooltip.tactical_archetypes.swordmaster.1": "主手持劍近戰命中若使目標存活，會追加一次斬擊，造成實際傷害的 %s%%。",
+  "tooltip.tactical_archetypes.swordmaster.2": "追加斬擊無視護甲，不額外消耗耐久，也不會觸發其他命中效果。僅限劍。",
+
+  "tooltip.tactical_archetypes.reaper.1": "近戰命中會對 %s 格內的其他敵人造成濺射傷害，數值為實際傷害的 %s%%。",
+  "tooltip.tactical_archetypes.reaper.2": "每傷害 1 個敵人回復 %s 點生命，每次揮擊最多計入 %s 個敵人。",
+  "tooltip.tactical_archetypes.reaper.3": "無法接受外部治療（含食物與自然恢復），只能靠攻擊回復。",
+  "tooltip.tactical_archetypes.reaper.4": "僅限胸甲；不能與其他胸甲職階附魔共存。",
+
+  "tooltip.tactical_archetypes.chain.1": "箭矢命中後會彈跳至最多 %s 個附近敵人，每跳在上一個目標 %s 格範圍內搜尋。",
+  "tooltip.tactical_archetypes.chain.2": "每次彈跳造成前一跳實際傷害的 %s%%，並使目標短暫緩慢。",
+  "tooltip.tactical_archetypes.chain.3": "觸發冷卻 %s 秒。弓與弩均可觸發；在弓上不能與「秘術師」共存。",
+
+  "tooltip.tactical_archetypes.incantation.1": "近戰命中會治療 %s 格內傷勢最重的友方，回復量為實際傷害的 %s%%，最多 %s 點生命。",
+  "tooltip.tactical_archetypes.incantation.2": "永遠不會治療自己。冷卻 %s 秒；沒有需要治療的友方時不會進入冷卻。",
+  "tooltip.tactical_archetypes.incantation.3": "僅限胸甲；不能與其他胸甲職階附魔共存。",
+
+  "tooltip.tactical_archetypes.guardian.1": "用盾牌成功格擋後，為自己和友方提供 %s 點傷害吸收，持續 %s 秒，範圍為 %s 格。",
+  "tooltip.tactical_archetypes.guardian.2": "只提供傷害吸收，不治療。冷卻 %s 秒；你自己也會獲得該護佑。",
+  "tooltip.tactical_archetypes.guardian.3": "僅限盾牌；已有更高的傷害吸收時不會覆蓋。",
+
+  "tooltip.tactical_archetypes.disabled": "（已被設定停用）",
+  "actionbar.tactical_archetypes.mystic.charge": "%s  %s",
+  "actionbar.tactical_archetypes.liberator.charge": "%s  +%s%% (%s/%s)",
+  "actionbar.tactical_archetypes.liberator.ready": "%s  +%s%% (%s/%s) ★",
+  "actionbar.tactical_archetypes.liberator.active": "%s  +%s%% (%ss)",
+  "death.attack.tactical_archetypes.secondary_slash": "%1$s 被 %2$s 斬落",
+  "death.attack.tactical_archetypes.phalanx_burst": "%1$s 被 %2$s 的陣法術師爆發擊倒",
+  "death.attack.tactical_archetypes.reaper_splash": "%1$s 被 %2$s 的收割者濺射擊倒",
+  "death.attack.tactical_archetypes.chain_bounce": "%1$s 被 %2$s 的鏈術師彈射擊倒"
+}

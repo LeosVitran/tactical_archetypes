@@ -1,0 +1,59 @@
+{
+  "itemGroup.tactical_archetypes": "Taktiska Arketyper",
+  "enchantment.tactical_archetypes.musha": "Ensam klinga",
+  "enchantment.tactical_archetypes.liberator": "Befriare",
+  "enchantment.tactical_archetypes.mystic": "Mystiker",
+  "enchantment.tactical_archetypes.phalanx": "Falang",
+  "enchantment.tactical_archetypes.swordmaster": "Svärdmästare",
+  "enchantment.tactical_archetypes.reaper": "Skördare",
+  "enchantment.tactical_archetypes.chain": "Kedjemagiker",
+  "enchantment.tactical_archetypes.incantation": "Besvärjelseläkare",
+  "enchantment.tactical_archetypes.guardian": "Väktare",
+
+  "tooltip.tactical_archetypes.musha.1": "När du är skadad får du upp till +%s%% närstridsskada, +%s%% rörelsehastighet och +%s%% motstånd mot tillbakaknuffning (max vid halv hälsa).",
+  "tooltip.tactical_archetypes.musha.2": "Närstridsträffar återställer %s%% av den faktiska skadan som hälsa, högst %s HP per träff.",
+  "tooltip.tactical_archetypes.musha.3": "Kan inte ta emot extern läkning (inklusive mat och naturlig återhämtning); endast attacker återställer hälsa.",
+  "tooltip.tactical_archetypes.musha.4": "Endast bröstplagg; kan inte kombineras med andra bröstplagg-archetyp-förtrollningar.",
+
+  "tooltip.tactical_archetypes.liberator.1": "Utanför befrielsetillståndet får du 1 laddning var %s:e sekund, upp till %s laddningar.",
+  "tooltip.tactical_archetypes.liberator.2": "Din nästa närstridsträff förbrukar alla laddningar och går in i befrielsetillstånd i %s sekunder: närstridsskadan ökar med %s%% per förbrukad laddning.",
+  "tooltip.tactical_archetypes.liberator.3": "Träffen som utlöser det förstärks inte och inga laddningar byggs upp under tillståndet. Endast bröstplagg; kan inte kombineras med andra bröstplagg-archetyp-förtrollningar.",
+
+  "tooltip.tactical_archetypes.mystic.1": "Medan du spänner en båge får du 1 laddning var %s:e sekund, upp till %s laddningar.",
+  "tooltip.tactical_archetypes.mystic.2": "När bågen släpps avfyras en extra pil per laddning; var och en gör %s%% av huvudpilens basskada med en spridning på ±%s°.",
+  "tooltip.tactical_archetypes.mystic.3": "Endast bågar; extra pilar förbrukar ingen ammunition och ärver inte Oändlighet, Låga, Stöt eller liknande förtrollningar. Kan inte kombineras med Kedjemagiker.",
+
+  "tooltip.tactical_archetypes.phalanx.1": "Medan du smyger minskas skadan du tar med %s%%.",
+  "tooltip.tactical_archetypes.phalanx.2": "Smygande närstridsträffar utlöser en explosion som gör %s skada på fiender inom %s block.",
+  "tooltip.tactical_archetypes.phalanx.3": "Explosionens nedkylning: %s sekunder. Endast bröstplagg; kan inte kombineras med andra bröstplagg-archetyp-förtrollningar.",
+
+  "tooltip.tactical_archetypes.swordmaster.1": "Närstridsträffar med svärd i huvudhanden som lämnar målet vid liv utlöser ett andra hugg som gör %s%% av den faktiska skadan.",
+  "tooltip.tactical_archetypes.swordmaster.2": "Det andra hugget ignorerar rustning, kostar ingen extra hållbarhet och utlöser inga andra träffeffekter. Endast svärd.",
+
+  "tooltip.tactical_archetypes.reaper.1": "Närstridsträffar skadar andra fiender inom %s block med %s%% av den faktiska skadan.",
+  "tooltip.tactical_archetypes.reaper.2": "Återställer %s HP för varje skadad fiende, högst %s fiender per sving.",
+  "tooltip.tactical_archetypes.reaper.3": "Kan inte ta emot extern läkning (inklusive mat och naturlig återhämtning); endast attacker återställer hälsa.",
+  "tooltip.tactical_archetypes.reaper.4": "Endast bröstplagg; kan inte kombineras med andra bröstplagg-archetyp-förtrollningar.",
+
+  "tooltip.tactical_archetypes.chain.1": "Pilträffar studsar till upp till %s fiender i närheten och söker inom %s block från föregående mål.",
+  "tooltip.tactical_archetypes.chain.2": "Varje studs gör %s%% av föregående träffs faktiska skada och gör målet långsamt en kort stund.",
+  "tooltip.tactical_archetypes.chain.3": "Utlösningsnedkylning: %s sekunder. Fungerar med bågar och armborst; på en båge inte kombinerbar med Mystiker.",
+
+  "tooltip.tactical_archetypes.incantation.1": "Närstridsträffar läker den mest skadade allierade inom %s block med %s%% av den faktiska skadan, upp till %s HP.",
+  "tooltip.tactical_archetypes.incantation.2": "Läker aldrig dig själv. Nedkylning: %s sekunder; ingen nedkylning startas om ingen allierad behöver läkning.",
+  "tooltip.tactical_archetypes.incantation.3": "Endast bröstplagg; kan inte kombineras med andra bröstplagg-archetyp-förtrollningar.",
+
+  "tooltip.tactical_archetypes.guardian.1": "Att blockera en attack med en sköld ger dig och allierade inom %s block %s absorberande HP i %s sekunder.",
+  "tooltip.tactical_archetypes.guardian.2": "Endast absorption — detta läker inte. Nedkylning: %s sekunder; du får också skyddet själv.",
+  "tooltip.tactical_archetypes.guardian.3": "Endast sköldar; starkare befintlig absorption skrivs inte över.",
+
+  "tooltip.tactical_archetypes.disabled": "(inaktiverad av konfigurationen)",
+  "actionbar.tactical_archetypes.mystic.charge": "%s  %s",
+  "actionbar.tactical_archetypes.liberator.charge": "%s  +%s%% (%s/%s)",
+  "actionbar.tactical_archetypes.liberator.ready": "%s  +%s%% (%s/%s) ★",
+  "actionbar.tactical_archetypes.liberator.active": "%s  +%s%% (%ss)",
+  "death.attack.tactical_archetypes.secondary_slash": "%1$s mejades ner av %2$s",
+  "death.attack.tactical_archetypes.phalanx_burst": "%1$s krossades av en Falang-explosion från %2$s",
+  "death.attack.tactical_archetypes.reaper_splash": "%1$s slets i stycken av ett Skördare-hugg från %2$s",
+  "death.attack.tactical_archetypes.chain_bounce": "%1$s träffades av en Kedjemagiker-båge från %2$s"
+}

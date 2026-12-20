@@ -1,0 +1,59 @@
+{
+  "itemGroup.tactical_archetypes": "Tactische Archetypen",
+  "enchantment.tactical_archetypes.musha": "Eenzame kling",
+  "enchantment.tactical_archetypes.liberator": "Bevrijder",
+  "enchantment.tactical_archetypes.mystic": "Mysticus",
+  "enchantment.tactical_archetypes.phalanx": "Falanx",
+  "enchantment.tactical_archetypes.swordmaster": "Zwaardmeester",
+  "enchantment.tactical_archetypes.reaper": "Maaier",
+  "enchantment.tactical_archetypes.chain": "Kettinggoochelaar",
+  "enchantment.tactical_archetypes.incantation": "Bezweringsgenezer",
+  "enchantment.tactical_archetypes.guardian": "Bewaker",
+
+  "tooltip.tactical_archetypes.musha.1": "Terwijl je gewond bent, krijg je tot +%s%% nabijheidsschade, +%s%% bewegingssnelheid en +%s%% terugslagweerstand (maximaal bij halve gezondheid).",
+  "tooltip.tactical_archetypes.musha.2": "Nabijheidsaanvallen herstellen %s%% van de werkelijk toegebrachte schade als gezondheid, tot %s HP per treffer.",
+  "tooltip.tactical_archetypes.musha.3": "Kan geen externe genezing ontvangen (inclusief voedsel en natuurlijke regeneratie); alleen aanvallen herstellen gezondheid.",
+  "tooltip.tactical_archetypes.musha.4": "Alleen borstkuras; niet combineerbaar met andere borstkuras-archetypebetoveringen.",
+
+  "tooltip.tactical_archetypes.liberator.1": "Buiten de bevrijdingstoestand krijg je elke %s seconden 1 lading, tot %s ladingen.",
+  "tooltip.tactical_archetypes.liberator.2": "Je volgende nabijheidstreffer verbruikt alle ladingen en activeert de bevrijdingstoestand voor %s seconden: nabijheidsschade stijgt met %s%% per verbruikte lading.",
+  "tooltip.tactical_archetypes.liberator.3": "De treffer die dit activeert wordt niet versterkt en tijdens de toestand worden geen ladingen opgebouwd. Alleen borstkuras; niet combineerbaar met andere borstkuras-archetypebetoveringen.",
+
+  "tooltip.tactical_archetypes.mystic.1": "Terwijl je een boog spant, krijg je elke %s seconden 1 lading, tot %s ladingen.",
+  "tooltip.tactical_archetypes.mystic.2": "Bij het loslaten van de boog wordt per lading een extra pijl afgevuurd; elke pijl doet %s%% van de basisschade van de hoofdpijl met een spreiding van ±%s°.",
+  "tooltip.tactical_archetypes.mystic.3": "Alleen bogen; extra pijlen verbruiken geen munitie en erven niet Oneindig, Vlam, Stoot of vergelijkbare betoveringen. Niet combineerbaar met Kettinggoochelaar.",
+
+  "tooltip.tactical_archetypes.phalanx.1": "Terwijl je sluipt, wordt ontvangen schade met %s%% verminderd.",
+  "tooltip.tactical_archetypes.phalanx.2": "Sluiptreffers in nabijheid veroorzaken een explosie die %s schade toebrengt aan vijanden binnen %s blokken.",
+  "tooltip.tactical_archetypes.phalanx.3": "Herlaadtijd van explosie: %s seconden. Alleen borstkuras; niet combineerbaar met andere borstkuras-archetypebetoveringen.",
+
+  "tooltip.tactical_archetypes.swordmaster.1": "Nabijheidstreffers met een zwaard in je hoofdhand die het doelwit in leven laten, veroorzaken een tweede houw die %s%% van de werkelijk toegebrachte schade doet.",
+  "tooltip.tactical_archetypes.swordmaster.2": "De tweede houw negeert pantser, kost geen extra duurzaamheid en activeert geen andere treffereffecten. Alleen zwaarden.",
+
+  "tooltip.tactical_archetypes.reaper.1": "Nabijheidstreffers raken andere vijanden binnen %s blokken voor %s%% van de werkelijk toegebrachte schade.",
+  "tooltip.tactical_archetypes.reaper.2": "Herstelt %s HP per beschadigde vijand, maximaal %s vijanden per zwaai.",
+  "tooltip.tactical_archetypes.reaper.3": "Kan geen externe genezing ontvangen (inclusief voedsel en natuurlijke regeneratie); alleen aanvallen herstellen gezondheid.",
+  "tooltip.tactical_archetypes.reaper.4": "Alleen borstkuras; niet combineerbaar met andere borstkuras-archetypebetoveringen.",
+
+  "tooltip.tactical_archetypes.chain.1": "Pijltreffers springen over naar maximaal %s vijanden in de buurt, zoekend binnen %s blokken van het vorige doelwit.",
+  "tooltip.tactical_archetypes.chain.2": "Elke sprong doet %s%% van de werkelijke schade van de vorige treffer en vertraagt het doelwit kort.",
+  "tooltip.tactical_archetypes.chain.3": "Activeerherlaadtijd: %s seconden. Werkt met bogen en kruisbogen; op een boog niet combineerbaar met Mysticus.",
+
+  "tooltip.tactical_archetypes.incantation.1": "Nabijheidstreffers genezen de zwaarst gewonde bondgenoot binnen %s blokken voor %s%% van de werkelijk toegebrachte schade, tot %s HP.",
+  "tooltip.tactical_archetypes.incantation.2": "Geneest nooit jezelf. Herlaadtijd: %s seconden; er start geen herlaadtijd als geen bondgenoot genezing nodig heeft.",
+  "tooltip.tactical_archetypes.incantation.3": "Alleen borstkuras; niet combineerbaar met andere borstkuras-archetypebetoveringen.",
+
+  "tooltip.tactical_archetypes.guardian.1": "Een aanval met een schild blokkeren geeft jou en bondgenoten binnen %s blokken %s HP absorptie voor %s seconden.",
+  "tooltip.tactical_archetypes.guardian.2": "Alleen absorptie — dit geneest niet. Herlaadtijd: %s seconden; je ontvangt de bescherming ook zelf.",
+  "tooltip.tactical_archetypes.guardian.3": "Alleen schilden; sterkere bestaande absorptie wordt niet overschreven.",
+
+  "tooltip.tactical_archetypes.disabled": "(uitgeschakeld door configuratie)",
+  "actionbar.tactical_archetypes.mystic.charge": "%s  %s",
+  "actionbar.tactical_archetypes.liberator.charge": "%s  +%s%% (%s/%s)",
+  "actionbar.tactical_archetypes.liberator.ready": "%s  +%s%% (%s/%s) ★",
+  "actionbar.tactical_archetypes.liberator.active": "%s  +%s%% (%ss)",
+  "death.attack.tactical_archetypes.secondary_slash": "%1$s werd geveld door %2$s",
+  "death.attack.tactical_archetypes.phalanx_burst": "%1$s werd verpletterd door een Falanx-explosie van %2$s",
+  "death.attack.tactical_archetypes.reaper_splash": "%1$s werd aan stukken gescheurd door een Maaier-houw van %2$s",
+  "death.attack.tactical_archetypes.chain_bounce": "%1$s werd getroffen door een Kettinggoochelaar-boog van %2$s"
+}

@@ -1,0 +1,59 @@
+{
+  "itemGroup.tactical_archetypes": "Archétypes Tactiques",
+  "enchantment.tactical_archetypes.musha": "Lame solitaire",
+  "enchantment.tactical_archetypes.liberator": "Libérateur",
+  "enchantment.tactical_archetypes.mystic": "Mystique",
+  "enchantment.tactical_archetypes.phalanx": "Phalange",
+  "enchantment.tactical_archetypes.swordmaster": "Maître d'épée",
+  "enchantment.tactical_archetypes.reaper": "Faucheur",
+  "enchantment.tactical_archetypes.chain": "Enchaîneur",
+  "enchantment.tactical_archetypes.incantation": "Guérisseur incantateur",
+  "enchantment.tactical_archetypes.guardian": "Gardien",
+
+  "tooltip.tactical_archetypes.musha.1": "En étant blessé, gagnez jusqu'à +%s%% de dégâts en mêlée, +%s%% de vitesse de déplacement et +%s%% de résistance au recul (maximum à mi-vie).",
+  "tooltip.tactical_archetypes.musha.2": "Les coups au corps à corps restaurent %s%% des dégâts réels infligés en vie, jusqu'à %s PV par coup.",
+  "tooltip.tactical_archetypes.musha.3": "Ne peut recevoir aucun soin externe (y compris la nourriture et la régénération naturelle) ; seule l'attaque restaure la vie.",
+  "tooltip.tactical_archetypes.musha.4": "Plastron uniquement ; incompatible avec les autres enchantements d'archétype de plastron.",
+
+  "tooltip.tactical_archetypes.liberator.1": "Hors état de libération, gagne 1 charge toutes les %s secondes, jusqu'à %s charges.",
+  "tooltip.tactical_archetypes.liberator.2": "Votre prochain coup au corps à corps consomme toutes les charges et entre en état de libération pendant %s secondes : les dégâts au corps à corps augmentent de %s%% par charge consommée.",
+  "tooltip.tactical_archetypes.liberator.3": "Le coup déclencheur n'est pas renforcé et aucune charge ne s'accumule pendant l'état. Plastron uniquement ; incompatible avec les autres enchantements d'archétype de plastron.",
+
+  "tooltip.tactical_archetypes.mystic.1": "En bandant un arc, gagne 1 charge toutes les %s secondes, jusqu'à %s charges.",
+  "tooltip.tactical_archetypes.mystic.2": "Relâcher l'arc tire une flèche supplémentaire par charge, infligeant chacune %s%% des dégâts de base de la flèche principale avec une dispersion de ±%s°.",
+  "tooltip.tactical_archetypes.mystic.3": "Arcs uniquement ; les flèches supplémentaires ne consomment pas de munitions et n'héritent pas d'Infinité, Flamme, Frappe ou d'enchantements similaires. Incompatible avec Enchaîneur.",
+
+  "tooltip.tactical_archetypes.phalanx.1": "En s'accroupissant, les dégâts subis sont réduits de %s%%.",
+  "tooltip.tactical_archetypes.phalanx.2": "Les coups au corps à corps en s'accroupissant déclenchent une explosion infligeant %s dégâts aux ennemis dans un rayon de %s blocs.",
+  "tooltip.tactical_archetypes.phalanx.3": "Temps de recharge de l'explosion : %s secondes. Plastron uniquement ; incompatible avec les autres enchantements d'archétype de plastron.",
+
+  "tooltip.tactical_archetypes.swordmaster.1": "Les coups au corps à corps à l'épée en main principale qui laissent la cible en vie déclenchent une seconde frappe infligeant %s%% des dégâts réels infligés.",
+  "tooltip.tactical_archetypes.swordmaster.2": "La seconde frappe ignore l'armure, ne coûte aucune durabilité supplémentaire et ne déclenche aucun autre effet de coup. Épées uniquement.",
+
+  "tooltip.tactical_archetypes.reaper.1": "Les coups au corps à corps infligent aux autres ennemis dans un rayon de %s blocs %s%% des dégâts réels infligés en dégâts de zone.",
+  "tooltip.tactical_archetypes.reaper.2": "Restaure %s PV par ennemi blessé, en comptant au maximum %s ennemis par coup.",
+  "tooltip.tactical_archetypes.reaper.3": "Ne peut recevoir aucun soin externe (y compris la nourriture et la régénération naturelle) ; seule l'attaque restaure la vie.",
+  "tooltip.tactical_archetypes.reaper.4": "Plastron uniquement ; incompatible avec les autres enchantements d'archétype de plastron.",
+
+  "tooltip.tactical_archetypes.chain.1": "Les flèches touchant une cible rebondissent vers jusqu'à %s ennemis proches, en cherchant dans un rayon de %s blocs autour de la cible précédente.",
+  "tooltip.tactical_archetypes.chain.2": "Chaque rebond inflige %s%% des dégâts réels du coup précédent et ralentit brièvement la cible.",
+  "tooltip.tactical_archetypes.chain.3": "Temps de recharge : %s secondes. Fonctionne avec les arcs et les arbalètes ; incompatible avec Mystique sur un arc.",
+
+  "tooltip.tactical_archetypes.incantation.1": "Les coups au corps à corps soignent l'allié le plus blessé dans un rayon de %s blocs de %s%% des dégâts réels infligés, jusqu'à %s PV.",
+  "tooltip.tactical_archetypes.incantation.2": "Ne vous soigne jamais vous-même. Temps de recharge : %s secondes ; aucun temps de recharge n'est lancé si aucun allié n'a besoin de soins.",
+  "tooltip.tactical_archetypes.incantation.3": "Plastron uniquement ; incompatible avec les autres enchantements d'archétype de plastron.",
+
+  "tooltip.tactical_archetypes.guardian.1": "Bloquer une attaque avec un bouclier accorde %s PV d'absorption pendant %s secondes à vous-même et aux alliés dans un rayon de %s blocs.",
+  "tooltip.tactical_archetypes.guardian.2": "Absorption uniquement — ne soigne pas. Temps de recharge : %s secondes ; vous recevez aussi la protection.",
+  "tooltip.tactical_archetypes.guardian.3": "Boucliers uniquement ; une absorption existante plus forte n'est pas remplacée.",
+
+  "tooltip.tactical_archetypes.disabled": "(désactivé par la configuration)",
+  "actionbar.tactical_archetypes.mystic.charge": "%s  %s",
+  "actionbar.tactical_archetypes.liberator.charge": "%s  +%s%% (%s/%s)",
+  "actionbar.tactical_archetypes.liberator.ready": "%s  +%s%% (%s/%s) ★",
+  "actionbar.tactical_archetypes.liberator.active": "%s  +%s%% (%ss)",
+  "death.attack.tactical_archetypes.secondary_slash": "%1$s a été fauché par %2$s",
+  "death.attack.tactical_archetypes.phalanx_burst": "%1$s a été écrasé par une explosion de Phalange de %2$s",
+  "death.attack.tactical_archetypes.reaper_splash": "%1$s a été déchiqueté par une entaille de Faucheur de %2$s",
+  "death.attack.tactical_archetypes.chain_bounce": "%1$s a été frappé par un arc d'Enchaîneur de %2$s"
+}

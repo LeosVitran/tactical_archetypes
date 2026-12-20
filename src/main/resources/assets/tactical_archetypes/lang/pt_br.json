@@ -1,0 +1,59 @@
+{
+  "itemGroup.tactical_archetypes": "Arquétipos Táticos",
+  "enchantment.tactical_archetypes.musha": "Lâmina solitária",
+  "enchantment.tactical_archetypes.liberator": "Libertador",
+  "enchantment.tactical_archetypes.mystic": "Místico",
+  "enchantment.tactical_archetypes.phalanx": "Falange",
+  "enchantment.tactical_archetypes.swordmaster": "Mestre da espada",
+  "enchantment.tactical_archetypes.reaper": "Ceifador",
+  "enchantment.tactical_archetypes.chain": "Encadeador",
+  "enchantment.tactical_archetypes.incantation": "Médico de encantos",
+  "enchantment.tactical_archetypes.guardian": "Guardião",
+
+  "tooltip.tactical_archetypes.musha.1": "Enquanto ferido, ganhe até +%s%% de dano corpo a corpo, +%s%% de velocidade de movimento e +%s%% de resistência a repulsão (máximo com metade da vida).",
+  "tooltip.tactical_archetypes.musha.2": "Golpes corpo a corpo restauram %s%% do dano real causado como vida, até %s HP por golpe.",
+  "tooltip.tactical_archetypes.musha.3": "Não pode receber cura externa (incluindo comida e regeneração natural); apenas atacar restaura vida.",
+  "tooltip.tactical_archetypes.musha.4": "Somente peitoral; incompatível com outros encantamentos de arquétipo de peitoral.",
+
+  "tooltip.tactical_archetypes.liberator.1": "Enquanto não estiver em estado de libertação, ganha 1 carga a cada %s segundos, até %s cargas.",
+  "tooltip.tactical_archetypes.liberator.2": "Seu próximo golpe corpo a corpo consome todas as cargas e entra em estado de libertação por %s segundos: o dano corpo a corpo aumenta em %s%% por carga consumida.",
+  "tooltip.tactical_archetypes.liberator.3": "O golpe que ativa não é fortalecido e nenhuma carga é acumulada durante o estado. Somente peitoral; incompatível com outros encantamentos de arquétipo de peitoral.",
+
+  "tooltip.tactical_archetypes.mystic.1": "Ao puxar um arco, ganha 1 carga a cada %s segundos, até %s cargas.",
+  "tooltip.tactical_archetypes.mystic.2": "Ao soltar o arco, dispara uma flecha extra por carga, cada uma causando %s%% do dano base da flecha principal com dispersão de ±%s°.",
+  "tooltip.tactical_archetypes.mystic.3": "Somente arcos; flechas extras não consomem munição e não herdam Infinidade, Chama, Impacto ou encantamentos semelhantes. Incompatível com Encadeador.",
+
+  "tooltip.tactical_archetypes.phalanx.1": "Enquanto agachado, o dano recebido é reduzido em %s%%.",
+  "tooltip.tactical_archetypes.phalanx.2": "Golpes corpo a corpo agachado disparam uma explosão que causa %s de dano a inimigos em um raio de %s blocos.",
+  "tooltip.tactical_archetypes.phalanx.3": "Recarga da explosão: %s segundos. Somente peitoral; incompatível com outros encantamentos de arquétipo de peitoral.",
+
+  "tooltip.tactical_archetypes.swordmaster.1": "Golpes corpo a corpo com espada na mão principal que deixam o alvo vivo disparam um segundo corte causando %s%% do dano real causado.",
+  "tooltip.tactical_archetypes.swordmaster.2": "O segundo corte ignora armadura, não gasta durabilidade extra e não ativa outros efeitos de golpe. Somente espadas.",
+
+  "tooltip.tactical_archetypes.reaper.1": "Golpes corpo a corpo atingem outros inimigos em um raio de %s blocos com %s%% do dano real causado.",
+  "tooltip.tactical_archetypes.reaper.2": "Restaura %s HP por cada inimigo danificado, contando no máximo %s inimigos por golpe.",
+  "tooltip.tactical_archetypes.reaper.3": "Não pode receber cura externa (incluindo comida e regeneração natural); apenas atacar restaura vida.",
+  "tooltip.tactical_archetypes.reaper.4": "Somente peitoral; incompatível com outros encantamentos de arquétipo de peitoral.",
+
+  "tooltip.tactical_archetypes.chain.1": "Acertos de flecha saltam para até %s inimigos próximos, procurando em um raio de %s blocos ao redor do alvo anterior.",
+  "tooltip.tactical_archetypes.chain.2": "Cada salto causa %s%% do dano real do acerto anterior e deixa o alvo brevemente lento.",
+  "tooltip.tactical_archetypes.chain.3": "Recarga de ativação: %s segundos. Funciona com arcos e bestas; incompatível com Místico em um arco.",
+
+  "tooltip.tactical_archetypes.incantation.1": "Golpes corpo a corpo curam o aliado mais ferido em um raio de %s blocos em %s%% do dano real causado, até %s HP.",
+  "tooltip.tactical_archetypes.incantation.2": "Nunca cura a si mesmo. Recarga: %s segundos; nenhuma recarga é iniciada se nenhum aliado precisar de cura.",
+  "tooltip.tactical_archetypes.incantation.3": "Somente peitoral; incompatível com outros encantamentos de arquétipo de peitoral.",
+
+  "tooltip.tactical_archetypes.guardian.1": "Bloquear um ataque com um escudo concede %s HP de absorção por %s segundos a você e aos aliados em um raio de %s blocos.",
+  "tooltip.tactical_archetypes.guardian.2": "Apenas absorção — não cura. Recarga: %s segundos; você também recebe a proteção.",
+  "tooltip.tactical_archetypes.guardian.3": "Somente escudos; uma absorção existente mais forte não é substituída.",
+
+  "tooltip.tactical_archetypes.disabled": "(desativado pela configuração)",
+  "actionbar.tactical_archetypes.mystic.charge": "%s  %s",
+  "actionbar.tactical_archetypes.liberator.charge": "%s  +%s%% (%s/%s)",
+  "actionbar.tactical_archetypes.liberator.ready": "%s  +%s%% (%s/%s) ★",
+  "actionbar.tactical_archetypes.liberator.active": "%s  +%s%% (%ss)",
+  "death.attack.tactical_archetypes.secondary_slash": "%1$s foi abatido por %2$s",
+  "death.attack.tactical_archetypes.phalanx_burst": "%1$s foi esmagado por uma explosão de Falange de %2$s",
+  "death.attack.tactical_archetypes.reaper_splash": "%1$s foi despedaçado por um corte de Ceifador de %2$s",
+  "death.attack.tactical_archetypes.chain_bounce": "%1$s foi atingido por um arco de Encadeador de %2$s"
+}

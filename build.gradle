@@ -1,0 +1,134 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.144'
+    id 'idea'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+repositories {
+    // JEI API is compileOnly/optional; the mod still loads and runs without JEI installed.
+    maven { name = 'BlameJared'; url = 'https://maven.blamejared.com' }
+}
+
+neoForge {
+    // NeoForge 21.1.x <-> Minecraft 1.21.1
+    // Configured through enable { } so the decompiled Minecraft sources are not recompiled:
+    // ModDev then uses the original NeoForge-patched compiled classes directly, which is
+    // functionally identical for mod development and skips NFRT's in-process javac step.
+    enable {
+        version = project.neo_version
+        disableRecompilation = true
+    }
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        data {
+            data()
+            programArguments.addAll '--mod', mod_id, '--all',
+                    '--output', file('src/generated/resources/').getAbsolutePath(),
+                    '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+// JUnit 5 unit tests with Minecraft / NeoForge on the test classpath
+neoForge.unitTest {
+    enable()
+    testedMod = neoForge.mods.getByName(mod_id)
+}
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+if (System.getProperty('os.name', '').toLowerCase(Locale.ROOT).contains('windows')) {
+    // No Linux native epoll classifier on Windows dev machines
+    configurations.configureEach {
+        exclude group: 'io.netty', module: 'netty-transport-native-epoll'
+    }
+}
+
+dependencies {
+    compileOnly "mezz.jei:jei-1.21.1-neoforge:${jei_version}"
+    testImplementation "org.junit.jupiter:junit-jupiter:${junit_version}"
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// Only expand placeholders inside neoforge.mods.toml; other resources are copied verbatim
+tasks.named('processResources') {
+    var expandProps = [
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_license            : mod_license,
+            mod_description        : mod_description,
+            neo_version_range      : neo_version_range,
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range
+    ]
+    inputs.properties(expandProps)
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(expandProps)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+tasks.withType(Javadoc).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    testLogging {
+        events 'failed'
+        exceptionFormat 'full'
+    }
+}
+
+jar {
+    // Test-only GameTest classes and their structure template must never ship in the release jar.
+    exclude 'com/tacticalarchetypes/gametest/**'
+    exclude 'data/tactical_archetypes/structure/**'
+    exclude '**/.gitkeep'
+    manifest {
+        attributes([
+                'Specification-Title'     : mod_id,
+                'Specification-Vendor'    : mod_authors,
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.jar.archiveVersion,
+                'Implementation-Vendor'   : mod_authors,
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+        ])
+    }
+}

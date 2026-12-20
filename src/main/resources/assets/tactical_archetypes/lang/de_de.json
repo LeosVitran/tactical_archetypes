@@ -1,0 +1,59 @@
+{
+  "itemGroup.tactical_archetypes": "Taktische Archetypen",
+  "enchantment.tactical_archetypes.musha": "Soloklinge",
+  "enchantment.tactical_archetypes.liberator": "Befreier",
+  "enchantment.tactical_archetypes.mystic": "Mystikzauberer",
+  "enchantment.tactical_archetypes.phalanx": "Phalanxzauberer",
+  "enchantment.tactical_archetypes.swordmaster": "Schwertmeister",
+  "enchantment.tactical_archetypes.reaper": "Schnitter",
+  "enchantment.tactical_archetypes.chain": "Kettenzauberer",
+  "enchantment.tactical_archetypes.incantation": "Zauberheiler",
+  "enchantment.tactical_archetypes.guardian": "Wächter",
+
+  "tooltip.tactical_archetypes.musha.1": "Im verletzten Zustand erhältst du bis zu +%s%% Nahkampfschaden, +%s%% Bewegungsgeschwindigkeit und +%s%% Standfestigkeit (Maximum bei halber Gesundheit).",
+  "tooltip.tactical_archetypes.musha.2": "Nahkampftreffer stellen %s%% des tatsächlich verursachten Schadens als Gesundheit wieder her, höchstens %s HP pro Treffer.",
+  "tooltip.tactical_archetypes.musha.3": "Kann keine externe Heilung erhalten (einschließlich Nahrung und natürlicher Regeneration); nur Angriffe stellen Gesundheit wieder her.",
+  "tooltip.tactical_archetypes.musha.4": "Nur Brustpanzer; nicht kombinierbar mit anderen Brustpanzer-Archetyp-Verzauberungen.",
+
+  "tooltip.tactical_archetypes.liberator.1": "Wenn du nicht im Befreiungszustand bist, erhältst du alle %s Sekunden 1 Ladung, bis zu %s Ladungen.",
+  "tooltip.tactical_archetypes.liberator.2": "Dein nächster Nahkampftreffer verbraucht alle Ladungen und versetzt dich für %s Sekunden in den Befreiungszustand: Nahkampfschaden steigt um %s%% pro verbrauchter Ladung.",
+  "tooltip.tactical_archetypes.liberator.3": "Der auslösende Treffer wird nicht verstärkt und während des Zustands werden keine Ladungen aufgebaut. Nur Brustpanzer; nicht kombinierbar mit anderen Brustpanzer-Archetyp-Verzauberungen.",
+
+  "tooltip.tactical_archetypes.mystic.1": "Während du einen Bogen spannst, erhältst du alle %s Sekunden 1 Ladung, bis zu %s Ladungen.",
+  "tooltip.tactical_archetypes.mystic.2": "Beim Loslassen des Bogens wird pro Ladung ein zusätzlicher Pfeil abgeschossen. Jeder verursacht %s%% des Basisschadens des Hauptpfeils mit einer Streuung von ±%s°.",
+  "tooltip.tactical_archetypes.mystic.3": "Nur Bögen; zusätzliche Pfeile verbrauchen keine Munition und erben nicht Unendlichkeit, Flamme, Schlag oder ähnliche Verzauberungen. Nicht mit Kettenzauberer kombinierbar.",
+
+  "tooltip.tactical_archetypes.phalanx.1": "Während du dich duckst, wird erlittener Schaden um %s%% reduziert.",
+  "tooltip.tactical_archetypes.phalanx.2": "Nahkampftreffer im Ducken lösen eine Explosion aus, die Gegnern innerhalb von %s Blöcken %s Schaden zufügt.",
+  "tooltip.tactical_archetypes.phalanx.3": "Abklingzeit der Explosion: %s Sekunden. Nur Brustpanzer; nicht kombinierbar mit anderen Brustpanzer-Archetyp-Verzauberungen.",
+
+  "tooltip.tactical_archetypes.swordmaster.1": "Nahkampftreffer mit einem Schwert in der Haupthand, die das Ziel am Leben lassen, lösen einen zweiten Hieb aus, der %s%% des tatsächlich verursachten Schadens zufügt.",
+  "tooltip.tactical_archetypes.swordmaster.2": "Der zweite Hieb ignoriert Rüstung, kostet keine zusätzliche Haltbarkeit und löst keine weiteren Treffereffekte aus. Nur Schwerter.",
+
+  "tooltip.tactical_archetypes.reaper.1": "Nahkampftreffer fügen anderen Gegnern innerhalb von %s Blöcken %s%% des tatsächlich verursachten Schadens als Flächenschaden zu.",
+  "tooltip.tactical_archetypes.reaper.2": "Stellt %s HP pro verletztem Gegner wieder her, höchstens %s Gegner pro Schwung.",
+  "tooltip.tactical_archetypes.reaper.3": "Kann keine externe Heilung erhalten (einschließlich Nahrung und natürlicher Regeneration); nur Angriffe stellen Gesundheit wieder her.",
+  "tooltip.tactical_archetypes.reaper.4": "Nur Brustpanzer; nicht kombinierbar mit anderen Brustpanzer-Archetyp-Verzauberungen.",
+
+  "tooltip.tactical_archetypes.chain.1": "Pfeiltreffer springen auf bis zu %s Gegner in der Nähe über und suchen innerhalb von %s Blöcken um das vorherige Ziel.",
+  "tooltip.tactical_archetypes.chain.2": "Jeder Sprung verursacht %s%% des tatsächlichen Schadens des vorherigen Treffers und verlangsamt das Ziel kurz.",
+  "tooltip.tactical_archetypes.chain.3": "Auslöse-Abklingzeit: %s Sekunden. Funktioniert mit Bögen und Armbrüsten; auf einem Bogen nicht mit Mystikzauberer kombinierbar.",
+
+  "tooltip.tactical_archetypes.incantation.1": "Nahkampftreffer heilen den am schwersten verwundeten Verbündeten innerhalb von %s Blöcken um %s%% des tatsächlich verursachten Schadens, höchstens %s HP.",
+  "tooltip.tactical_archetypes.incantation.2": "Heilt niemals dich selbst. Abklingzeit: %s Sekunden; keine Abklingzeit, wenn kein Verbündeter Heilung benötigt.",
+  "tooltip.tactical_archetypes.incantation.3": "Nur Brustpanzer; nicht kombinierbar mit anderen Brustpanzer-Archetyp-Verzauberungen.",
+
+  "tooltip.tactical_archetypes.guardian.1": "Wenn du einen Angriff mit einem Schild blockst, erhalten du und Verbündete innerhalb von %s Blöcken %s Absorptions-HP für %s Sekunden.",
+  "tooltip.tactical_archetypes.guardian.2": "Nur Absorption – dies heilt nicht. Abklingzeit: %s Sekunden; du erhältst den Schutz auch selbst.",
+  "tooltip.tactical_archetypes.guardian.3": "Nur Schilde; stärkere vorhandene Absorption wird nicht überschrieben.",
+
+  "tooltip.tactical_archetypes.disabled": "(durch Konfiguration deaktiviert)",
+  "actionbar.tactical_archetypes.mystic.charge": "%s  %s",
+  "actionbar.tactical_archetypes.liberator.charge": "%s  +%s%% (%s/%s)",
+  "actionbar.tactical_archetypes.liberator.ready": "%s  +%s%% (%s/%s) ★",
+  "actionbar.tactical_archetypes.liberator.active": "%s  +%s%% (%ss)",
+  "death.attack.tactical_archetypes.secondary_slash": "%1$s wurde von %2$s niedergestreckt",
+  "death.attack.tactical_archetypes.phalanx_burst": "%1$s wurde von einer Phalanxzauberer-Explosion von %2$s zermalmt",
+  "death.attack.tactical_archetypes.reaper_splash": "%1$s wurde von einem Schnitter-Hieb von %2$s zerfetzt",
+  "death.attack.tactical_archetypes.chain_bounce": "%1$s wurde von einem Kettenzauberer-Bogen von %2$s getroffen"
+}

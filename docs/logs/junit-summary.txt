@@ -1,0 +1,13 @@
+﻿com.tacticalarchetypes.ally.AllyRulesTest: tests=14 failures=0 errors=0 skipped=0
+com.tacticalarchetypes.combat.HealSourceClassifierTest: tests=13 failures=0 errors=0 skipped=0
+com.tacticalarchetypes.ConfigSpecTest: tests=2 failures=0 errors=0 skipped=0
+com.tacticalarchetypes.data.EnchantmentDataFilesTest: tests=7 failures=0 errors=0 skipped=0
+com.tacticalarchetypes.data.LangParityTest: tests=7 failures=0 errors=0 skipped=0
+com.tacticalarchetypes.math.ArchetypeMathTest: tests=12 failures=0 errors=0 skipped=0
+com.tacticalarchetypes.math.ChainRulesTest: tests=8 failures=0 errors=0 skipped=0
+com.tacticalarchetypes.math.GuardianRulesTest: tests=11 failures=0 errors=0 skipped=0
+com.tacticalarchetypes.math.IncantationRulesTest: tests=9 failures=0 errors=0 skipped=0
+com.tacticalarchetypes.math.SecondSliceMathTest: tests=10 failures=0 errors=0 skipped=0
+com.tacticalarchetypes.SmokeTest: tests=2 failures=0 errors=0 skipped=0
+com.tacticalarchetypes.state.LiberatorClockTest: tests=14 failures=0 errors=0 skipped=0
+TOTAL: suites=12 tests=109 failures=0 errors=0 skipped=0

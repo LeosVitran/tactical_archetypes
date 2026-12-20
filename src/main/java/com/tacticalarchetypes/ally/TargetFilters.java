@@ -10,15 +10,8 @@ import net.minecraft.world.entity.player.Player;
 /**
  * Target filter for offensive secondary effects (Phalanx Caster burst, Chain Caster bounce, Reaper splash).
  *
- * <p>Allows damaging any living entity except:
- * <ul>
- *   <li>the caster themselves, dead/dying, spectator, invulnerable, or marker armor stands;</li>
- *   <li>tamed/owned pets and mounts ({@link TamableAnimal#isTame()}, owned {@link AbstractHorse} /
- *       {@link OwnableEntity}) and entities tagged {@code #tactical_archetypes:allies};</li>
- *   <li>creative/spectator players, and players with friendly fire / PvP disabled relative to the caster
- *       ({@link Player#canHarmPlayer(Player)}).</li>
- * </ul>
- * </p>
+ * <p>Allows damaging any living entity except the caster, dead/invulnerable/marker entities,
+ * tamed/owned pets &amp; mounts, tagged ally partners, creative players, and players with friendly fire disabled.</p>
  */
 public final class TargetFilters {
 

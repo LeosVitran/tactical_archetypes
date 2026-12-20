@@ -4,12 +4,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import net.neoforged.fml.common.Mod;
+import net.minecraftforge.fml.common.Mod;
 import org.junit.jupiter.api.Test;
 
 /**
  * Minimal skeleton test: mod identity constants and the {@link Mod} annotation agree.
- * Does not start a game client or server.
  */
 class SmokeTest {
 
@@ -19,7 +18,7 @@ class SmokeTest {
         assertEquals("Tactical Archetypes", TacticalArchetypes.MOD_NAME);
         assertEquals("0.2.1", TacticalArchetypes.MOD_VERSION);
         assertTrue(TacticalArchetypes.MODID.matches("[a-z][a-z0-9_]*"),
-                "mod id must be a valid NeoForge mod id");
+                "mod id must be a valid Forge mod id");
     }
 
     @Test

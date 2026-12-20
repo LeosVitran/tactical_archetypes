@@ -3,28 +3,21 @@ package com.tacticalarchetypes.tooltip;
 import com.tacticalarchetypes.Archetype;
 import com.tacticalarchetypes.TaConfig;
 import com.tacticalarchetypes.TacticalArchetypes;
+import com.tacticalarchetypes.enchant.TaEnchantments;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
-import java.util.Set;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.Holder;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.ItemEnchantments;
-import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
 /**
- * Appends the localized description lines for our nine enchantments to any item tooltip, reading both the
- * {@code ENCHANTMENTS} component (enchanted gear/books) and {@code STORED_ENCHANTMENTS} (enchanted books).
- * The handler only uses registry-independent data: the holder's resource key is matched against
- * {@link Archetype}. Config values are interpolated into the tooltip placeholders. When the master switch or
- * the per-enchantment switch is off, a single "(disabled by configuration)" line is shown instead.
+ * Appends localized description lines for all nine enchantments to any item or enchanted book tooltip.
  */
 public final class EnchantTooltipHandler {
 
@@ -37,19 +30,13 @@ public final class EnchantTooltipHandler {
         if (stack == null || stack.isEmpty()) {
             return;
         }
-        Set<Holder<Enchantment>> holders = new LinkedHashSet<>();
-        holders.addAll(stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY).keySet());
-        holders.addAll(stack.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY).keySet());
-        if (holders.isEmpty()) {
+        Map<Enchantment, Integer> enchants = EnchantmentHelper.getEnchantments(stack);
+        if (enchants.isEmpty()) {
             return;
         }
         List<Component> tooltip = event.getToolTip();
-        for (Holder<Enchantment> holder : holders) {
-            Optional<ResourceKey<Enchantment>> key = holder.unwrapKey();
-            if (key.isEmpty()) {
-                continue;
-            }
-            Optional<Archetype> found = Archetype.byKey(key.get());
+        for (Enchantment enchantment : enchants.keySet()) {
+            Optional<Archetype> found = TaEnchantments.archetypeOf(enchantment);
             if (found.isEmpty()) {
                 continue;
             }
@@ -63,7 +50,8 @@ public final class EnchantTooltipHandler {
                 }
             }
             if (!enabled) {
-                tooltip.add(Component.translatable("tooltip." + TacticalArchetypes.MODID + ".disabled").withStyle(ChatFormatting.DARK_RED));
+                tooltip.add(Component.translatable("tooltip." + TacticalArchetypes.MODID + ".disabled")
+                        .withStyle(ChatFormatting.DARK_RED));
                 continue;
             }
             appendDescription(tooltip, archetype);
@@ -129,12 +117,10 @@ public final class EnchantTooltipHandler {
         tooltip.add(Component.translatable(key, args).withStyle(ChatFormatting.GRAY));
     }
 
-    /** Formats a configuration number with at most two decimals and no trailing zeros. */
     static String num(double value) {
         return BigDecimal.valueOf(value).setScale(2, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString();
     }
 
-    /** Formats a ratio (0.40) as a percentage number (40). */
     static String pct(double ratio) {
         return num(ratio * 100.0);
     }

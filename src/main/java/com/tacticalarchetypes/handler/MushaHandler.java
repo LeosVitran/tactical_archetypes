@@ -2,14 +2,13 @@ package com.tacticalarchetypes.handler;
 
 import com.tacticalarchetypes.Archetype;
 import com.tacticalarchetypes.TaConfig;
-import com.tacticalarchetypes.TacticalArchetypes;
 import com.tacticalarchetypes.combat.CombatFilters;
 import com.tacticalarchetypes.combat.InternalHealing;
 import com.tacticalarchetypes.enchant.TaEnchantments;
 import com.tacticalarchetypes.fx.Fx;
 import com.tacticalarchetypes.math.ArchetypeMath;
 import com.tacticalarchetypes.network.VfxType;
-import net.minecraft.resources.ResourceLocation;
+import java.util.UUID;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
@@ -17,54 +16,37 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.minecraftforge.event.entity.living.LivingDamageEvent;
 
 /**
  * Soloblade (internal id {@code musha}), chest armor — low-health berserk mobility &amp; power.
- *
- * <ul>
- *   <li>Reaches maximum berserk bonuses at 50% health or below (scaling linearly from full health):
- *       up to +50% direct melee damage, +25% movement speed, and +50% knockback resistance.</li>
- *   <li>Tick: reconciles the transient {@code MOVEMENT_SPEED} (ADD_MULTIPLIED_BASE) and
- *       {@code KNOCKBACK_RESISTANCE} (ADD_VALUE) modifiers, strips any legacy attack-speed modifier,
- *       and emits a rising blood-flame berserk aura while injured.</li>
- *   <li>Melee hit: restores {@code min(healCap, actualDamage * healRatio)} through {@link InternalHealing},
- *       bypassing the external-healing block this enchantment itself imposes.</li>
- * </ul>
  */
 public final class MushaHandler {
 
-    /** Transient movement-speed modifier id (reconciled every tick). */
-    public static final ResourceLocation MOVEMENT_SPEED_MODIFIER_ID =
-            ResourceLocation.fromNamespaceAndPath(TacticalArchetypes.MODID, "musha_movement_speed");
-
-    /** Transient knockback-resistance modifier id (reconciled every tick). */
-    public static final ResourceLocation KNOCKBACK_RESISTANCE_MODIFIER_ID =
-            ResourceLocation.fromNamespaceAndPath(TacticalArchetypes.MODID, "musha_knockback_resistance");
-
-    /** Legacy modifier id stripped automatically on upgrade/cleanup. */
-    public static final ResourceLocation LEGACY_ATTACK_SPEED_MODIFIER_ID =
-            ResourceLocation.fromNamespaceAndPath(TacticalArchetypes.MODID, "musha_attack_speed");
+    public static final UUID MOVEMENT_SPEED_MODIFIER_ID =
+            UUID.fromString("6d2c1b0e-8d41-4c72-9f4e-5f3b8c01a201");
+    public static final UUID KNOCKBACK_RESISTANCE_MODIFIER_ID =
+            UUID.fromString("6d2c1b0e-8d41-4c72-9f4e-5f3b8c01a202");
+    public static final UUID LEGACY_ATTACK_SPEED_MODIFIER_ID =
+            UUID.fromString("6d2c1b0e-8d41-4c72-9f4e-5f3b8c01a200");
 
     private static final double EPSILON = 1.0e-4;
 
     private MushaHandler() {
     }
 
-    /** Master + per-enchantment switch on, alive, not spectator, chest armor carries the enchantment. */
     public static boolean isQualified(ServerPlayer player) {
         return player != null && player.isAlive() && !player.isSpectator()
                 && TaEnchantments.hasActiveOnChest(player, Archetype.MUSHA);
     }
 
-    /** Listener for {@code LivingDamageEvent.Pre} (registered at LOW priority): low-health melee damage boost. */
-    public static void onDamagePre(LivingDamageEvent.Pre event) {
+    /** Listener for {@code LivingDamageEvent} (registered at LOW priority): low-health melee damage boost. */
+    public static void onDamagePre(LivingDamageEvent event) {
         ServerPlayer attacker = CombatFilters.directMeleePlayer(event.getSource());
         if (attacker == null || !isQualified(attacker) || event.getEntity() == attacker) {
             return;
         }
-        if (!(event.getNewDamage() > 0.0f)) {
+        if (!(event.getAmount() > 0.0f)) {
             return;
         }
         double bonus = ArchetypeMath.mushaScaledBonus(
@@ -72,7 +54,7 @@ public final class MushaHandler {
                 attacker.getHealth(),
                 attacker.getMaxHealth());
         if (bonus > 0.0) {
-            event.setNewDamage((float) (event.getNewDamage() * (1.0 + bonus)));
+            event.setAmount((float) (event.getAmount() * (1.0 + bonus)));
         }
     }
 
@@ -92,20 +74,19 @@ public final class MushaHandler {
                     player.getMaxHealth());
         }
         reconcileModifier(player.getAttribute(Attributes.MOVEMENT_SPEED), MOVEMENT_SPEED_MODIFIER_ID,
-                desiredSpeed, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+                "tactical_archetypes.musha_movement_speed", desiredSpeed, AttributeModifier.Operation.MULTIPLY_BASE);
         reconcileModifier(player.getAttribute(Attributes.KNOCKBACK_RESISTANCE), KNOCKBACK_RESISTANCE_MODIFIER_ID,
-                desiredKb, AttributeModifier.Operation.ADD_VALUE);
-        // Strip legacy attack-speed modifier if present from an older version.
+                "tactical_archetypes.musha_knockback_resistance", desiredKb, AttributeModifier.Operation.ADDITION);
         AttributeInstance legacyAttackSpeed = player.getAttribute(Attributes.ATTACK_SPEED);
-        if (legacyAttackSpeed != null && legacyAttackSpeed.hasModifier(LEGACY_ATTACK_SPEED_MODIFIER_ID)) {
+        if (legacyAttackSpeed != null && legacyAttackSpeed.getModifier(LEGACY_ATTACK_SPEED_MODIFIER_ID) != null) {
             legacyAttackSpeed.removeModifier(LEGACY_ATTACK_SPEED_MODIFIER_ID);
         }
         if (qualified) {
-            tickParticles(player);
+            tickAura(player);
         }
     }
 
-    private static void reconcileModifier(AttributeInstance attribute, ResourceLocation id, double desired,
+    private static void reconcileModifier(AttributeInstance attribute, UUID id, String name, double desired,
                                           AttributeModifier.Operation operation) {
         if (attribute == null) {
             return;
@@ -115,16 +96,16 @@ public final class MushaHandler {
             if (current != null) {
                 attribute.removeModifier(id);
             }
-        } else if (current == null || current.operation() != operation || Math.abs(current.amount() - desired) > EPSILON) {
+        } else if (current == null || current.getOperation() != operation || Math.abs(current.getAmount() - desired) > EPSILON) {
             attribute.removeModifier(id);
-            attribute.addTransientModifier(new AttributeModifier(id, desired, operation));
+            attribute.addTransientModifier(new AttributeModifier(id, name, desired, operation));
         }
     }
 
-    private static void tickParticles(ServerPlayer player) {
+    private static void tickAura(ServerPlayer player) {
         double scale = ArchetypeMath.mushaBerserkScale(player.getHealth(), player.getMaxHealth());
         if (scale < 0.4) {
-            return; // below 80% health starts showing aura; full intensity at <= 50% health
+            return;
         }
         if (player.tickCount % 6 != 0) {
             return;
@@ -161,7 +142,7 @@ public final class MushaHandler {
         }
     }
 
-    /** Removes all transient modifiers immediately (logout, dimension change, clone). Safe to call anytime. */
+    /** Removes all transient modifiers immediately (logout, dimension change, clone). */
     public static void cleanup(Player player) {
         if (player == null) {
             return;

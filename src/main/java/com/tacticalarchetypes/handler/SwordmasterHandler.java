@@ -10,19 +10,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SwordItem;
 
 /**
- * Swordmaster (internal id {@code swordmaster}), swords.
- *
- * <p>When a direct melee hit was made with a sword in the main hand, the sword carries the enchantment,
- * switches are on, the hit dealt actual damage and the victim is still alive, a second damage instance of
- * {@code actual * secondStrikeRatio} is dealt with {@code tactical_archetypes:secondary_slash}. That type
- * bypasses armor, enchantments, resistance, shields, invulnerability frames and knockback, so it does not
- * consume durability and cannot hit again. The first hit killing the target (or an all-absorbed hit, which
- * never reaches the dispatcher) yields no second strike.</p>
+ * Swordmaster (internal id {@code swordmaster}), swords (Forge 1.19.2).
  */
 public final class SwordmasterHandler {
 
@@ -38,21 +31,23 @@ public final class SwordmasterHandler {
             return;
         }
         ItemStack mainHand = attacker.getMainHandItem();
-        if (!mainHand.is(ItemTags.SWORDS)) {
-            return; // axes, bare hands and off-hand items never trigger
-        }
-        if (!TaEnchantments.has(mainHand, Archetype.SWORDMASTER, attacker.registryAccess())) {
+        if (!(mainHand.getItem() instanceof SwordItem)) {
             return;
         }
-        if (!victim.isAlive() || victim.isDeadOrDying()) {
-            return; // the first hit killed the target: no follow-up
+        if (!TaEnchantments.has(mainHand, Archetype.SWORDMASTER)) {
+            return;
+        }
+        // In 1.19.2 LivingDamageEvent runs right before vanilla subtracts actualDamage from victim health:
+        // skip if the first hit itself is already lethal.
+        if (!victim.isAlive() || victim.isDeadOrDying() || victim.getHealth() - actualDamage <= 0.0f) {
+            return;
         }
         double ratio = TaConfig.SWORDMASTER_SECOND_STRIKE_RATIO.get();
         float second = (float) (actualDamage * ratio);
         if (!(second > 0.0f)) {
             return;
         }
-        boolean dealt = victim.hurt(level.damageSources().source(TaDamageTypes.SECONDARY_SLASH, attacker), second);
+        boolean dealt = TaDamageTypes.dealSecondary(level, victim, TaDamageTypes.SECONDARY_SLASH, attacker, second);
         if (!dealt) {
             return;
         }

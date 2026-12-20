@@ -80,6 +80,14 @@ public final class HealSourceClassifier {
                     return HealCategory.NATURAL_REGEN;
                 }
                 break;
+            case "net.minecraft.world.effect.MobEffect":
+                if ("applyEffectTick".equals(method)) {
+                    return foodRegenWindowActive ? HealCategory.FOOD : HealCategory.EXTERNAL;
+                }
+                if ("applyInstantenousEffect".equals(method)) {
+                    return eatingFood ? HealCategory.FOOD : HealCategory.EXTERNAL;
+                }
+                break;
             case "net.minecraft.world.effect.RegenerationMobEffect":
                 if ("applyEffectTick".equals(method)) {
                     return foodRegenWindowActive ? HealCategory.FOOD : HealCategory.EXTERNAL;

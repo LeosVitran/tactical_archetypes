@@ -14,37 +14,17 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Reaper (internal id {@code reaper}), chest armor.
- *
- * <ul>
- *   <li>Melee hook order 300. On a confirmed melee hit ({@code actualDamage > 0}) by a qualified wearer,
- *       every other living enemy ({@link TargetFilters#isEnemy}) whose bounding box intersects the struck
- *       victim's box inflated by {@code reaper.splashRadius} (default 2.5) takes
- *       {@code actualDamage * reaper.splashRatio} (default 50%) as {@code tactical_archetypes:reaper_splash}
- *       from the attacker. The damage type bypasses armor and invulnerability frames, so the nominal amount
- *       lands unless absorption or overkill eats it. The main target is excluded from the splash. There is
- *       no cap on how many enemies can be splashed.</li>
- *   <li>Healing: an enemy counts as damaged only when its health actually dropped
- *       ({@code before - after > 0}); the main target always counts 1 because actualDamage &gt; 0. The
- *       count is capped at {@code reaper.maxTargetsHealed} (default 3, including the main target) and
- *       each counted enemy restores {@code reaper.healPerEnemy} HP (default 1.0) through
- *       {@link InternalHealing}, which bypasses the external-healing block Reaper itself imposes.
- *       A hit that deals no actual damage never reaches this hook and heals nothing.</li>
- *   <li>Feedback: dark-red horizontal dust rings, crit/sweep particles and a low sweep sound at the
- *       victim; one heart particle per counted enemy when healing.</li>
- * </ul>
+ * Reaper (internal id {@code reaper}), chest armor (Forge 1.19.2).
  */
 public final class ReaperHandler {
 
     private ReaperHandler() {
     }
 
-    /** Alive, not spectator, switches on, chest armor carries Reaper. */
     public static boolean isQualified(ServerPlayer player) {
         return player != null && player.isAlive() && !player.isSpectator()
                 && TaEnchantments.hasActiveOnChest(player, Archetype.REAPER);
@@ -62,20 +42,18 @@ public final class ReaperHandler {
         float splash = ArchetypeMath.reaperSplashDamage(actualDamage, TaConfig.REAPER_SPLASH_RATIO.get());
         Vec3 center = victim.getBoundingBox().getCenter();
 
-        // The main target took actualDamage > 0 by definition of the dispatcher.
         int damagedEnemies = 1;
         if (splash > 0.0f) {
             List<LivingEntity> candidates = level.getEntitiesOfClass(LivingEntity.class,
                     victim.getBoundingBox().inflate(radius),
                     candidate -> candidate != victim && TargetFilters.isEnemy(attacker, candidate));
             if (!candidates.isEmpty()) {
-                DamageSource source = TaDamageTypes.source(level, TaDamageTypes.REAPER_SPLASH, attacker);
                 for (LivingEntity candidate : candidates) {
                     float before = candidate.getHealth();
-                    candidate.hurt(source, splash);
+                    TaDamageTypes.dealSecondary(level, candidate, TaDamageTypes.REAPER_SPLASH, attacker, splash);
                     float dealt = before - candidate.getHealth();
                     if (dealt > 0.0f) {
-                        damagedEnemies++; // absorption or overkill that leaves health unchanged does not count
+                        damagedEnemies++;
                         Fx.beam(level, VfxType.REAPER_DRAIN,
                                 candidate.getBoundingBox().getCenter(),
                                 attacker.getBoundingBox().getCenter(),
@@ -94,10 +72,10 @@ public final class ReaperHandler {
             float healAmount = (float) amount;
             InternalHealing.run(() -> attacker.heal(healAmount));
         }
-        reapFx(level, attacker, victim, center, radius, healedCount, healing);
+        reapFx(level, attacker, center, radius, healedCount, healing);
     }
 
-    private static void reapFx(ServerLevel level, ServerPlayer attacker, LivingEntity victim, Vec3 center,
+    private static void reapFx(ServerLevel level, ServerPlayer attacker, Vec3 center,
                                double radius, int healedCount, boolean healing) {
         float sweepRadius = (float) Math.max(1.8, Math.min(radius, 8.0));
         Fx.vfx(level, VfxType.REAPER_SWEEP, center.x, center.y, center.z, sweepRadius, attacker.getYRot(),

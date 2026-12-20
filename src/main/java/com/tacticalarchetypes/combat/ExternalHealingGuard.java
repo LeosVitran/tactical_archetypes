@@ -1,5 +1,6 @@
 package com.tacticalarchetypes.combat;
 
+import com.mojang.datafixers.util.Pair;
 import com.tacticalarchetypes.Archetype;
 import com.tacticalarchetypes.TaConfig;
 import com.tacticalarchetypes.enchant.TaEnchantments;
@@ -10,26 +11,11 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.food.FoodProperties;
-import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
-import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
+import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
+import net.minecraftforge.event.entity.living.LivingHealEvent;
 
 /**
  * External-healing block for Soloblade (musha) and Reaper (reaper), and the food regeneration window.
- *
- * <p>Rules (PLAN §7.4):
- * <ol>
- *   <li>{@link InternalHealing#isActive()} → pass untouched (not even scaled).</li>
- *   <li>NATURAL_REGEN or FOOD → always zero, independent of the external multiplier.</li>
- *   <li>EXTERNAL → amount × multiplier (clamped [0,1]); zero cancels the event.</li>
- * </ol>
- * A player is "fasting" only while the master switch is on, the matching per-enchantment switch is on, the
- * player is alive and the current chest armor carries the enchantment. Disabling either switch therefore
- * removes the block immediately.</p>
- *
- * <p>Food regeneration window: when a ServerPlayer finishes using a food item that lists Regeneration among
- * its possible effects, the longest listed duration is stored in the player's attachment
- * ({@code foodRegenTicksRemaining}); {@code PlayerStateTicker} decrements it every online tick. While the
- * window is active, {@code RegenerationMobEffect.applyEffectTick → heal} is classified as FOOD.</p>
  */
 public final class ExternalHealingGuard {
 
@@ -78,7 +64,6 @@ public final class ExternalHealingGuard {
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
-        // Internal channel first: our own attack healing always passes, unscaled.
         if (InternalHealing.isActive()) {
             return;
         }
@@ -93,7 +78,7 @@ public final class ExternalHealingGuard {
             return;
         }
         boolean eatingFood = player.isUsingItem() && player.getUseItem().getFoodProperties(player) != null;
-        PlayerArchetypeState state = player.getData(TaAttachments.PLAYER_STATE.get());
+        PlayerArchetypeState state = TaAttachments.get(player);
         boolean windowActive = state.getFoodRegenTicksRemaining() > 0;
         HealSourceClassifier.HealCategory category = HealSourceClassifier.classifyCurrent(eatingFood, windowActive, false);
         float adjusted = HealSourceClassifier.adjustAmount(amount, category, externalHealingMultiplier(player));
@@ -105,11 +90,7 @@ public final class ExternalHealingGuard {
         }
     }
 
-    /**
-     * Listener for {@code LivingEntityUseItemEvent.Finish}: registers the Regeneration duration of a food
-     * that the player just finished. Runs after the food's effects were applied; the player is still
-     * "using" the item at this point in vanilla's completeUsingItem.
-     */
+    /** Listener for {@code LivingEntityUseItemEvent.Finish}. */
     public static void onItemUseFinish(LivingEntityUseItemEvent.Finish event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
@@ -119,14 +100,14 @@ public final class ExternalHealingGuard {
             return;
         }
         int longest = 0;
-        for (FoodProperties.PossibleEffect possible : food.effects()) {
-            MobEffectInstance instance = possible.effect();
-            if (instance != null && instance.getEffect().is(MobEffects.REGENERATION)) {
+        for (Pair<MobEffectInstance, Float> possible : food.getEffects()) {
+            MobEffectInstance instance = possible.getFirst();
+            if (instance != null && instance.getEffect() == MobEffects.REGENERATION) {
                 longest = Math.max(longest, instance.getDuration());
             }
         }
         if (longest > 0) {
-            player.getData(TaAttachments.PLAYER_STATE.get()).extendFoodRegenWindow(longest);
+            TaAttachments.get(player).extendFoodRegenWindow(longest);
         }
     }
 }

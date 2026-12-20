@@ -12,8 +12,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
 import org.joml.Matrix4f;
+import org.joml.Vector3f;
 
 /**
  * Custom 3D additive-glow VFX renderer for all nine tactical archetypes.
@@ -39,11 +40,11 @@ public final class VfxRenderer {
         if (level == null) {
             return;
         }
-        float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(false);
+        float partialTick = event.getPartialTick();
         Vec3 camPos = event.getCamera().getPosition();
-        Vec3 camLook = new Vec3(event.getCamera().getLookVector());
-        Vec3 camRight = new Vec3(event.getCamera().getLeftVector()).scale(-1.0);
-        Vec3 camUp = new Vec3(event.getCamera().getUpVector());
+        Vec3 camLook = toVec3(event.getCamera().getLookVector());
+        Vec3 camRight = toVec3(event.getCamera().getLeftVector()).scale(-1.0);
+        Vec3 camUp = toVec3(event.getCamera().getUpVector());
 
         PoseStack poseStack = event.getPoseStack();
         poseStack.pushPose();
@@ -764,9 +765,13 @@ public final class VfxRenderer {
         }
     }
 
+    private static Vec3 toVec3(Vector3f v) {
+        return new Vec3(v.x(), v.y(), v.z());
+    }
+
     private static void vtx(VertexConsumer vc, Matrix4f pose, float x, float y, float z,
                             int r, int g, int b, int a, float u, float v) {
-        vc.addVertex(pose, x, y, z).setColor(r, g, b, a).setUv(u, v).setLight(LightTexture.FULL_BRIGHT);
+        vc.vertex(pose, x, y, z).color(r, g, b, a).uv(u, v).uv2(LightTexture.FULL_BRIGHT).endVertex();
     }
 
     private static Vec3 quadBezier(Vec3 p0, Vec3 p1, Vec3 p2, float t) {

@@ -5,11 +5,11 @@ import com.tacticalarchetypes.network.VfxType;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.event.TickEvent;
 
 /**
- * Client-side lifecycle manager for active custom 3D VFX instances.
+ * Client-side lifecycle manager for active custom 3D VFX instances (Forge 1.19.2).
  */
 public final class VfxManager {
 
@@ -43,8 +43,8 @@ public final class VfxManager {
         return ACTIVE;
     }
 
-    public static void onClientTick(ClientTickEvent.Post event) {
-        if (ACTIVE.isEmpty()) {
+    public static void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || ACTIVE.isEmpty()) {
             return;
         }
         Iterator<ActiveVfx> it = ACTIVE.iterator();

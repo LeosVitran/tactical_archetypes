@@ -9,31 +9,19 @@ import com.tacticalarchetypes.state.TaAttachments;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShieldItem;
-import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
+import net.minecraftforge.event.entity.living.ShieldBlockEvent;
 
 /**
- * Guardian (internal id {@code guardian}), shields.
- *
- * <p>Listens to {@link LivingShieldBlockEvent} at LOWEST priority, so every other mod has already decided
- * whether the block happens. The trigger requires a non-cancelled event with {@code getBlocked() == true}
- * and a positive final blocked amount, a {@link ServerPlayer} blocker, both switches on, a shield
- * ({@link ShieldItem}) currently in use that carries the enchantment, and an available
- * {@code guardianCooldownTicks}.</p>
- *
- * <p>When it qualifies the cooldown is occupied immediately ({@code round(cooldownSeconds * 20)}, default
- * 10 s = 200 ticks) and the actual grant is queued with {@link GuardianShieldManager#scheduleGrant}. Nothing
- * is applied to any entity here: the event fires before {@code actuallyHurt}, so a shield given now to the
- * blocker would be eaten by the very hit it just blocked. The manager applies the queued grant at the end of
- * the tick, after the damage has been settled.</p>
+ * Guardian (internal id {@code guardian}), shields (Forge 1.19.2).
  */
 public final class GuardianHandler {
 
     private GuardianHandler() {
     }
 
-    /** Listener for {@code LivingShieldBlockEvent}, registered at LOWEST priority. */
-    public static void onShieldBlock(LivingShieldBlockEvent event) {
-        if (event == null || event.isCanceled() || !event.getBlocked()) {
+    /** Listener for {@code ShieldBlockEvent}, registered at LOWEST priority. */
+    public static void onShieldBlock(ShieldBlockEvent event) {
+        if (event == null || event.isCanceled()) {
             return;
         }
         if (!(event.getBlockedDamage() > 0.0f)) {
@@ -50,12 +38,12 @@ public final class GuardianHandler {
         }
         ItemStack use = player.getUseItem();
         if (!(use.getItem() instanceof ShieldItem)) {
-            return; // blocking without an actual shield in use never triggers Guardian
-        }
-        if (!TaEnchantments.has(use, Archetype.GUARDIAN, player.registryAccess())) {
             return;
         }
-        PlayerArchetypeState state = player.getData(TaAttachments.PLAYER_STATE.get());
+        if (!TaEnchantments.has(use, Archetype.GUARDIAN)) {
+            return;
+        }
+        PlayerArchetypeState state = TaAttachments.get(player);
         if (state.getGuardianCooldownTicks() > 0) {
             return;
         }

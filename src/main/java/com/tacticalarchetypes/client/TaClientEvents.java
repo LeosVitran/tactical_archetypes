@@ -2,11 +2,11 @@ package com.tacticalarchetypes.client;
 
 import com.tacticalarchetypes.client.vfx.VfxManager;
 import com.tacticalarchetypes.client.vfx.VfxRenderer;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.NeoForge;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.IEventBus;
 
 /**
- * Client-only event wiring for custom 3D VFX rendering and tick cleanup.
+ * Client-only event wiring for custom 3D VFX rendering and tick cleanup (Forge 1.19.2).
  * Never loaded on a dedicated server.
  */
 public final class TaClientEvents {
@@ -21,7 +21,7 @@ public final class TaClientEvents {
             return;
         }
         registered = true;
-        IEventBus bus = NeoForge.EVENT_BUS;
+        IEventBus bus = MinecraftForge.EVENT_BUS;
         bus.addListener(VfxManager::onClientTick);
         bus.addListener(VfxManager::onLogout);
         bus.addListener(VfxRenderer::onRenderLevelStage);

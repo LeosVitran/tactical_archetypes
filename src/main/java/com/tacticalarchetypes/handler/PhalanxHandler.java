@@ -16,44 +16,26 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.minecraftforge.event.entity.living.LivingDamageEvent;
 
 /**
- * Phalanx Caster (internal id {@code phalanx}), chest armor.
- *
- * <ul>
- *   <li>Incoming damage: {@link LivingDamageEvent.Pre} (LOW priority, i.e. after armor and enchantment
- *       protection are applied and before absorption is consumed). A qualified wearer who is holding sneak
- *       takes {@code newDamage * (1 - sneakDamageReduction)}; default 0.40 reduction means exactly 60% of
- *       the same hit's HP loss.</li>
- *   <li>Burst: melee hook order 400. When a confirmed melee hit ({@code actual > 0}) lands while the
- *       qualified wearer is still sneaking and {@code phalanxCooldownTicks == 0}, the cooldown is set to
- *       {@code round(burstCooldownSeconds * 20)} (default 60 ticks) and every enemy matching
- *       {@link TargetFilters#isEnemy} inside {@code victim.getBoundingBox().inflate(burstRadius)} takes
- *       {@code burstDamage} as {@code tactical_archetypes:phalanx_burst} from the attacker. The main target
- *       is included whenever it is still alive and an enemy; players, pets, villagers and non-hostile
- *       animals are never hit. The damage type bypasses armor etc., so 4.0 means 4.0 HP lost (absorption
- *       still eats first).</li>
- *   <li>Tick: every 10 ticks a qualified sneaking wearer gets a blue dust rune ring at their feet.</li>
- * </ul>
+ * Phalanx Caster (internal id {@code phalanx}), chest armor (Forge 1.19.2).
  */
 public final class PhalanxHandler {
 
     private PhalanxHandler() {
     }
 
-    /** Alive, not spectator, switches on, chest armor carries Phalanx Caster. */
     public static boolean isQualified(ServerPlayer player) {
         return player != null && player.isAlive() && !player.isSpectator()
                 && TaEnchantments.hasActiveOnChest(player, Archetype.PHALANX);
     }
 
-    /** Listener for {@code LivingDamageEvent.Pre} (registered at LOW priority, after Liberator's). */
-    public static void onDamagePre(LivingDamageEvent.Pre event) {
+    /** Listener for {@code LivingDamageEvent} (registered at LOW priority). */
+    public static void onDamagePre(LivingDamageEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
@@ -61,8 +43,8 @@ public final class PhalanxHandler {
             return;
         }
         float reduced = ArchetypeMath.phalanxDamageAfterReduction(
-                event.getNewDamage(), TaConfig.PHALANX_SNEAK_DAMAGE_REDUCTION.get());
-        event.setNewDamage(reduced);
+                event.getAmount(), TaConfig.PHALANX_SNEAK_DAMAGE_REDUCTION.get());
+        event.setAmount(reduced);
     }
 
     /** Per-player tick hook: smoothly rotating 3D azure magic circle beneath a sneaking wearer. */
@@ -85,13 +67,13 @@ public final class PhalanxHandler {
         if (!isQualified(attacker) || !attacker.isShiftKeyDown()) {
             return;
         }
-        PlayerArchetypeState state = attacker.getData(TaAttachments.PLAYER_STATE.get());
+        PlayerArchetypeState state = TaAttachments.get(attacker);
         if (state.getPhalanxCooldownTicks() > 0) {
             return;
         }
         double burstDamage = TaConfig.PHALANX_BURST_DAMAGE.get();
         if (!(burstDamage > 0.0)) {
-            return; // a zero-damage burst does nothing and must not burn the cooldown
+            return;
         }
         state.setPhalanxCooldownTicks(ArchetypeMath.secondsToTicks(TaConfig.PHALANX_BURST_COOLDOWN_SECONDS.get()));
 
@@ -109,10 +91,9 @@ public final class PhalanxHandler {
             targets.add(victim);
         }
         if (!targets.isEmpty()) {
-            DamageSource source = TaDamageTypes.source(level, TaDamageTypes.PHALANX_BURST, attacker);
             float damage = (float) burstDamage;
             for (LivingEntity target : targets) {
-                target.hurt(source, damage);
+                TaDamageTypes.dealSecondary(level, target, TaDamageTypes.PHALANX_BURST, attacker, damage);
             }
         }
         burstFx(level, victim, center, radius);

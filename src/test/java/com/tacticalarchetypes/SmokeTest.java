@@ -17,7 +17,7 @@ class SmokeTest {
     void modIdentityConstantsAreStable() {
         assertEquals("tactical_archetypes", TacticalArchetypes.MODID);
         assertEquals("Tactical Archetypes", TacticalArchetypes.MOD_NAME);
-        assertEquals("0.2.1", TacticalArchetypes.MOD_VERSION);
+        assertEquals("0.3.0", TacticalArchetypes.MOD_VERSION);
         assertTrue(TacticalArchetypes.MODID.matches("[a-z][a-z0-9_]*"),
                 "mod id must be a valid NeoForge mod id");
     }

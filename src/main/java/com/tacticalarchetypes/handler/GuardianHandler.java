@@ -3,12 +3,15 @@ package com.tacticalarchetypes.handler;
 import com.tacticalarchetypes.Archetype;
 import com.tacticalarchetypes.TaConfig;
 import com.tacticalarchetypes.enchant.TaEnchantments;
+import com.tacticalarchetypes.fx.Fx;
 import com.tacticalarchetypes.math.ArchetypeMath;
+import com.tacticalarchetypes.network.VfxType;
 import com.tacticalarchetypes.state.PlayerArchetypeState;
 import com.tacticalarchetypes.state.TaAttachments;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShieldItem;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 
 /**
@@ -60,6 +63,10 @@ public final class GuardianHandler {
             return;
         }
         state.setGuardianCooldownTicks(ArchetypeMath.secondsToTicks(TaConfig.GUARDIAN_COOLDOWN_SECONDS.get()));
+        Vec3 look = player.getLookAngle().normalize();
+        Vec3 wallPos = player.getEyePosition().add(look.scale(0.95)).add(0.0, -0.25, 0.0);
+        Fx.vfxDirected(player.serverLevel(), VfxType.GUARDIAN_BLOCK_WALL, wallPos, look,
+                (float) Math.max(1.5, TaConfig.ALLY_RADIUS.get()), Fx.GOLD, Fx.CYAN, 16);
         GuardianShieldManager.scheduleGrant(player);
     }
 }

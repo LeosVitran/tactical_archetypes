@@ -119,6 +119,9 @@ public final class ChainHandler {
             previousActual = dealt;
             if (slowTicks > 0) {
                 target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, slowTicks, 0), shooter);
+                float markRadius = (float) Math.max(0.75, target.getBbWidth() * 0.75 + 0.35);
+                Fx.aura(level, VfxType.CHAIN_SLOW_MARK, target, markRadius, Fx.VIOLET, Fx.CYAN,
+                        Math.max(10, slowTicks), 1);
             }
             chainFx(level, from, target);
             from = target;

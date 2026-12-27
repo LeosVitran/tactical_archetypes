@@ -380,7 +380,7 @@ public final class GuardianShieldManager {
 
     private static void grantFx(ServerLevel level, LivingEntity target) {
         float radius = (float) Math.max(1.05, target.getBbWidth() * 0.5 + 0.65);
-        Fx.aura(level, VfxType.GUARDIAN_DOME, target, radius, Fx.GOLD, Fx.CYAN, 28, 1);
+        Fx.aura(level, VfxType.GUARDIAN_DOME, target, radius, Fx.GOLD, Fx.CYAN, 44, 1);
         double bodyY = target.getY() + target.getBbHeight() * 0.6;
         Fx.sound(level, null, target.getX(), bodyY, target.getZ(), SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 0.65f, 1.3f);
         Fx.sound(level, null, target.getX(), bodyY, target.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.6f, 1.5f);

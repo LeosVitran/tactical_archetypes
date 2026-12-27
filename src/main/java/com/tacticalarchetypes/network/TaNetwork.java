@@ -20,7 +20,7 @@ public final class TaNetwork {
 
     /** Mod-bus listener for {@code RegisterPayloadHandlersEvent}. */
     public static void onRegisterPayloads(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar registrar = event.registrar("1");
+        PayloadRegistrar registrar = event.registrar("2");
         registrar.playToClient(VfxPayload.TYPE, VfxPayload.STREAM_CODEC, TaNetwork::handleVfx);
     }
 

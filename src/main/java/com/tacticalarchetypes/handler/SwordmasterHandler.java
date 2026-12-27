@@ -59,8 +59,9 @@ public final class SwordmasterHandler {
         double x = victim.getX();
         double y = victim.getY() + victim.getBbHeight() * 0.6;
         double z = victim.getZ();
-        float slashRadius = (float) Math.max(1.5, victim.getBbWidth() * 0.85 + 0.8);
-        Fx.vfx(level, VfxType.SWORDMASTER_SLASH, x, y, z, slashRadius, attacker.getYRot(), Fx.ICE_WHITE, Fx.CYAN, 11);
+        float slashRadius = (float) Math.max(1.75, victim.getBbWidth() * 0.95 + 0.95);
+        Fx.vfx(level, VfxType.SWORDMASTER_SLASH, x, y, z, slashRadius, attacker.getYRot(),
+                Fx.CHI_XIAO_RED, Fx.WHITE_GOLD, 14);
         Fx.sound(level, null, x, y, z, SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 0.85f, 1.35f);
         Fx.sound(level, null, x, y, z, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.7f, 1.5f);
     }

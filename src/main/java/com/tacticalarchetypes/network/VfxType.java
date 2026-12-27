@@ -22,7 +22,9 @@ public enum VfxType {
     REAPER_DRAIN(false),
     CHAIN_ARC(false),
     INCANTATION_HEAL(false),
-    GUARDIAN_DOME(true);
+    GUARDIAN_DOME(true),
+    CHAIN_SLOW_MARK(true),
+    GUARDIAN_BLOCK_WALL(false);
 
     private static final VfxType[] BY_ID = values();
 

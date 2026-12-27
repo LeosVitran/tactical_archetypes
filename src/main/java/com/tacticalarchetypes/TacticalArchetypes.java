@@ -1,6 +1,7 @@
 package com.tacticalarchetypes;
 
 import com.mojang.logging.LogUtils;
+import com.tacticalarchetypes.client.TaClientConfig;
 import com.tacticalarchetypes.client.TaClientEvents;
 import com.tacticalarchetypes.creative.CreativeTabContributor;
 import com.tacticalarchetypes.creative.TaCreativeTabs;
@@ -24,7 +25,7 @@ public final class TacticalArchetypes {
     /** Mod id, also the registry namespace for all mod content. */
     public static final String MODID = "tactical_archetypes";
     public static final String MOD_NAME = "Tactical Archetypes";
-    public static final String MOD_VERSION = "0.2.1";
+    public static final String MOD_VERSION = "0.3.0";
 
     public static final Logger LOGGER = LogUtils.getLogger();
 
@@ -37,14 +38,15 @@ public final class TacticalArchetypes {
         container.registerConfig(ModConfig.Type.COMMON, TaConfig.SPEC, "tactical_archetypes-common.toml");
         TaEvents.register();
         if (FMLEnvironment.dist.isClient()) {
-            ClientBootstrap.init();
+            ClientBootstrap.init(container);
         }
         LOGGER.info("{} {} loaded", MOD_NAME, MOD_VERSION);
     }
 
     /** Inner class isolates client-only registration from dedicated-server classloading. */
     private static final class ClientBootstrap {
-        private static void init() {
+        private static void init(ModContainer container) {
+            container.registerConfig(ModConfig.Type.CLIENT, TaClientConfig.SPEC, "tactical_archetypes-client.toml");
             TaClientEvents.register();
         }
     }

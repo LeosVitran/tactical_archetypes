@@ -2,6 +2,38 @@
 
 所有日期以任务书记录日期为准；数值默认值变更必须在本文件登记。
 
+## 0.3.0 — 明日方舟风格 3D 视效全面重制与客户端 VFX 配置
+
+### 新增与重制
+
+- **双层强反差 3D VFX 渲染管线（`TaRenderTypes` / `VfxPrimitives`）**：
+  - 保留原有加色发光层（`additiveGlow`），新增标准 Alpha 透明暗底层（`translucentBase` / `solidTranslucent`），按「先全部暗墨/实色底层，后全部高光层」两阶段严格冲刷，大幅提升白天高光环境下的轮廓锐度与反差感；
+  - 从 `VfxRenderer` 拆分出 `VfxPrimitives`，新增 **3D 立体源石八面体 (`drawOctahedron`)**、**3D 尖锐晶体光棘 (`drawCrystalSpike`)**、**程序化扫掠刀光弧带 (`drawArcRibbon`)**、**弧形六边形悬浮战术护板 (`drawCurvedPanel`)** 与快起慢收节奏曲线。
+- **客户端本地碎屑子系统（`VfxDebris` / `VfxManager`）**：
+  - 收到服务端 `VfxPayload` 时在客户端本地派生源石菱晶（`RHOMBUS`）、医疗 `+` 十字（`CROSS`）、刀气火花（`SPARK`）与上升余烬（`EMBER`），零额外网络带宽，池上限 384。
+- **12 张原创方舟风 256×256 抗锯齿 VFX 贴图**：
+  - 彻底替换西幻六芒星与柔光月牙：新增工业刻度外环 `tactical_circle_outer`、源石菱阵内环 `tactical_circle_inner`、暗墨刀影 `slash_shadow`、源石菱晶 `rhombus_crystal`、医疗 `+` 十字 `heal_cross`、技能就绪双菱标 `ready_diamond`，并重绘硬边飞白刀光 `slash_arc`、硬边冲击环 `shockwave_ring`、横向拉丝星芒 `flare_orb`、紧凑光束 `beam_glow` 与干练六边形蜂巢 `shield_hex`。
+- **九大职阶 3D 特效全面升级**：
+  - **解放者**：取消 4 根垂直光柱，改为头顶金色双菱就绪标、爆发贴地黑金/白金耀光弧形波、持续期绕身 3D 金色八面体，以及爆发挥击时的巨大白金横向弧形大剑气；
+  - **剑豪**：改为「赤霄」风赤红/白金配色，升级为严格分时差（2~3 tick 错峰）两段暗墨+亮刃交错居合斩与交叉横向拉丝星芒；
+  - **阵法术师**：潜行时为反向旋转工业刻度双环 + 4 枚公转 3D 蓝青八面体；爆发时铺开精准 AOE 源石阵列 + 7 根错落刺出的 3D 蓝白晶体光棘；
+  - **秘术师**：拉弓头顶悬浮 1~3 枚真实 3D 旋转青蓝源石八面体；齐射展开垂直源石菱形光门，箭矢带暗蓝底+亮青白核尾迹；
+  - **武者**：深黑墨影+绯红狂气双层升腾丝带、残血急促碎焰与吸血红黑斜斩回抽血丝；
+  - **收割者**：黑紫暗影+猩红锐刃巨型扇形镰弧与魂丝回血微标；
+  - **链术师**：3 层暗紫/亮紫青/白核电弧 + 1~2 条分叉支电弧 + 落点 3D 紫电八面体节点；新增 `CHAIN_SLOW_MARK` 为受减速目标套上旋转紫电停顿菱框；
+  - **咒愈师**：保留翠绿金双螺旋连线，去掉六芒星和大光柱，改为医疗刻度地环 + 上升翠绿 `+` 十字；
+  - **守护者**：新增 `GUARDIAN_BLOCK_WALL` 格挡瞬间盾前六边形金白能量盾壁与 8 格战术扫描脉冲；受盾状态由短暂全罩闪现优雅收束为脚下刻度环 + 3 块绕身公转的弧形六边形悬浮护板（不挡第一人称视野）。
+- **客户端独立配置 `TaClientConfig`（`tactical_archetypes-client.toml`）**：
+  - 提供 `vfx.enabled`（总开关）、`vfx.intensity`（0.2..1.5 亮度倍率）、`vfx.debrisEnabled`（本地碎屑开关）、`vfx.firstPersonSelfAlpha`（第一人称自身环绕透明度衰减，默认 0.55）、`vfx.shaderCompatMode`（光影渲染目标兼容模式）。
+- 网络协议版本升至 `"2"`（新增 `CHAIN_SLOW_MARK` 与 `GUARDIAN_BLOCK_WALL`）；版本号升至 `0.3.0`。
+- 新增客户端管线单测 `VfxClientSpecTest`，校验客户端配置默认值、全部 12 张 VFX 贴图 PNG 存在性、`VfxType` 往返映射及节奏缓动曲线。
+
+### 验证
+
+- JUnit 5：**116 / 116** 全部通过（含新增的 4 项 `VfxClientSpecTest`）；
+- 专用服务端 GameTest：**15 / 15** 全部通过，确认客户端配置、双层渲染管线与碎屑子系统在专用服务端零类加载风险；
+- 构建产物：`build/libs/tactical_archetypes-0.3.0.jar`。
+
 ## 0.2.1 — 附魔书进入创造模式物品栏与可选 JEI 兼容（预发布）
 
 ### 修复与新增

@@ -171,7 +171,8 @@ public final class LiberatorHandler {
             double hx = event.getEntity().getX();
             double hy = event.getEntity().getY() + event.getEntity().getBbHeight() * 0.55;
             double hz = event.getEntity().getZ();
-            Fx.vfx(level, VfxType.LIBERATOR_STRIKE, hx, hy, hz, 1.3f, attacker.getYRot(), Fx.GOLD, Fx.EMBER_RED, 12);
+            Fx.vfx(level, VfxType.LIBERATOR_STRIKE, hx, hy, hz, 2.55f, attacker.getYRot(),
+                    Fx.GOLD, Fx.WHITE_GOLD, 13);
         }
     }
 

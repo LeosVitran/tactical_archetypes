@@ -11,6 +11,9 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class ActiveVfx {
 
+    private static final double TRAIL_SPACING = 0.375;
+    private static final int MAX_TRAIL_POINTS = 16;
+
     public final VfxType type;
     public double x1, y1, z1;
     public double x2, y2, z2;
@@ -31,7 +34,7 @@ public final class ActiveVfx {
     public ActiveVfx(VfxPayload payload, long seed) {
         this.type = payload.vfxType();
         this.seed = seed;
-        this.trail = this.type == VfxType.MYSTIC_ARROW_TRAIL ? new ArrayList<>(20) : null;
+        this.trail = this.type == VfxType.MYSTIC_ARROW_TRAIL ? new ArrayList<>(MAX_TRAIL_POINTS) : null;
         apply(payload, false);
         if (this.trail != null) {
             this.trail.add(new Vec3(this.x1, this.y1, this.z1));
@@ -75,6 +78,37 @@ public final class ActiveVfx {
     /** Normalized lifetime progress in [0, 1]. */
     public float progress(float partialTick) {
         return Math.max(0.0f, Math.min(1.0f, (ageTicks + partialTick) / (float) Math.max(1, durationTicks)));
+    }
+
+    /** Fade in once from spawn, then fade out only when the server stops refreshing the aura. */
+    public float envelope(float progress, float fadeIn, float fadeOut) {
+        float sinceSpawn = progress + (totalTicks - ageTicks) / (float) durationTicks;
+        float in = fadeIn > 0 ? sinceSpawn / fadeIn : 1;
+        float out = fadeOut > 0 ? (1 - progress) / fadeOut : 1;
+        float alpha = VfxPrimitives.clamp01(Math.min(in, out));
+        return alpha * alpha * (3 - 2 * alpha);
+    }
+
+    /** Sample by distance so low and high frame rates leave the same length of ribbon. */
+    public void recordTrailPoint(Vec3 point) {
+        if (trail == null) {
+            return;
+        }
+        Vec3 last = trail.get(trail.size() - 1);
+        double distance = last.distanceTo(point);
+        if (distance > MAX_TRAIL_POINTS * TRAIL_SPACING * 2) {
+            // A tracking correction must not draw a beam across the entire gap.
+            trail.clear();
+            trail.add(point);
+            return;
+        }
+        int steps = (int) (distance / TRAIL_SPACING);
+        for (int i = 1; i <= steps; i++) {
+            if (trail.size() == MAX_TRAIL_POINTS) {
+                trail.remove(0);
+            }
+            trail.add(last.lerp(point, i * TRAIL_SPACING / distance));
+        }
     }
 
     /** Continuous elapsed seconds (uninterrupted across aura refreshes, ideal for rotation). */

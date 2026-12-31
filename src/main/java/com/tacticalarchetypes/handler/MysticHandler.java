@@ -7,7 +7,6 @@ import com.tacticalarchetypes.fx.Fx;
 import com.tacticalarchetypes.math.ArchetypeMath;
 import com.tacticalarchetypes.network.VfxType;
 import java.util.HashMap;
-import java.util.IdentityHashMap;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.ChatFormatting;
@@ -16,7 +15,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.item.BowItem;
@@ -27,8 +25,6 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.ProjectileImpactEvent;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.player.ArrowLooseEvent;
 
 /**
@@ -40,14 +36,12 @@ public final class MysticHandler {
     public static final String VOLLEY_MAIN_ARROW_TAG = "ta_mystic_volley_main";
 
     private static final Map<UUID, Long> RECENT_VOLLEY_TICK = new HashMap<>();
-    private static final Map<LivingEntity, Integer> SAVED_INVULN = new IdentityHashMap<>();
 
     private MysticHandler() {
     }
 
     public static void clearTracking() {
         RECENT_VOLLEY_TICK.clear();
-        SAVED_INVULN.clear();
     }
 
     /** True while the player is drawing a bow that carries Mystic Caster with both switches on. */
@@ -190,39 +184,6 @@ public final class MysticHandler {
         arrow.getPersistentData().putBoolean(VOLLEY_MAIN_ARROW_TAG, true);
         Fx.vfxEntity(level, VfxType.MYSTIC_ARROW_TRAIL, arrow, arrow.getDeltaMovement(),
                 0.28f, Fx.CYAN, Fx.ICE_WHITE, 100, 1);
-    }
-
-    /**
-     * Listener for {@code LivingAttackEvent} (LOWEST priority): bypasses i-frames for Mystic extra arrows
-     * so multiple arrows from the same volley never deflect onto the ground or lose damage.
-     */
-    public static void onLivingAttack(LivingAttackEvent event) {
-        if (event.isCanceled()) {
-            return;
-        }
-        if (!(event.getSource().getDirectEntity() instanceof AbstractArrow arrow)) {
-            return;
-        }
-        if (!arrow.getPersistentData().getBoolean(EXTRA_ARROW_TAG)) {
-            return;
-        }
-        LivingEntity victim = event.getEntity();
-        SAVED_INVULN.put(victim, victim.invulnerableTime);
-        victim.invulnerableTime = 0;
-    }
-
-    /** Restores pre-hit invulnerability ticks after an extra arrow lands so it never blocks the main arrow. */
-    public static void onLivingDamageRestoreInvuln(LivingDamageEvent event) {
-        if (!(event.getSource().getDirectEntity() instanceof AbstractArrow arrow)) {
-            return;
-        }
-        if (!arrow.getPersistentData().getBoolean(EXTRA_ARROW_TAG)) {
-            return;
-        }
-        Integer prev = SAVED_INVULN.remove(event.getEntity());
-        if (prev != null) {
-            event.getEntity().invulnerableTime = prev;
-        }
     }
 
     /** Listener for {@code ProjectileImpactEvent} (LOWEST priority). */

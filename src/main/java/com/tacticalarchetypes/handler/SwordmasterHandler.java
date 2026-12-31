@@ -2,6 +2,7 @@ package com.tacticalarchetypes.handler;
 
 import com.tacticalarchetypes.Archetype;
 import com.tacticalarchetypes.TaConfig;
+import com.tacticalarchetypes.combat.MeleeFollowUps;
 import com.tacticalarchetypes.enchant.TaDamageTypes;
 import com.tacticalarchetypes.enchant.TaEnchantments;
 import com.tacticalarchetypes.fx.Fx;
@@ -47,6 +48,10 @@ public final class SwordmasterHandler {
         if (!(second > 0.0f)) {
             return;
         }
+        MeleeFollowUps.afterHit(victim, () -> strike(level, attacker, victim, second));
+    }
+
+    private static void strike(ServerLevel level, ServerPlayer attacker, LivingEntity victim, float second) {
         boolean dealt = TaDamageTypes.dealSecondary(victim, TaDamageTypes.SECONDARY_SLASH, attacker, second);
         if (!dealt) {
             return;
@@ -54,8 +59,8 @@ public final class SwordmasterHandler {
         double x = victim.getX();
         double y = victim.getY() + victim.getBbHeight() * 0.6;
         double z = victim.getZ();
-        float slashRadius = (float) Math.max(1.5, victim.getBbWidth() * 0.85 + 0.8);
-        Fx.vfx(level, VfxType.SWORDMASTER_SLASH, x, y, z, slashRadius, attacker.getYRot(), Fx.ICE_WHITE, Fx.CYAN, 11);
+        float slashRadius = (float) Math.max(1.75, victim.getBbWidth() * 0.95 + 0.95);
+        Fx.vfx(level, VfxType.SWORDMASTER_SLASH, x, y, z, slashRadius, attacker.getYRot(), Fx.CHI_XIAO_RED, Fx.WHITE_GOLD, 14);
         Fx.sound(level, null, x, y, z, SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 0.85f, 1.35f);
         Fx.sound(level, null, x, y, z, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.7f, 1.5f);
     }

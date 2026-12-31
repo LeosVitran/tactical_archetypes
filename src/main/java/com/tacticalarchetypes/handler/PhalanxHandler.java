@@ -3,6 +3,7 @@ package com.tacticalarchetypes.handler;
 import com.tacticalarchetypes.Archetype;
 import com.tacticalarchetypes.TaConfig;
 import com.tacticalarchetypes.ally.TargetFilters;
+import com.tacticalarchetypes.combat.MeleeFollowUps;
 import com.tacticalarchetypes.enchant.TaDamageTypes;
 import com.tacticalarchetypes.enchant.TaEnchantments;
 import com.tacticalarchetypes.fx.Fx;
@@ -93,7 +94,13 @@ public final class PhalanxHandler {
         if (!targets.isEmpty()) {
             float damage = (float) burstDamage;
             for (LivingEntity target : targets) {
-                TaDamageTypes.dealSecondary(target, TaDamageTypes.PHALANX_BURST, attacker, damage);
+                if (target == victim) {
+                    if (victim.getHealth() > actualDamage) {
+                        MeleeFollowUps.afterHit(victim, () -> TaDamageTypes.dealSecondary(target, TaDamageTypes.PHALANX_BURST, attacker, damage));
+                    }
+                } else {
+                    TaDamageTypes.dealSecondary(target, TaDamageTypes.PHALANX_BURST, attacker, damage);
+                }
             }
         }
         burstFx(level, victim, center, radius);

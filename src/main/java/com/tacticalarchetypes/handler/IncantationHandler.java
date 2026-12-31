@@ -76,7 +76,11 @@ public final class IncantationHandler {
             return;
         }
         LivingEntity target = nearby.get(index);
+        float before = target.getHealth();
         target.heal((float) amount);
+        if (target.getHealth() <= before) {
+            return;
+        }
         state.setIncantationCooldownTicks(IncantationRules.cooldownTicks(TaConfig.INCANTATION_COOLDOWN_SECONDS.get()));
         healFx(level, victim, target);
     }

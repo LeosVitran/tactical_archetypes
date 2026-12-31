@@ -15,6 +15,11 @@ import com.tacticalarchetypes.handler.PhalanxHandler;
 import com.tacticalarchetypes.math.LiberatorClock;
 import com.tacticalarchetypes.state.PlayerArchetypeState;
 import com.tacticalarchetypes.state.TaAttachments;
+import java.util.ArrayList;
+import java.util.function.Consumer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingHealEvent;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -298,6 +303,10 @@ public final class ArchetypeGameTests {
         assertTrue(helper, first.hurt(DamageSource.playerAttack(sworder), 10.0f), "first sword hit lands");
         assertTrue(helper, near(first.getHealth(), 5.0f, 0.02f),
                 "10 actual damage must produce a 5 HP follow-up, health=" + first.getHealth());
+
+        assertFalse(helper, first.hurt(DamageSource.GENERIC, 6), "slash must preserve main damage threshold");
+        first.hurt(DamageSource.GENERIC, 12);
+        assertTrue(helper, near(first.getHealth(), 3, 0.02f), "only excess damage applies");
 
         FakePlayer axer = player(helper, "ta_axe");
         axer.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.DIAMOND_AXE));
@@ -603,6 +612,129 @@ public final class ArchetypeGameTests {
             helper.runAfterDelay(123, () -> {
                 assertTrue(helper, near(player.getAbsorptionAmount(), 0.0f, 1.0e-4f),
                         "shield must be gone after 6s (120 ticks), got " + player.getAbsorptionAmount());
+                helper.succeed();
+            });
+        });
+    }
+
+    @GameTest(template = "gametest_empty", batch = "combat_regression")
+    public static void mysticExtrasPreserveDamageThresholdAndRemainingTicks(GameTestHelper helper) {
+        FakePlayer archer = player(helper, "ta_frames");
+        ServerLevel level = helper.getLevel();
+        Arrow arrow = new Arrow(level, archer);
+        arrow.getPersistentData().putBoolean(MysticHandler.EXTRA_ARROW_TAG, true);
+        DamageSource extra = DamageSource.arrow(arrow, archer);
+        Zombie target = zombie(helper, 2, 2, 2);
+        target.hurt(DamageSource.GENERIC, 10);
+        target.invulnerableTime = 14;
+        assertTrue(helper, target.hurt(extra, 3), "extra arrow must bypass an existing cooldown");
+        assertTrue(helper, target.invulnerableTime == 14, "extra arrow must preserve the remaining ticks");
+        assertFalse(helper, target.hurt(DamageSource.GENERIC, 6), "the 10 HP threshold must survive");
+        assertTrue(helper, target.hurt(DamageSource.GENERIC, 12), "a stronger hit still deals its excess");
+        assertTrue(helper, near(target.getHealth(), 5, 0.01f), "expected 10 + 3 + (12 - 10) damage");
+
+        Zombie fresh = zombie(helper, 4, 2, 2);
+        fresh.hurt(extra, 3);
+        assertTrue(helper, fresh.invulnerableTime == 0, "an extra arriving first must not block the main arrow");
+        Arrow main = new Arrow(level, archer);
+        fresh.hurt(DamageSource.arrow(main, archer), 6);
+        assertTrue(helper, near(fresh.getHealth(), 11, 0.01f), "both arrows must deal full damage");
+        helper.succeed();
+    }
+
+    @GameTest(template = "gametest_empty", batch = "combat_regression")
+    public static void lethalFollowUpsEmitOneDeathWithTheKillingSource(GameTestHelper helper) {
+        FakePlayer player = player(helper, "ta_lethal");
+        player.setItemSlot(EquipmentSlot.MAINHAND, enchanted(Items.DIAMOND_SWORD, Archetype.SWORDMASTER));
+        assertSingleDeath(helper, player, 12, "tactical_archetypes.secondary_slash");
+
+        player.setItemSlot(EquipmentSlot.CHEST, enchanted(Items.IRON_CHESTPLATE, Archetype.PHALANX));
+        player.setShiftKeyDown(true);
+        // With both enchantments Phalanx runs first. A lethal burst must suppress the slash.
+        assertSingleDeath(helper, player, 12, "tactical_archetypes.phalanx_burst");
+        TaAttachments.get(player).setPhalanxCooldownTicks(0);
+        assertSingleDeath(helper, player, 18, "tactical_archetypes.secondary_slash");
+
+        Zombie protectedTarget = zombie(helper, 5, 2, 2);
+        protectedTarget.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.TOTEM_OF_UNDYING));
+        protectedTarget.setHealth(5);
+        protectedTarget.hurt(DamageSource.playerAttack(player), 10);
+        assertTrue(helper, protectedTarget.isAlive() && protectedTarget.getOffhandItem().isEmpty(),
+                "a lethal primary hit saved by a totem must not queue a slash");
+        helper.succeed();
+    }
+
+    private static void assertSingleDeath(GameTestHelper helper, FakePlayer player, float hp, String expected) {
+        Zombie victim = zombie(helper, 2, 2, 2);
+        victim.setHealth(hp);
+        List<DamageSource> deaths = new ArrayList<>();
+        Consumer<LivingDeathEvent> observer = event -> {
+            if (event.getEntity() == victim) {
+                deaths.add(event.getSource());
+            }
+        };
+        MinecraftForge.EVENT_BUS.addListener(observer);
+        try {
+            victim.hurt(DamageSource.playerAttack(player), 10);
+            assertTrue(helper, victim.isDeadOrDying() && deaths.size() == 1 && expected.equals(deaths.get(0).getMsgId()),
+                    "expected one death from " + expected + ", got " + deaths);
+        } finally {
+            MinecraftForge.EVENT_BUS.unregister(observer);
+        }
+    }
+
+    @GameTest(template = "gametest_empty", batch = "combat_regression")
+    public static void cancelledIncantationDoesNotConsumeCooldown(GameTestHelper helper) {
+        FakePlayer healer = player(helper, "ta_veto");
+        placeInTest(helper, healer);
+        healer.setItemSlot(EquipmentSlot.CHEST, enchanted(Items.IRON_CHESTPLATE, Archetype.INCANTATION));
+        Wolf wolf = helper.spawn(EntityType.WOLF, 1.0f, 2.0f, 1.0f);
+        wolf.tame(healer);
+        wolf.setHealth(5);
+        PlayerArchetypeState state = TaAttachments.get(healer);
+        Consumer<LivingHealEvent> veto = event -> {
+            if (event.getEntity() == wolf) {
+                event.setCanceled(true);
+            }
+        };
+        MinecraftForge.EVENT_BUS.addListener(veto);
+        try {
+            zombie(helper, 2, 2, 2).hurt(DamageSource.playerAttack(healer), 10);
+            assertTrue(helper, wolf.getHealth() == 5 && state.getIncantationCooldownTicks() == 0,
+                    "cancelled healing must not spend cooldown");
+        } finally {
+            MinecraftForge.EVENT_BUS.unregister(veto);
+        }
+        zombie(helper, 3, 2, 2).hurt(DamageSource.playerAttack(healer), 10);
+        assertTrue(helper, near(wolf.getHealth(), 6.5f, 0.01f) && state.getIncantationCooldownTicks() == 6,
+                "the next successful hit must heal immediately and start cooldown");
+        helper.succeed();
+    }
+
+    @GameTest(template = "gametest_empty", batch = "combat_regression", timeoutTicks = 200)
+    public static void guardianRemovesOnlyItsTopUpAndRespectsNewAbsorption(GameTestHelper helper) {
+        FakePlayer original = player(helper, "ta_original");
+        FakePlayer hurt = player(helper, "ta_hurt");
+        FakePlayer refreshed = player(helper, "ta_refresh");
+        FakePlayer stronger = player(helper, "ta_stronger");
+        List<FakePlayer> players = List.of(original, hurt, refreshed, stronger);
+        for (FakePlayer player : players) {
+            player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 800, 0));
+            player.setAbsorptionAmount(2);
+            GuardianShieldManager.scheduleGrant(player);
+        }
+        helper.runAfterDelay(3, () -> {
+            for (FakePlayer player : players) {
+                assertTrue(helper, player.getAbsorptionAmount() == 4, "Guardian must top up 2 HP to 4");
+            }
+            hurt.setAbsorptionAmount(1);
+            refreshed.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 1200, 0));
+            stronger.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 1200, 1));
+            helper.runAfterDelay(123, () -> {
+                assertTrue(helper, original.getAbsorptionAmount() == 2, "only the 2 HP top-up expires");
+                assertTrue(helper, hurt.getAbsorptionAmount() == 1, "do not refill consumed absorption");
+                assertTrue(helper, refreshed.getAbsorptionAmount() == 4, "a fresh Absorption I must be preserved");
+                assertTrue(helper, stronger.getAbsorptionAmount() == 8, "a later Absorption II must be preserved");
                 helper.succeed();
             });
         });

@@ -18,7 +18,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
  */
 public final class TaNetwork {
 
-    private static final String PROTOCOL_VERSION = "1";
+    private static final String PROTOCOL_VERSION = "2";
     private static final double BROADCAST_RADIUS = 64.0;
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(

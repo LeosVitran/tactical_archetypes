@@ -75,6 +75,11 @@ public final class GuardianRules {
         return Math.max(0.0, Math.max(0.0f, currentAbsorption) - Math.max(0.0, granted));
     }
 
+    /** Spend the temporary top-up before the active potion's balance. Never restore consumed hearts. */
+    public static double remainingOnExpiry(float currentAbsorption, double granted, float vanillaBalance) {
+        return Math.max(remainingOnExpiry(currentAbsorption, granted), Math.min(currentAbsorption, vanillaBalance));
+    }
+
     /** True once {@code now >= expiresAtGameTime}. */
     public static boolean isExpired(long expiresAtGameTime, long now) {
         return now >= expiresAtGameTime;

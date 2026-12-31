@@ -28,6 +28,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityTravelToDimensionEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.MobEffectEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
 
@@ -47,7 +48,10 @@ public final class GuardianShieldManager {
         final ServerLevel level;
         final LivingEntity target;
 
-        ActiveShield(ServerLevel level, LivingEntity target) {
+        float vanillaBalance;
+
+        ActiveShield(ServerLevel level, LivingEntity target, float vanillaBalance) {
+            this.vanillaBalance = vanillaBalance;
             this.level = level;
             this.target = target;
         }
@@ -158,7 +162,7 @@ public final class GuardianShieldManager {
         target.setAbsorptionAmount((float) absorption);
         long expiresAt = now + GuardianRules.durationTicks(TaConfig.GUARDIAN_DURATION_SECONDS.get());
         BOOK.record(target.getUUID(), expiresAt, granted);
-        ACTIVE.put(target.getUUID(), new ActiveShield(level, target));
+        ACTIVE.put(target.getUUID(), new ActiveShield(level, target, hasVanilla ? prior : 0));
         return true;
     }
 
@@ -209,8 +213,9 @@ public final class GuardianShieldManager {
         LivingEntity target = shield.target;
         float current = target.getAbsorptionAmount();
         boolean present = !target.isRemoved() && target.isAlive() && !target.isDeadOrDying() && !target.isSpectator();
-        if (present && !target.hasEffect(MobEffects.ABSORPTION)) {
-            target.setAbsorptionAmount((float) GuardianRules.remainingOnExpiry(current, granted));
+        if (present) {
+            float balance = target.hasEffect(MobEffects.ABSORPTION) ? shield.vanillaBalance : 0;
+            target.setAbsorptionAmount((float) GuardianRules.remainingOnExpiry(current, granted, balance));
         }
     }
 
@@ -223,6 +228,18 @@ public final class GuardianShieldManager {
         ActiveShield shield = ACTIVE.remove(targetId);
         if (shield != null) {
             strip(shield, entry != null ? entry.granted() : 0.0, adjustAbsorption);
+        }
+    }
+
+    public static void onEffectAdded(MobEffectEvent.Added event) {
+        LivingEntity target = event.getEntity();
+        if (!(target.level instanceof ServerLevel) || event.getEffectInstance().getEffect() != MobEffects.ABSORPTION) {
+            return;
+        }
+        ActiveShield shield = ACTIVE.get(target.getUUID());
+        if (shield != null && shield.target == target) {
+            float refill = (float) GuardianRules.vanillaAbsorptionCapacity(event.getEffectInstance().getAmplifier());
+            shield.vanillaBalance = Math.max(shield.vanillaBalance, refill);
         }
     }
 
@@ -266,7 +283,9 @@ public final class GuardianShieldManager {
     }
 
     public static void clearAll() {
-        ACTIVE.clear();
+        for (UUID id : new ArrayList<>(ACTIVE.keySet())) {
+            removeTarget(id, true);
+        }
         BOOK.clear();
         PENDING.clear();
     }
@@ -281,7 +300,7 @@ public final class GuardianShieldManager {
 
     private static void grantFx(ServerLevel level, LivingEntity target) {
         float radius = (float) Math.max(1.05, target.getBbWidth() * 0.5 + 0.65);
-        Fx.aura(level, VfxType.GUARDIAN_DOME, target, radius, Fx.GOLD, Fx.CYAN, 28, 1);
+        Fx.aura(level, VfxType.GUARDIAN_DOME, target, radius, Fx.GOLD, Fx.CYAN, 44, 1);
         double bodyY = target.getY() + target.getBbHeight() * 0.6;
         Fx.sound(level, null, target.getX(), bodyY, target.getZ(), SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 0.65f, 1.3f);
         Fx.sound(level, null, target.getX(), bodyY, target.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.6f, 1.5f);

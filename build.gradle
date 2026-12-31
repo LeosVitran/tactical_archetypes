@@ -22,6 +22,7 @@ minecraft {
     runs {
         configureEach {
             workingDirectory project.file('run')
+            args '--mixin.config', 'tactical_archetypes.mixins.json'
             property 'forge.logging.markers', 'REGISTRIES'
             property 'forge.logging.console.level', 'info'
 
@@ -42,6 +43,8 @@ minecraft {
         }
 
         gameTestServer {
+            // Keep older Forge tests from loading a world written by a newer Minecraft branch.
+            workingDirectory project.file("run-${minecraft_version}")
             property 'forge.enabledGameTestNamespaces', mod_id
             args '--nogui'
         }
@@ -109,6 +112,7 @@ tasks.named('jar', Jar).configure {
     exclude '**/.gitkeep'
     manifest {
         attributes([
+                'MixinConfigs'            : 'tactical_archetypes.mixins.json',
                 'Specification-Title'     : mod_id,
                 'Specification-Vendor'    : mod_authors,
                 'Specification-Version'   : '1',
@@ -119,6 +123,11 @@ tasks.named('jar', Jar).configure {
         ])
     }
     finalizedBy 'reobfJar'
+}
+
+// The shadow belongs to our mixin class before it is merged into LivingEntity at launch.
+tasks.matching { it.name == 'reobfJar' }.configureEach {
+    extraMappings.from(file('gradle/mixin-fields.tsrg'))
 }
 
 tasks.withType(JavaCompile).configureEach {

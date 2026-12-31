@@ -1,6 +1,9 @@
 package com.tacticalarchetypes.handler;
 
 import com.tacticalarchetypes.Archetype;
+import com.tacticalarchetypes.fx.Fx;
+import com.tacticalarchetypes.network.VfxType;
+import net.minecraft.world.phys.Vec3;
 import com.tacticalarchetypes.TaConfig;
 import com.tacticalarchetypes.enchant.TaEnchantments;
 import com.tacticalarchetypes.math.ArchetypeMath;
@@ -49,5 +52,9 @@ public final class GuardianHandler {
         }
         state.setGuardianCooldownTicks(ArchetypeMath.secondsToTicks(TaConfig.GUARDIAN_COOLDOWN_SECONDS.get()));
         GuardianShieldManager.scheduleGrant(player);
+        Vec3 look = player.getLookAngle().normalize();
+        Vec3 wallPos = player.getEyePosition().add(look.scale(0.95)).add(0.0, -0.25, 0.0);
+        Fx.vfxDirected(player.getLevel(), VfxType.GUARDIAN_BLOCK_WALL, wallPos, look,
+                (float) Math.max(1.5, TaConfig.ALLY_RADIUS.get()), Fx.GOLD, Fx.CYAN, 16);
     }
 }

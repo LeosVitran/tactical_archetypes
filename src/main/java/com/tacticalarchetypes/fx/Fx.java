@@ -16,17 +16,24 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class Fx {
 
-    // Vibrant shared palette (RGB).
-    public static final int DARK_RED = 0x9E0B1C;
+    // Vibrant Arknights-inspired shared palette (RGB): deep dark bases + razor-sharp highlights.
+    public static final int OBSIDIAN = 0x10131C;
+    public static final int DARK_RED = 0x7A0918;
     public static final int CRIMSON = 0xE81C38;
     public static final int EMBER_RED = 0xFF4724;
+    public static final int CHI_XIAO_DARK = 0x4A0814;
+    public static final int CHI_XIAO_RED = 0xFF2842;
+    public static final int DARK_GOLD = 0x5C3D0E;
     public static final int GOLD = 0xFFD447;
+    public static final int WHITE_GOLD = 0xFFF3C4;
+    public static final int ARCANE_DEEP = 0x0B2447;
     public static final int CYAN = 0x2CE8FF;
     public static final int BLUE = 0x2F7CFF;
     public static final int ICE_WHITE = 0xE8F8FF;
+    public static final int HEAL_MINT = 0x45FF99;
     public static final int GREEN = 0x38F26C;
     public static final int VIOLET = 0xAC5CFF;
-    public static final int DARK_VIOLET = 0x6A1B9A;
+    public static final int DARK_VIOLET = 0x3B1261;
 
     private Fx() {
     }

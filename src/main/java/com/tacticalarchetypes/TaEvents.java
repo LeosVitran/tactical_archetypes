@@ -23,9 +23,9 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.EntityTravelToDimensionEvent;
 import net.minecraftforge.event.entity.ProjectileImpactEvent;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.MobEffectEvent;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
 import net.minecraftforge.event.entity.living.LivingHealEvent;
 import net.minecraftforge.event.entity.living.ShieldBlockEvent;
@@ -60,12 +60,12 @@ public final class TaEvents {
         bus.addListener(EventPriority.LOW, false, LivingDamageEvent.class, LiberatorHandler::onDamagePre);
         bus.addListener(EventPriority.LOW, false, LivingDamageEvent.class, MushaHandler::onDamagePre);
         bus.addListener(EventPriority.LOW, false, LivingDamageEvent.class, PhalanxHandler::onDamagePre);
-        bus.addListener(EventPriority.LOWEST, false, LivingDamageEvent.class, MysticHandler::onLivingDamageRestoreInvuln);
         bus.addListener(EventPriority.LOWEST, false, LivingDamageEvent.class, DamageLedger::onDamageLowest);
 
         // --- Guardian: shield block, deferred grant/expiry, cleanup ---
         bus.addListener(EventPriority.LOWEST, false, ShieldBlockEvent.class, GuardianHandler::onShieldBlock);
         bus.addListener(GuardianShieldManager::onServerTick);
+        bus.addListener(GuardianShieldManager::onEffectAdded);
         bus.addListener(GuardianShieldManager::onLivingDeath);
         bus.addListener(GuardianShieldManager::onEntityTravelToDimension);
         bus.addListener(GuardianShieldManager::onPlayerLoggedOut);
@@ -81,7 +81,6 @@ public final class TaEvents {
         bus.addListener(EventPriority.LOWEST, false, ArrowLooseEvent.class, MysticHandler::onArrowLoose);
         bus.addListener(MysticHandler::onEntityJoinLevel);
         bus.addListener(ChainHandler::onEntityJoinLevel);
-        bus.addListener(EventPriority.LOWEST, false, LivingAttackEvent.class, MysticHandler::onLivingAttack);
         bus.addListener(EventPriority.LOWEST, false, ProjectileImpactEvent.class, MysticHandler::onProjectileImpact);
 
         // --- per-player tick and lifecycle ---

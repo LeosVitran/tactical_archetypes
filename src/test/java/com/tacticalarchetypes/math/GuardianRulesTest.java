@@ -202,6 +202,16 @@ class GuardianRulesTest {
     }
 
     @Test
+    void expiryPreservesUnspentPotionHeartsAndNewRefills() {
+        assertEquals(2, GuardianRules.remainingOnExpiry(4, 2, 2), EPS);
+        assertEquals(2, GuardianRules.remainingOnExpiry(3, 2, 2), EPS);
+        assertEquals(1, GuardianRules.remainingOnExpiry(1, 2, 2), EPS);
+        assertEquals(0, GuardianRules.remainingOnExpiry(0, 2, 2), EPS);
+        assertEquals(4, GuardianRules.remainingOnExpiry(4, 2, 4), EPS);
+        assertEquals(7, GuardianRules.remainingOnExpiry(7, 2, 8), EPS);
+    }
+
+    @Test
     void durationAndCooldownConvertSecondsToTicks() {
         // Defaults: duration 6.0 s -> 120 ticks; cooldown 10.0 s -> 200 ticks.
         assertEquals(120, GuardianRules.durationTicks(6.0));

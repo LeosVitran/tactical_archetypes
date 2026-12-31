@@ -1,6 +1,7 @@
 package com.tacticalarchetypes;
 
 import com.mojang.logging.LogUtils;
+import com.tacticalarchetypes.client.TaClientConfig;
 import com.tacticalarchetypes.client.TaClientEvents;
 import com.tacticalarchetypes.creative.TaCreativeTabs;
 import com.tacticalarchetypes.enchant.TaEnchantments;
@@ -26,7 +27,7 @@ public final class TacticalArchetypes {
 
     public static final String MODID = "tactical_archetypes";
     public static final String MOD_NAME = "Tactical Archetypes";
-    public static final String MOD_VERSION = "0.2.1";
+    public static final String MOD_VERSION = "0.3.1";
 
     public static final Logger LOGGER = LogUtils.getLogger();
 
@@ -50,6 +51,7 @@ public final class TacticalArchetypes {
     /** Inner class isolates client-only registration from dedicated-server classloading. */
     private static final class ClientBootstrap {
         private static void init() {
+            ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, TaClientConfig.SPEC, "tactical_archetypes-client.toml");
             TaClientEvents.register();
         }
     }
